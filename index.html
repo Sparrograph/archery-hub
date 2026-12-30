@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bueskytter-hub – Nyheter, terminliste, World Archery og rekorder</title>
+  <meta
+    name="description"
+    content="Samlet, søkbart arkiv for norske og internasjonale bueskytternyheter, NBF-terminliste med .ics-eksport, World Archery-stevner og norske rekorder."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="nb_NO" />
+  <meta property="og:title" content="Bueskytter-hub" />
+  <meta
+    property="og:description"
+    content="Samlet arkiv for nyheter, NBF-terminliste, World Archery-stevner og norske rekorder."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2319202a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23235aa6'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d49e48'/%3E%3C/svg%3E"
+  />
+  <script>
+    try {
+      const saved = localStorage.getItem("archery-hub-theme") || "system";
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const resolved = saved === "dark" || (saved === "system" && prefersDark) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", resolved);
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Bueskytter-hub</h1>
+        <p class="subtitle">Samlet arkiv for nyheter, stevner, World Archery og norske rekorder</p>
+      </div>
+      <div class="header-actions">
+        <div class="meta-status" id="meta-status">Laster arkiv…</div>
+        <div class="theme-switcher" role="group" aria-label="Velg fargetema">
+          <button type="button" class="theme-btn" data-theme-value="light" aria-pressed="false">Lys</button>
+          <button type="button" class="theme-btn" data-theme-value="dark" aria-pressed="false">Mørk</button>
+          <button type="button" class="theme-btn" data-theme-value="system" aria-pressed="false">System</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Innholdstyper">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="media">
+        Nyheter &amp; Video <span class="tab-count" id="count-media">0</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="calendar">
+        Terminliste NBF <span class="tab-count" id="count-calendar">0</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="wa">
+        World Archery <span class="tab-count" id="count-wa">0</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="records">
+        Norske rekorder <span class="tab-count" id="count-records">0</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="stats">
+        Statistikk
+      </button>
+    </nav>
+
+    <section class="filters" id="filters-panel" aria-label="Filtre">
+      <div class="filter-field filter-search">
+        <label for="filter-search">Søk</label>
+        <input
+          type="search"
+          id="filter-search"
+          placeholder="Søk i tittel, sted, land, klubb eller skytter…"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-bow">Bueklasse</label>
+        <select id="filter-bow">
+          <option value="">Alle bueklasser</option>
+          <option value="barebow">Barebow</option>
+          <option value="recurve">Recurve</option>
+          <option value="compound">Compound</option>
+          <option value="tradisjonell">Tradisjonell</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-discipline">Gren</label>
+        <select id="filter-discipline">
+          <option value="">Alle grener</option>
+          <option value="skive">Skive</option>
+          <option value="felt">Felt</option>
+          <option value="3d">3D</option>
+          <option value="inne">Inne</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-geo">Geografi</label>
+        <select id="filter-geo">
+          <option value="">All geografi</option>
+          <optgroup label="Norge">
+            <option value="norge">Hele Norge</option>
+            <option value="østlandet">Østlandet</option>
+            <option value="sørlandet">Sørlandet</option>
+            <option value="vestlandet">Vestlandet</option>
+            <option value="trøndelag">Trøndelag</option>
+            <option value="nord-norge">Nord-Norge</option>
+          </optgroup>
+          <optgroup label="Utland">
+            <option value="norden">Norden</option>
+            <option value="europa">Europa</option>
+            <option value="nord-amerika">Nord-Amerika</option>
+            <option value="asia">Asia</option>
+            <option value="internasjonalt">Internasjonalt</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-period">Tidsperiode</label>
+        <select id="filter-period"></select>
+      </div>
+    </section>
+
+    <div class="toolbar" id="toolbar">
+      <p id="results-summary" class="results-summary"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="export-ics" class="btn-primary" hidden>
+          Eksporter .ics
+        </button>
+        <button type="button" id="reset-filters" class="btn-ghost" hidden>
+          Nullstill filtre
+        </button>
+      </div>
+    </div>
+
+    <div id="content" class="content" aria-live="polite"></div>
+
+    <div class="load-more-wrap" id="load-more-wrap">
+      <button type="button" id="load-more" class="btn-secondary" hidden>
+        Vis flere
+      </button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-credit">
+        Laget av <strong>E. Bolstad</strong>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/sparrograph/archery-hub" target="_blank" rel="noopener noreferrer">Kildekode på GitHub</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/sparrograph/archery-hub/issues" target="_blank" rel="noopener noreferrer">Meld feil / foreslå kilde</a>
+      </p>
+      <p class="footer-disclaimer">
+        Uavhengig bueskytterprosjekt – ikke tilknyttet NBF eller World Archery.
+        Data hentes automatisk fra åpne kilder og lenker alltid videre til originalkilden.
+        Ingen sporing eller tredjeparts informasjonskapsler.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
