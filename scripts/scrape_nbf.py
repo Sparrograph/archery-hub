@@ -186,34 +186,60 @@ def scrape_nbf_news(session: requests.Session, inspect: bool = False) -> list[di
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
+    media_items = soup.select("ul.media-list li.media")
     if inspect:
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
-        print(f"  [Diagnose: bueskyting.no/home/archive]")
+        print("  [Diagnose: bueskyting.no/home/archive]")
         print(f"  Sidetittel: {title}")
-        print(f"  Antall <a>: {len(soup.find_all('a', href=True))}")
+        print(f"  Antall li.media: {len(media_items)}")
 
     now = utc_now_iso()
     seen: dict[str, dict[str, Any]] = {}
 
-    for a in soup.find_all("a", href=True):
-        item_id, canonical_url = resolve_nbf_news_link(a["href"])
+    for li in media_items:
+        item_id = None
+        canonical_url = None
+        for a in li.find_all("a", href=True):
+            item_id, canonical_url = resolve_nbf_news_link(a["href"])
+            if item_id and canonical_url:
+                break
         if not item_id or not canonical_url:
             continue
 
-        title = a.get_text(" ", strip=True)
-        if not title or len(title) < 4 or title.lower() in {"les mer", "mer", "arkiv"}:
+        heading = li.select_one(".media-heading, h4, h3, h2")
+        img = li.find("img")
+        title = heading.get_text(" ", strip=True) if heading else ""
+        if not title and img:
+            title = (img.get("alt") or "").strip()
+        if not title or len(title) < 4:
             continue
 
-        published = extract_nearby_date(a)
+        # Utdrag fra første tekst-avsnitt i kortet
+        summary = ""
+        body = li.select_one(".media-body")
+        if body:
+            for p in body.find_all("p"):
+                txt = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
+                if len(txt) > 25 and txt.lower() not in {"les mer", "les mer »"}:
+                    summary = txt[:279].rstrip() + "…" if len(txt) > 280 else txt
+                    break
 
-        # Behold den lengste tittelen hvis samme sak lenkes flere ganger
-        existing = seen.get(item_id)
-        if existing:
-            if len(title) > len(existing["title"]):
-                existing["title"] = title
-            if not existing["published_at"] and published:
-                existing["published_at"] = published
-            continue
+        # Bilde
+        thumbnail = None
+        if img:
+            thumb = img.get("src") or img.get("data-original-image") or ""
+            if thumb.startswith("http"):
+                thumbnail = thumb
+
+        # Dato: først fra tekst i kortet, ellers fra bildestien (/YYYY/MM/DD/)
+        published = parse_no_date(li.get_text(" ", strip=True))
+        if not published and img:
+            img_url = img.get("data-original-image") or img.get("src") or ""
+            m_date = re.search(r"/(20\d{2})/(\d{1,2})/(\d{1,2})/", img_url)
+            if m_date:
+                y, mo, d = int(m_date.group(1)), int(m_date.group(2)), int(m_date.group(3))
+                if 1 <= mo <= 12 and 1 <= d <= 31:
+                    published = f"{y:04d}-{mo:02d}-{d:02d}"
 
         seen[item_id] = {
             "id": item_id,
@@ -222,8 +248,9 @@ def scrape_nbf_news(session: requests.Session, inspect: bool = False) -> list[di
             "title": title,
             "url": canonical_url,
             "published_at": published or "",
-            "summary": "",
-            "tags": ["norge", "nbf"],
+            "summary": summary,
+            "thumbnail": thumbnail,
+            "tags": ["norge", "nbf", "nyheter"],
             "first_seen_at": now,
             "last_seen_at": now,
         }

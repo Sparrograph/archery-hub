@@ -25,12 +25,12 @@ jobs:
       - name: Installer avhengigheter
         run: pip install -r requirements.txt
 
+      - name: Skrap NBF-nyheter og norske rekorder
+        run: python scripts/scrape_nbf.py
+
       - name: Hent NBF-kalender, World Archery, RSS og YouTube
         run: python scripts/fetch_archery_data.py
 
-      - name: Skrap NBF-nyheter og norske rekorder
-        run: python scripts/scrape_nbf.py
-        
       - name: Hent NBF- og World Archery-ranking
         run: python scripts/fetch_rankings.py
 

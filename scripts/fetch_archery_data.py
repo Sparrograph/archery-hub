@@ -21,14 +21,30 @@ YT_ATOM_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?channel_id={channel
 
 RSS_FEEDS = [
     {
+        "name": "Norsk presse",
+        "url": "https://news.google.com/rss/search?q=(bueskyting+OR+bueskytter+OR+bueskyttere)+when:90d&hl=no&gl=NO&ceid=NO:no",
+        "tags": ["norge", "nyheter"],
+        "is_google_news": True,
+    },
+    {
+        "name": "Bueskydning Danmark",
+        "url": "https://bueskydningdanmark.dk/feed/",
+        "tags": ["norden", "nyheter", "internasjonalt"],
+    },
+    {
+        "name": "Bow International",
+        "url": "https://www.bow-international.com/feed/",
+        "tags": ["europa", "internasjonalt", "nyheter", "utstyr"],
+    },
+    {
         "name": "Archery 360",
         "url": "https://archery360.com/feed/",
-        "tags": ["nyheter", "utstyr", "internasjonalt"],
+        "tags": ["nord-amerika", "internasjonalt", "nyheter", "utstyr"],
     },
     {
         "name": "Archery Historian",
         "url": "https://archeryhistorian.com/feed/",
-        "tags": ["historie", "tradisjonell"],
+        "tags": ["internasjonalt", "historie", "tradisjonell"],
     },
 ]
 
@@ -62,7 +78,8 @@ ATOM_NS = {
 }
 
 HEADERS = {
-    "User-Agent": "ArcheryHubBot/0.3 (personlig datainnsamling; +python-requests)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept-Language": "nb-NO,nb;q=0.9,no;q=0.8,en;q=0.7",
 }
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -265,6 +282,17 @@ def wa_comp_sort_key(comp: dict[str, Any]) -> str:
 
 
 # --- 3. RSS-artikler ---
+def extract_rss_thumbnail(entry: Any) -> str | None:
+    for key in ("media_thumbnail", "media_content"):
+        items = entry.get(key) or []
+        if items and isinstance(items[0], dict) and items[0].get("url"):
+            return clean_text(items[0]["url"])
+    for enc in entry.get("enclosures") or []:
+        if str(enc.get("type", "")).startswith("image/") and enc.get("href"):
+            return clean_text(enc["href"])
+    return None
+
+
 def fetch_rss_articles(
     feeds: list[dict[str, Any]],
     limit_per_feed: int = 15,
@@ -274,6 +302,7 @@ def fetch_rss_articles(
     for feed_cfg in feeds:
         name = feed_cfg["name"]
         url = feed_cfg["url"]
+        is_gnews = bool(feed_cfg.get("is_google_news"))
         try:
             resp = requests.get(url, headers=HEADERS, timeout=20)
             resp.raise_for_status()
@@ -287,17 +316,35 @@ def fetch_rss_articles(
                 ]
                 combined_tags = sorted(set(feed_cfg.get("tags", []) + entry_tags))
                 item_url = clean_text(entry.get("link"))
+                title = clean_text(entry.get("title"))
+                source_name = name
+                summary = strip_html(entry.get("summary", ""))
+                thumb = extract_rss_thumbnail(entry)
+
+                if is_gnews:
+                    src_obj = entry.get("source")
+                    pub = clean_text(src_obj.get("title")) if isinstance(src_obj, dict) else ""
+                    if pub:
+                        source_name = pub
+                        suffix = f" - {pub}"
+                        if title.endswith(suffix):
+                            title = title[: -len(suffix)].strip()
+                    summary = ""
+                    thumb = None
+
+                if not title or not item_url:
+                    continue
 
                 articles.append(
                     {
                         "id": clean_text(entry.get("id")) or item_url,
                         "type": "article",
-                        "source": name,
-                        "title": clean_text(entry.get("title")),
+                        "source": source_name,
+                        "title": title,
                         "url": item_url,
                         "published": parse_feed_date(entry),
-                        "summary": strip_html(entry.get("summary", "")),
-                        "thumbnail": None,
+                        "summary": summary,
+                        "thumbnail": thumb,
                         "tags": combined_tags,
                     }
                 )
@@ -305,6 +352,32 @@ def fetch_rss_articles(
             print(f"  [Advarsel] Klarte ikke hente RSS fra {name}: {exc}")
 
     return articles
+
+
+def load_nbf_news_for_media() -> list[dict[str, Any]]:
+    """Leser nbf_news.json og gjør sakene klare for samlet media_feed.json."""
+    converted: list[dict[str, Any]] = []
+    for item in load_json_list("nbf_news.json"):
+        if not isinstance(item, dict) or not item.get("title"):
+            continue
+        pub = clean_text(item.get("published_at") or item.get("published"))
+        if len(pub) == 10:
+            pub = f"{pub}T12:00:00+00:00"
+        tags = sorted(set((item.get("tags") or []) + ["norge", "nbf", "nyheter"]))
+        converted.append(
+            {
+                "id": clean_text(item.get("id") or item.get("url")),
+                "type": "article",
+                "source": clean_text(item.get("source")) or "NBF Nyheter",
+                "title": clean_text(item.get("title")),
+                "url": clean_text(item.get("url")),
+                "published": pub,
+                "summary": clean_text(item.get("summary")),
+                "thumbnail": item.get("thumbnail") or None,
+                "tags": tags,
+            }
+        )
+    return converted
 
 
 # --- 4. YouTube-videoer (Atom XML) ---
