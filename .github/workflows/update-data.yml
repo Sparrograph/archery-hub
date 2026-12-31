@@ -30,6 +30,9 @@ jobs:
 
       - name: Skrap NBF-nyheter og norske rekorder
         run: python scripts/scrape_nbf.py
+        
+      - name: Hent NBF- og World Archery-ranking
+        run: python scripts/fetch_rankings.py
 
       - name: Geokod stevner for kartvisning
         run: python scripts/geocode_events.py

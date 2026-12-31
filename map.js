@@ -13,6 +13,9 @@
   let mapInstance = null;
   let tileLayer = null;
   let clusterGroup = null;
+  let radiusLayer = null;
+  let radiusCircle = null;
+  let pickCallback = null;
   let markerIndex = new Map();
   let hasFittedOnce = false;
 
@@ -23,6 +26,12 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function formatKm(km) {
+    if (!Number.isFinite(km)) return "";
+    if (km < 10) return `${km.toFixed(1).replace(".", ",")} km`;
+    return `${Math.round(km)} km`;
   }
 
   function todayIso() {
@@ -105,6 +114,9 @@
     const statusBadge = isPast
       ? '<span class="badge badge-status-historical">Historisk</span>'
       : "";
+    const distBadge = Number.isFinite(ev._distanceKm)
+      ? `<span class="badge badge-distance">${escapeHtml(formatKm(ev._distanceKm))}</span>`
+      : "";
 
     const startIso = toIsoDate(ev.start);
     const endIso = toIsoDate(ev.end) || startIso;
@@ -115,15 +127,23 @@
 
     return `
       <div class="map-popup">
-        <div class="map-popup-meta">${sourceBadge}${statusBadge}</div>
+        <div class="map-popup-meta">${sourceBadge}${distBadge}${statusBadge}</div>
         <h3 class="map-popup-title">${escapeHtml(ev.title || "Uten tittel")}</h3>
         <p class="map-popup-info"><strong>Dato:</strong> ${escapeHtml(formatDateRange(startIso, endIso))}</p>
         <p class="map-popup-info"><strong>Sted:</strong> ${escapeHtml(place)}</p>
+        ${Number.isFinite(ev._distanceKm) ? `<p class="map-popup-info"><strong>Avstand:</strong> ca. ${escapeHtml(formatKm(ev._distanceKm))} (luftlinje)</p>` : ""}
         ${ev.level ? `<p class="map-popup-info"><strong>Nivå:</strong> ${escapeHtml(ev.level)}</p>` : ""}
         ${tags ? `<div class="badges">${tags}</div>` : ""}
         ${linkHtml}
       </div>
     `;
+  }
+
+  function setPickMode(enabled, onPick = null) {
+    pickCallback = enabled && typeof onPick === "function" ? onPick : null;
+    if (mapInstance) {
+      mapInstance.getContainer().classList.toggle("is-picking", Boolean(pickCallback));
+    }
   }
 
   function mount(canvasEl) {
@@ -146,6 +166,8 @@
       maxZoom: 19,
     }).addTo(mapInstance);
 
+    radiusLayer = L.layerGroup().addTo(mapInstance);
+
     clusterGroup = L.markerClusterGroup({
       showCoverageOnHover: false,
       maxClusterRadius: 42,
@@ -162,6 +184,14 @@
     });
     mapInstance.addLayer(clusterGroup);
 
+    mapInstance.on("click", (e) => {
+      if (typeof pickCallback === "function") {
+        const cb = pickCallback;
+        setPickMode(false, null);
+        cb(e.latlng.lat, e.latlng.lng);
+      }
+    });
+
     setTimeout(() => {
       if (mapInstance) mapInstance.invalidateSize();
     }, 60);
@@ -171,6 +201,19 @@
 
   function fitToMarkers(animate = true) {
     if (!mapInstance || !clusterGroup) return;
+
+    if (radiusCircle) {
+      const circleBounds = radiusCircle.getBounds();
+      if (circleBounds.isValid()) {
+        mapInstance.fitBounds(circleBounds, {
+          padding: [32, 32],
+          maxZoom: 11,
+          animate,
+        });
+        return;
+      }
+    }
+
     const layers = clusterGroup.getLayers();
     if (!layers.length) {
       mapInstance.setView([61.5, 10.5], 5, { animate });
@@ -186,9 +229,50 @@
     }
   }
 
-  function update(events, { fit = false } = {}) {
+  function renderRadiusOverlay(distance) {
+    if (!radiusLayer) return;
+    radiusLayer.clearLayers();
+    radiusCircle = null;
+
+    if (!distance || !distance.active) return;
+    const lat = Number(distance.lat);
+    const lon = Number(distance.lon);
+    const radiusKm = Number(distance.radiusKm) || 100;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+    radiusCircle = L.circle([lat, lon], {
+      radius: radiusKm * 1000,
+      color: "#2d60a3",
+      weight: 2,
+      dashArray: "6 6",
+      fillColor: "#2d60a3",
+      fillOpacity: 0.09,
+      interactive: false,
+    }).addTo(radiusLayer);
+
+    const originIcon = L.divIcon({
+      className: "map-origin-wrapper",
+      html: '<span class="map-origin-pin"></span>',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
+    });
+
+    const originMarker = L.marker([lat, lon], {
+      icon: originIcon,
+      zIndexOffset: 1000,
+    }).addTo(radiusLayer);
+
+    originMarker.bindTooltip(
+      `${distance.label || "Utgangspunkt"} (${radiusKm} km)`,
+      { direction: "top", offset: [0, -8] }
+    );
+  }
+
+  function update(events, { fit = false, distance = null } = {}) {
     if (!mapInstance || !clusterGroup) return 0;
     const today = todayIso();
+
+    renderRadiusOverlay(distance);
 
     clusterGroup.clearLayers();
     markerIndex.clear();
@@ -245,10 +329,13 @@
 
   function destroy() {
     if (mapInstance) {
+      pickCallback = null;
       mapInstance.remove();
       mapInstance = null;
       tileLayer = null;
       clusterGroup = null;
+      radiusLayer = null;
+      radiusCircle = null;
       markerIndex.clear();
       hasFittedOnce = false;
     }
@@ -259,6 +346,7 @@
     update,
     focusEvent,
     fitToMarkers,
+    setPickMode,
     invalidateSize,
     destroy,
   };

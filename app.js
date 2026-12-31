@@ -85,12 +85,26 @@
       bow: "",
       discipline: "",
       geo: "",
+      gender: "",
+      age: "",
+      club: "",
       period: DEFAULT_PERIOD.media,
     },
     visibleCount: PAGE_SIZE,
     eventSource: "all", // "all" | "nbf" | "wa"
   eventView: window.innerWidth >= 1024 ? "split" : "list", // "list" | "map" | "split"
   selectedEventKey: null,
+  recordsMode: "records", // "records" | "nbf-ranking" | "wa-ranking"
+  distance: {
+      active: false,
+      lat: null,
+      lon: null,
+      label: "",
+      radiusKm: 100,
+      sortBy: "date", // "date" | "distance"
+      pickingOnMap: false,
+      statusText: "",
+    },
   };
 
   let exportFeedbackTimer = null;
@@ -551,18 +565,301 @@
     syncPeriodSelect();
     render();
   }
+const DISTANCE_RADII = [25, 50, 100, 150, 200, 300, 500];
 
-  // --- Filtrering og sortering ---
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatKm(km) {
+    if (!Number.isFinite(km)) return "";
+    if (km < 10) return `${km.toFixed(1).replace(".", ",")} km`;
+    return `${Math.round(km)} km`;
+  }
+
+  function formatCoordLabel(lat, lon) {
+    const ns = lat >= 0 ? "N" : "S";
+    const ew = lon >= 0 ? "Ø" : "V";
+    return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lon).toFixed(2)}°${ew}`;
+  }
+
+  async function geocodeOriginPlace(rawQuery) {
+    const q = String(rawQuery || "").trim();
+    if (!q) return null;
+
+    // 1. Norsk 4-sifret postnummer via Kartverket
+    if (/^\d{4}$/.test(q)) {
+      try {
+        const res = await fetch(
+          `https://ws.geonorge.no/adresser/v1/sok?postnummer=${encodeURIComponent(q)}&treffPerSide=1&utkoordsys=4258`
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const hit = data.adresser?.[0];
+          const pt = hit?.representasjonspunkt;
+          if (pt && Number.isFinite(Number(pt.lat)) && Number.isFinite(Number(pt.lon))) {
+            const label = [q, hit.poststed || hit.kommunenavn].filter(Boolean).join(" ");
+            return { lat: Number(pt.lat), lon: Number(pt.lon), label };
+          }
+        }
+      } catch {}
+    }
+
+    // 2. Norsk stedsnavn via Kartverket
+    try {
+      const res = await fetch(
+        `https://ws.geonorge.no/stedsnavn/v1/navn?sok=${encodeURIComponent(q)}&fuzzy=true&treffPerSide=1&utkoordsys=4258`
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const hit = data.navn?.[0];
+        const pt = hit?.representasjonspunkt;
+        const lat = Number(pt?.nord);
+        const lon = Number(pt?.øst ?? pt?.aust);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          const name = hit.skrivemåte || q;
+          const kommune = hit.kommuner?.[0]?.kommunenavn || "";
+          const label =
+            kommune && kommune.toLowerCase() !== name.toLowerCase()
+              ? `${name} (${kommune})`
+              : name;
+          return { lat, lon, label };
+        }
+      }
+    } catch {}
+
+    // 3. Norsk gateadresse via Kartverket
+    try {
+      const res = await fetch(
+        `https://ws.geonorge.no/adresser/v1/sok?sok=${encodeURIComponent(q)}&fuzzy=true&treffPerSide=1&utkoordsys=4258`
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const hit = data.adresser?.[0];
+        const pt = hit?.representasjonspunkt;
+        if (pt && Number.isFinite(Number(pt.lat)) && Number.isFinite(Number(pt.lon))) {
+          const label = [hit.adressetekst, hit.poststed].filter(Boolean).join(", ") || q;
+          return { lat: Number(pt.lat), lon: Number(pt.lon), label };
+        }
+      }
+    } catch {}
+
+    // 4. Utland / fallback via OpenStreetMap Nominatim
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`,
+        { headers: { Accept: "application/json" } }
+      );
+      if (res.ok) {
+        const list = await res.json();
+        if (Array.isArray(list) && list.length > 0) {
+          const lat = Number(list[0].lat);
+          const lon = Number(list[0].lon);
+          if (Number.isFinite(lat) && Number.isFinite(lon)) {
+            const label = String(list[0].display_name || q)
+              .split(",")
+              .slice(0, 2)
+              .join(",")
+              .trim();
+            return { lat, lon, label };
+          }
+        }
+      }
+    } catch {}
+
+    return null;
+  }
+
+  function clearDistanceSearch({ rerender = true } = {}) {
+    state.distance.active = false;
+    state.distance.lat = null;
+    state.distance.lon = null;
+    state.distance.label = "";
+    state.distance.pickingOnMap = false;
+    state.distance.statusText = "";
+    if (window.ArcheryMap) window.ArcheryMap.setPickMode(false, null);
+    if (rerender) {
+      state.visibleCount = PAGE_SIZE;
+      render({ fitMap: true });
+    }
+  }
+
+  function applyDistanceOrigin(lat, lon, label) {
+    state.distance.active = true;
+    state.distance.lat = lat;
+    state.distance.lon = lon;
+    state.distance.label = label;
+    state.distance.pickingOnMap = false;
+    state.distance.statusText = "";
+    state.visibleCount = PAGE_SIZE;
+    if (window.ArcheryMap) window.ArcheryMap.setPickMode(false, null);
+    render({ fitMap: true });
+  }
+ // --- Filtrering og sortering ---
   function getEventMapKey(ev) {
     const kind = ev._kind || (ev.source === "World Archery" ? "wa" : "nbf");
     return `${kind}:${ev.uid || ev.id || ev.ID || `${ev.title}|${ev.start}`}`;
   }
 
+  const AGE_ORDER = [
+    "Rekrutt", "Ungdom", "U14", "U15", "U16", "Kadett", "U18",
+    "Junior", "U21", "Senior", "50+", "60+", "70+", "Lag",
+  ];
+  let recordFiltersPopulated = false;
+
+  function parseRecordClass(rawClassName) {
+    const raw = String(rawClassName || "").trim();
+    if (!raw) return { gender: "", age: "" };
+    const lower = raw.toLowerCase();
+
+    let gender = "annet";
+    if (/\b(mix|mixed)\b/i.test(lower)) {
+      gender = "mixed";
+    } else if (/\b(damer|dame|jenter|jente|kvinner|kvinne)\b/i.test(lower)) {
+      gender = "damer";
+    } else if (/\b(herrer|herre|gutter|gutt|menn|mann)\b/i.test(lower)) {
+      gender = "herrer";
+    }
+
+    let age = raw
+      .replace(/\b(damer|dame|jenter|jente|kvinner|kvinne|herrer|herre|gutter|gutt|menn|mann)\b/gi, "")
+      .replace(/[-–/]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (!age) {
+      if (/\b(jenter|jente|gutter|gutt)\b/i.test(lower)) age = "Ungdom";
+      else if (gender === "damer" || gender === "herrer") age = "Senior";
+      else age = raw;
+    } else if (/^senior$/i.test(age)) {
+      age = "Senior";
+    } else if (/^(50|60|70)\+?$/i.test(age)) {
+      age = `${age.replace("+", "")}+`;
+    } else if (/^u\d+$/i.test(age)) {
+      age = age.toUpperCase();
+    } else {
+      age = age.charAt(0).toUpperCase() + age.slice(1);
+    }
+
+    return { gender, age };
+  }
+
+  function populateRecordFilterOptions() {
+    if (recordFiltersPopulated || !state.data.records.length) return;
+    recordFiltersPopulated = true;
+
+    const ageSet = new Set();
+    const clubSet = new Set();
+    const genderSet = new Set();
+
+    for (const rec of state.data.records) {
+      const parsed = parseRecordClass(rec.class_name);
+      if (parsed.age) ageSet.add(parsed.age);
+      if (parsed.gender) genderSet.add(parsed.gender);
+      const club = String(rec.club || "").trim();
+      if (club) clubSet.add(club);
+    }
+
+    const sortedAges = [...ageSet].sort((a, b) => {
+      const ia = AGE_ORDER.indexOf(a);
+      const ib = AGE_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "nb-NO");
+    });
+
+    const elAge = document.getElementById("filter-age");
+    if (elAge) {
+      elAge.innerHTML =
+        `<option value="">Alle aldre</option>` +
+        sortedAges
+          .map((age) => `<option value="${escapeHtml(age)}">${escapeHtml(age)}</option>`)
+          .join("");
+      elAge.value = state.filters.age;
+    }
+
+    const elGender = document.getElementById("filter-gender");
+    if (elGender) {
+      const labels = [
+        { val: "damer", label: "Damer / Jenter" },
+        { val: "herrer", label: "Herrer / Gutter" },
+        { val: "mixed", label: "Mixed" },
+        { val: "annet", label: "Åpen / Annet" },
+      ].filter((g) => genderSet.has(g.val));
+      elGender.innerHTML =
+        `<option value="">Alle kjønn</option>` +
+        labels
+          .map((g) => `<option value="${g.val}">${g.label}</option>`)
+          .join("");
+      elGender.value = state.filters.gender;
+    }
+
+    const clubList = document.getElementById("record-clubs-list");
+    if (clubList) {
+      const sortedClubs = [...clubSet].sort((a, b) => a.localeCompare(b, "nb-NO"));
+      clubList.innerHTML = sortedClubs
+        .map((c) => `<option value="${escapeHtml(c)}"></option>`)
+        .join("");
+    }
+  }
+
+  function syncRecordFilterVisibility(tab) {
+    const isRecordsTab = tab === "records";
+    const mode = isRecordsTab ? state.recordsMode : "other";
+    const isRecords = mode === "records";
+    const isNbfRank = mode === "nbf-ranking";
+    const isWaRank = mode === "wa-ranking";
+
+    const elGroups = document.getElementById("filter-groups");
+    const elAthleteGroup = document.getElementById("group-record-athlete");
+    const elFieldGeo = document.getElementById("field-geo");
+    const elFieldClub = document.getElementById("field-club");
+    const elFieldPeriod = document.getElementById("field-period");
+    const elPlaceGroup = elFieldGeo?.closest(".filter-group");
+    const elDiscField = elDiscipline?.closest(".filter-field");
+    const elAgeField = document.getElementById("filter-age")?.closest(".filter-field");
+    const elPlaceLabel = document.getElementById("group-place-time-label");
+    const elPeriodLabel = document.getElementById("label-period");
+
+    if (elGroups) {
+      elGroups.classList.toggle("has-record-filters", isRecords || isNbfRank);
+    }
+    if (elAthleteGroup) elAthleteGroup.hidden = !isRecordsTab;
+    if (elDiscField) elDiscField.hidden = isWaRank;
+    if (elAgeField) elAgeField.hidden = isWaRank;
+
+    if (elPlaceGroup) elPlaceGroup.hidden = isWaRank;
+    if (elFieldGeo) elFieldGeo.hidden = isRecordsTab;
+    if (elFieldClub) elFieldClub.hidden = !(isRecords || isNbfRank);
+    if (elFieldPeriod) elFieldPeriod.hidden = isNbfRank || isWaRank;
+
+    if (elPlaceLabel) {
+      elPlaceLabel.textContent = isRecords
+        ? "Klubb & status"
+        : isNbfRank
+          ? "Klubb"
+          : "Sted & tid";
+    }
+    if (elPeriodLabel) elPeriodLabel.textContent = isRecords ? "Status" : "Tidsperiode";
+  }
+
   function getFilteredItems() {
     const tab = state.activeTab;
-    const { search, bow, discipline, geo, period } = state.filters;
+    const { search, bow, discipline, geo, period, gender, age, club } = state.filters;
 
     if (tab === "events") {
+      const dist = state.distance;
+      const useDistance =
+        dist.active && Number.isFinite(dist.lat) && Number.isFinite(dist.lon);
+
       const nbfItems = state.data.calendar.map((ev) => ({
         ...ev,
         _kind: "nbf",
@@ -582,32 +879,67 @@
             : [...nbfItems, ...waItems];
 
       const periodTab = period === "next-90d" ? "wa" : "calendar";
-      const items = pool.filter(
-        (item) =>
-          hasTaxonomyMatch(item, "bow_class", bow) &&
-          hasTaxonomyMatch(item, "discipline", discipline) &&
-          hasTaxonomyMatch(item, "geography", geo) &&
-          matchesPeriod(item, periodTab, period) &&
-          matchesSearch(item, search)
-      );
+      const items = [];
+      for (const item of pool) {
+        if (
+          !hasTaxonomyMatch(item, "bow_class", bow) ||
+          !hasTaxonomyMatch(item, "discipline", discipline) ||
+          !hasTaxonomyMatch(item, "geography", geo) ||
+          !matchesPeriod(item, periodTab, period) ||
+          !matchesSearch(item, search)
+        ) {
+          continue;
+        }
+
+        if (useDistance) {
+          const evLat = Number(item.lat);
+          const evLon = Number(item.lon);
+          if (!Number.isFinite(evLat) || !Number.isFinite(evLon)) continue;
+          const km = haversineKm(dist.lat, dist.lon, evLat, evLon);
+          if (km > dist.radiusKm) continue;
+          items.push({ ...item, _distanceKm: km });
+        } else {
+          items.push(item);
+        }
+      }
+
+      if (useDistance && dist.sortBy === "distance") {
+        return items.sort((a, b) => {
+          const diff = (a._distanceKm ?? Infinity) - (b._distanceKm ?? Infinity);
+          if (Math.abs(diff) > 0.05) return diff;
+          return String(a.start || "").localeCompare(String(b.start || ""));
+        });
+      }
 
       const desc = period === "past";
-      return [...items].sort((a, b) => {
+      return items.sort((a, b) => {
         const cmp = String(a.start || "").localeCompare(String(b.start || ""));
         return desc ? -cmp : cmp;
       });
     }
 
-    const items = state.data[tab].filter(
-      (item) =>
-        hasTaxonomyMatch(item, "bow_class", bow) &&
-        hasTaxonomyMatch(item, "discipline", discipline) &&
-        hasTaxonomyMatch(item, "geography", geo) &&
-        matchesPeriod(item, tab, period) &&
-        matchesSearch(item, search)
-    );
+    const clubQuery = (club || "").trim().toLowerCase();
 
-    return items;
+    return state.data[tab].filter((item) => {
+      if (!hasTaxonomyMatch(item, "bow_class", bow)) return false;
+      if (!hasTaxonomyMatch(item, "discipline", discipline)) return false;
+      if (tab !== "records" && !hasTaxonomyMatch(item, "geography", geo)) return false;
+      if (!matchesPeriod(item, tab, period)) return false;
+      if (!matchesSearch(item, search)) return false;
+
+      if (tab === "records") {
+        if (gender || age) {
+          const parsed = parseRecordClass(item.class_name);
+          if (gender && parsed.gender !== gender) return false;
+          if (age && parsed.age !== age) return false;
+        }
+        if (clubQuery && !String(item.club || "").toLowerCase().includes(clubQuery)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
   }
 
   // --- Rendering per fane ---
@@ -674,6 +1006,9 @@
         const sourceBadge = isWa
           ? '<span class="badge badge-status-active">World Archery</span>'
           : '<span class="badge badge-bow">NBF</span>';
+          const distBadge = Number.isFinite(ev._distanceKm)
+          ? `<span class="badge badge-distance">${escapeHtml(formatKm(ev._distanceKm))}</span>`
+          : "";
 
         return `
           <article
@@ -687,6 +1022,7 @@
             <div class="event-main">
               <div class="event-title-row">
                 ${sourceBadge}
+                ${distBadge}
                 <h3>${escapeHtml(ev.title || "Uten tittel")}</h3>
               </div>
               <p class="event-sub">${escapeHtml(subtitleParts.join(" · "))}</p>
@@ -989,6 +1325,13 @@
   }
 
   function buildEventsShellHtml(view) {
+    const dist = state.distance;
+    const isDrawerOpen = Boolean(dist.panelOpen || dist.pickingOnMap || dist.statusText);
+    const radiusOptions = DISTANCE_RADII.map(
+      (km) =>
+        `<option value="${km}" ${dist.radiusKm === km ? "selected" : ""}>${km} km</option>`
+    ).join("");
+
     const mapPane = `
       <div class="events-map-pane">
         <div class="events-map-head">
@@ -997,8 +1340,68 @@
             <span class="legend-item"><span class="legend-dot dot-wa"></span>World Archery</span>
             <span class="legend-item"><span class="legend-dot dot-media"></span>Historisk</span>
           </div>
-          <button type="button" class="map-fit-btn" id="map-fit-btn">Tilpass utsnitt</button>
+          <div class="map-head-actions">
+            <div class="map-radius-control">
+              <button
+                type="button"
+                id="distance-toggle-btn"
+                class="map-fit-btn map-radius-toggle ${dist.active ? "has-radius" : ""}"
+                aria-expanded="${String(isDrawerOpen)}"
+                aria-controls="map-distance-drawer"
+                title="Filtrer stevner etter avstand fra et sted"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+                <span id="distance-toggle-label">${dist.active ? escapeHtml(`${dist.label} · ${dist.radiusKm} km`) : "Radius"}</span>
+              </button>
+              <button
+                type="button"
+                id="distance-quick-clear"
+                class="map-radius-clear"
+                title="Fjern avstandsfilter"
+                aria-label="Fjern avstandsfilter"
+                ${dist.active ? "" : "hidden"}
+              >✕</button>
+            </div>
+            <button type="button" class="map-fit-btn" id="map-fit-btn">Tilpass</button>
+          </div>
         </div>
+
+        <div class="map-distance-drawer" id="map-distance-drawer" ${isDrawerOpen ? "" : "hidden"}>
+          <form class="map-distance-form" id="distance-form" autocomplete="off">
+            <input
+              type="search"
+              id="distance-input"
+              placeholder="Sted, kommune eller postnr…"
+              value="${escapeHtml(dist.label)}"
+              aria-label="Utgangspunkt for avstandssøk"
+            />
+            <select id="distance-radius" class="distance-select" aria-label="Maksimal avstand">
+              ${radiusOptions}
+            </select>
+            <button type="submit" class="distance-btn distance-btn-primary">Søk</button>
+            <button type="button" id="distance-geo-btn" class="distance-btn" title="Bruk enhetens posisjon">
+              Min pos.
+            </button>
+            <button type="button" id="distance-pick-btn" class="distance-btn ${dist.pickingOnMap ? "is-active" : ""}" title="Klikk et punkt rett i kartet">
+              Velg i kart
+            </button>
+          </form>
+
+          <div class="distance-meta" id="distance-meta" ${dist.active || dist.statusText || dist.pickingOnMap ? "" : "hidden"}>
+            <span class="distance-status" id="distance-status"></span>
+            <div class="distance-meta-actions" id="distance-active-controls" ${dist.active ? "" : "hidden"}>
+              <div class="distance-sort-group" role="group" aria-label="Sorter stevner">
+                <button type="button" class="distance-sort-btn ${dist.sortBy === "date" ? "active" : ""}" data-dist-sort="date">Dato</button>
+                <button type="button" class="distance-sort-btn ${dist.sortBy === "distance" ? "active" : ""}" data-dist-sort="distance">Nærmest</button>
+              </div>
+              <button type="button" id="distance-clear-btn" class="distance-clear-btn">✕ Fjern</button>
+            </div>
+          </div>
+        </div>
+
         <div id="archery-map-canvas" class="map-canvas ${view === "split" ? "map-canvas-split" : ""}" role="region" aria-label="Interaktivt stevnekart"></div>
       </div>
     `;
@@ -1040,6 +1443,65 @@
     `;
   }
 
+  function syncDistanceBarUI() {
+    const dist = state.distance;
+    const drawer = elContent.querySelector("#map-distance-drawer");
+    const toggleBtn = elContent.querySelector("#distance-toggle-btn");
+    const toggleLabel = elContent.querySelector("#distance-toggle-label");
+    const quickClear = elContent.querySelector("#distance-quick-clear");
+    const metaEl = elContent.querySelector("#distance-meta");
+    const statusEl = elContent.querySelector("#distance-status");
+    const activeControls = elContent.querySelector("#distance-active-controls");
+    const pickBtn = elContent.querySelector("#distance-pick-btn");
+    const radiusEl = elContent.querySelector("#distance-radius");
+    const inputEl = elContent.querySelector("#distance-input");
+
+    const isOpen = Boolean(dist.panelOpen || dist.pickingOnMap || dist.statusText);
+    if (drawer) drawer.hidden = !isOpen;
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("has-radius", dist.active);
+      toggleBtn.classList.toggle("is-open", isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+    if (toggleLabel) {
+      toggleLabel.textContent = dist.active
+        ? `${dist.label} · ${dist.radiusKm} km`
+        : "Radius";
+    }
+    if (quickClear) quickClear.hidden = !dist.active;
+
+    if (pickBtn) pickBtn.classList.toggle("is-active", dist.pickingOnMap);
+    if (radiusEl && Number(radiusEl.value) !== dist.radiusKm) {
+      radiusEl.value = String(dist.radiusKm);
+    }
+    if (inputEl && document.activeElement !== inputEl && dist.active && dist.label) {
+      inputEl.value = dist.label;
+    } else if (inputEl && document.activeElement !== inputEl && !dist.active && !dist.statusText) {
+      inputEl.value = "";
+    }
+
+    elContent.querySelectorAll(".distance-sort-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.distSort === dist.sortBy);
+    });
+
+    if (activeControls) activeControls.hidden = !dist.active;
+
+    if (metaEl && statusEl) {
+      if (dist.pickingOnMap) {
+        metaEl.hidden = false;
+        statusEl.textContent = "Klikk et punkt i kartet…";
+      } else if (dist.statusText) {
+        metaEl.hidden = false;
+        statusEl.textContent = dist.statusText;
+      } else if (dist.active) {
+        metaEl.hidden = false;
+        statusEl.textContent = `Innen ${dist.radiusKm} km fra ${dist.label} (luftlinje)`;
+      } else {
+        metaEl.hidden = true;
+        statusEl.textContent = "";
+      }
+    }
+  }
   function renderEventsTab({ fitMap = false } = {}) {
     const view = state.eventView;
     const totalEvents = state.data.calendar.length + state.data.wa.length;
@@ -1055,15 +1517,20 @@
       state.filters.discipline !== "" ||
       state.filters.geo !== "" ||
       state.filters.period !== DEFAULT_PERIOD.events ||
-      state.eventSource !== "all";
+      state.eventSource !== "all" ||
+      state.distance.active;
     elReset.hidden = !hasCustomFilter;
 
     const nbfHits = filtered.filter((e) => e._kind === "nbf").length;
     const waHits = filtered.filter((e) => e._kind === "wa").length;
+    const radiusSuffix = state.distance.active
+      ? ` innen ${state.distance.radiusKm} km`
+      : "";
+
     if (view === "map") {
-      elSummary.textContent = `Viser ${filtered.length} stevner på kartet (${nbfHits} NBF · ${waHits} World Archery)`;
+      elSummary.textContent = `Viser ${filtered.length} stevner${radiusSuffix} på kartet (${nbfHits} NBF · ${waHits} World Archery)`;
     } else {
-      elSummary.textContent = `Viser ${visible.length} av ${filtered.length} stevner (${nbfHits} NBF · ${waHits} World Archery · ${totalEvents} totalt)`;
+      elSummary.textContent = `Viser ${visible.length} av ${filtered.length} stevner${radiusSuffix} (${nbfHits} NBF · ${waHits} World Archery · ${totalEvents} totalt)`;
     }
 
     const existingShell = elContent.querySelector(".events-shell");
@@ -1085,18 +1552,28 @@
       });
     }
 
+    syncDistanceBarUI();
+
     if (view !== "map") {
       const listSlot = elContent.querySelector(".events-list-slot");
       if (listSlot) {
         listSlot.innerHTML =
           filtered.length === 0
-            ? `<div class="empty-state">Ingen stevner matcher gjeldende filtre. Prøv en annen kilde, bredere tidsperiode eller nullstill filtrene.</div>`
+            ? `<div class="empty-state">Ingen stevner matcher gjeldende filtre${state.distance.active ? " eller radius" : ""}. Prøv en større radius, annen tidsperiode eller nullstill filtrene.</div>`
             : renderEventList(visible, { compact: view === "split" });
       }
     }
 
     if (view !== "list" && window.ArcheryMap) {
-      window.ArcheryMap.update(filtered, { fit: fitMap || needsRemount });
+      window.ArcheryMap.update(filtered, {
+        fit: fitMap || needsRemount,
+        distance: state.distance,
+      });
+      if (state.distance.pickingOnMap) {
+        window.ArcheryMap.setPickMode(true, (lat, lon) => {
+          applyDistanceOrigin(lat, lon, formatCoordLabel(lat, lon));
+        });
+      }
       window.ArcheryMap.invalidateSize();
     }
 
@@ -1107,11 +1584,13 @@
       elLoadMore.textContent = `Vis flere (${filtered.length - visible.length} gjenstår)`;
     }
   }
-
-  function render(options = {}) {
+function render(options = {}) {
     syncMergedCounts();
 
     const tab = state.activeTab;
+    populateRecordFilterOptions();
+    syncRecordFilterVisibility(tab);
+
     elFiltersPanel.hidden = false;
     elToolbar.hidden = false;
 
@@ -1122,6 +1601,50 @@
 
     if (window.ArcheryMap) {
       window.ArcheryMap.destroy();
+    }
+
+    // NBF Ranking eller World Archery Ranking under "Rekorder & Ranking"-fanen
+    if (tab === "records" && state.recordsMode !== "records" && window.ArcheryRankings) {
+      updateExportButton(0);
+
+      const rk = window.ArcheryRankings;
+      if (!rk.store.loaded) {
+        elContent.innerHTML = `${rk.renderModeBar(state.recordsMode)}<div class="empty-state">Laster rankingdata…</div>`;
+        elLoadMoreWrap.hidden = true;
+        rk.ensureLoaded().then(() => render());
+        return;
+      }
+
+      const isNbf = state.recordsMode === "nbf-ranking";
+      const allFiltered = isNbf
+        ? rk.getFilteredNbf(state.filters)
+        : rk.getFilteredWa(state.filters);
+      const visible = allFiltered.slice(0, state.visibleCount);
+      const totalInMode = isNbf ? rk.store.nbf.items.length : rk.store.wa.items.length;
+
+      const hasCustom =
+        state.filters.search !== "" ||
+        state.filters.bow !== "" ||
+        (isNbf &&
+          (state.filters.discipline !== "" ||
+            state.filters.age !== "" ||
+            state.filters.club !== "")) ||
+        state.filters.gender !== "" ||
+        rk.hasCustomRankingFilter(state.recordsMode);
+      elReset.hidden = !hasCustom;
+
+      elSummary.textContent = `Viser ${visible.length} av ${allFiltered.length} skyttere (${totalInMode} totalt på ${isNbf ? "NBF-rankingen" : "World Archery-rankingen"})`;
+      elContent.innerHTML =
+        rk.renderModeBar(state.recordsMode) +
+        (isNbf ? rk.renderNbfTable(visible) : rk.renderWaTable(visible));
+
+      const showMore = visible.length < allFiltered.length;
+      elLoadMoreWrap.hidden = !showMore;
+      elLoadMore.hidden = !showMore;
+      if (showMore) {
+        elLoadMore.textContent = `Vis flere (${allFiltered.length - visible.length} gjenstår)`;
+      }
+      return;
     }
 
     elLoadMoreWrap.hidden = false;
@@ -1136,14 +1659,25 @@
       state.filters.search !== "" ||
       state.filters.bow !== "" ||
       state.filters.discipline !== "" ||
-      state.filters.geo !== "" ||
+      (tab !== "records" && state.filters.geo !== "") ||
+      (tab === "records" &&
+        (state.filters.gender !== "" ||
+          state.filters.age !== "" ||
+          state.filters.club !== "")) ||
       state.filters.period !== DEFAULT_PERIOD[tab];
 
     elReset.hidden = !hasCustomFilter;
     elSummary.textContent = `Viser ${visible.length} av ${filtered.length} treff (${totalInTab} totalt i fanen)`;
 
+    const modeBar =
+      tab === "records" && window.ArcheryRankings
+        ? window.ArcheryRankings.renderModeBar("records")
+        : "";
+
     if (state.loadErrors[tab] && totalInTab === 0) {
-      elContent.innerHTML = `
+      elContent.innerHTML =
+        modeBar +
+        `
         <div class="empty-state">
           Fant ikke <code>${escapeHtml(DATA_SOURCES[tab])}</code> ennå (${escapeHtml(state.loadErrors[tab])}).<br />
           Kjør Python-skriptene først for å generere datafilene.
@@ -1153,7 +1687,9 @@
     }
 
     if (filtered.length === 0) {
-      elContent.innerHTML = `
+      elContent.innerHTML =
+        modeBar +
+        `
         <div class="empty-state">
           Ingen treff med gjeldende filtre. Prøv å velge en bredere tidsperiode eller nullstille filtrene.
         </div>`;
@@ -1161,15 +1697,17 @@
       return;
     }
 
-    if (tab === "media") elContent.innerHTML = renderMedia(visible);
-    else elContent.innerHTML = renderRecords(visible);
+    if (tab === "media") {
+      elContent.innerHTML = renderMedia(visible);
+    } else {
+      elContent.innerHTML = modeBar + renderRecords(visible);
+    }
 
     elLoadMore.hidden = visible.length >= filtered.length;
     if (!elLoadMore.hidden) {
       elLoadMore.textContent = `Vis flere (${filtered.length - visible.length} gjenstår)`;
     }
   }
-
   function syncPeriodSelect() {
     const options = PERIOD_OPTIONS[state.activeTab];
     if (!options) return;
@@ -1232,7 +1770,94 @@
     });
   });
 
+  elContent.addEventListener("submit", async (event) => {
+    if (event.target.id !== "distance-form") return;
+    event.preventDefault();
+
+    const inputEl = elContent.querySelector("#distance-input");
+    const query = inputEl ? inputEl.value.trim() : "";
+    if (!query) {
+      clearDistanceSearch();
+      return;
+    }
+
+    state.distance.pickingOnMap = false;
+    state.distance.statusText = `Søker etter «${query}»…`;
+    syncDistanceBarUI();
+
+    const hit = await geocodeOriginPlace(query);
+    if (!hit) {
+      state.distance.statusText = `Fant ikke «${query}». Prøv postnummer, kommune eller velg punkt i kartet.`;
+      syncDistanceBarUI();
+      return;
+    }
+
+    applyDistanceOrigin(hit.lat, hit.lon, hit.label);
+  });
+
+  elContent.addEventListener("change", (event) => {
+    if (event.target.id === "distance-radius") {
+      state.distance.radiusKm = Number(event.target.value) || 100;
+      if (state.distance.active) {
+        state.visibleCount = PAGE_SIZE;
+        render({ fitMap: true });
+      }
+    }
+    if (event.target.id === "nbf-rank-season" && window.ArcheryRankings) {
+      window.ArcheryRankings.store.nbfSeason = event.target.value;
+      state.visibleCount = PAGE_SIZE;
+      render();
+      return;
+    }
+    if (event.target.id === "nbf-rank-round" && window.ArcheryRankings) {
+      window.ArcheryRankings.store.nbfRound = event.target.value;
+      state.visibleCount = PAGE_SIZE;
+      render();
+      return;
+    }
+    if (event.target.id === "wa-rank-noc" && window.ArcheryRankings) {
+      window.ArcheryRankings.store.waNoc = event.target.value;
+      state.visibleCount = PAGE_SIZE;
+      render();
+      return;
+    }
+  });
+
   elContent.addEventListener("click", (event) => {
+    const modeBtn = event.target.closest(".records-mode-pill");
+    if (modeBtn) {
+      const nextMode = modeBtn.dataset.recordsMode;
+      if (nextMode && nextMode !== state.recordsMode) {
+        state.recordsMode = nextMode;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      }
+      return;
+    }
+
+    if (event.target.closest("#wa-nor-toggle") && window.ArcheryRankings) {
+      window.ArcheryRankings.store.waNorOnly = !window.ArcheryRankings.store.waNorOnly;
+      state.visibleCount = PAGE_SIZE;
+      render();
+      return;
+    }
+    if (event.target.closest("#distance-toggle-btn")) {
+      state.distance.panelOpen = !state.distance.panelOpen;
+      if (!state.distance.panelOpen) {
+        state.distance.pickingOnMap = false;
+        state.distance.statusText = "";
+        if (window.ArcheryMap) window.ArcheryMap.setPickMode(false, null);
+      }
+      syncDistanceBarUI();
+      if (window.ArcheryMap) window.ArcheryMap.invalidateSize();
+      return;
+    }
+
+    if (event.target.closest("#distance-quick-clear")) {
+      state.distance.panelOpen = false;
+      clearDistanceSearch();
+      return;
+    }
     const sourceBtn = event.target.closest(".event-source-pill");
     if (sourceBtn) {
       const nextSource = sourceBtn.dataset.eventSource;
@@ -1240,7 +1865,7 @@
         state.eventSource = nextSource;
         state.visibleCount = PAGE_SIZE;
         state.selectedEventKey = null;
-        render({ fitMap: true });
+        render({ fitMap: !state.distance.active });
       }
       return;
     }
@@ -1257,6 +1882,67 @@
 
     if (event.target.closest("#map-fit-btn")) {
       if (window.ArcheryMap) window.ArcheryMap.fitToMarkers(true);
+      return;
+    }
+
+    if (event.target.closest("#distance-geo-btn")) {
+      if (!navigator.geolocation) {
+        state.distance.statusText = "Nettleseren støtter ikke posisjonering.";
+        syncDistanceBarUI();
+        return;
+      }
+      state.distance.pickingOnMap = false;
+      state.distance.statusText = "Henter posisjonen din…";
+      syncDistanceBarUI();
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          applyDistanceOrigin(pos.coords.latitude, pos.coords.longitude, "Min posisjon");
+        },
+        () => {
+          state.distance.statusText = "Fikk ikke tilgang til posisjon. Søk etter sted eller velg i kartet.";
+          syncDistanceBarUI();
+        },
+        { enableHighAccuracy: false, timeout: 10000 }
+      );
+      return;
+    }
+
+    if (event.target.closest("#distance-pick-btn")) {
+      const nextPicking = !state.distance.pickingOnMap;
+      state.distance.pickingOnMap = nextPicking;
+      state.distance.statusText = "";
+
+      if (nextPicking && state.eventView === "list") {
+        state.eventView = window.innerWidth >= 1024 ? "split" : "map";
+        render({ fitMap: false });
+        return;
+      }
+
+      if (window.ArcheryMap) {
+        window.ArcheryMap.setPickMode(
+          nextPicking,
+          nextPicking
+            ? (lat, lon) => applyDistanceOrigin(lat, lon, formatCoordLabel(lat, lon))
+            : null
+        );
+      }
+      syncDistanceBarUI();
+      return;
+    }
+
+    const sortBtn = event.target.closest(".distance-sort-btn");
+    if (sortBtn) {
+      const nextSort = sortBtn.dataset.distSort;
+      if (nextSort && nextSort !== state.distance.sortBy) {
+        state.distance.sortBy = nextSort;
+        render({ fitMap: false });
+      }
+      return;
+    }
+
+    if (event.target.closest("#distance-clear-btn")) {
+      clearDistanceSearch();
       return;
     }
 
@@ -1299,7 +1985,47 @@
     if (!elStatsModal) return;
     elStatsModal.hidden = true;
     document.body.style.overflow = "";
-  }
+  }const elGenderFilter = document.getElementById("filter-gender");
+const elAgeFilter = document.getElementById("filter-age");
+const elClubFilter = document.getElementById("filter-club");
+
+if (elGenderFilter) {
+  elGenderFilter.addEventListener("change", () => {
+    state.filters.gender = elGenderFilter.value;
+    state.visibleCount = PAGE_SIZE;
+    render();
+  });
+}
+if (elAgeFilter) {
+  elAgeFilter.addEventListener("change", () => {
+    state.filters.age = elAgeFilter.value;
+    state.visibleCount = PAGE_SIZE;
+    render();
+  });
+}
+if (elClubFilter) {
+  elClubFilter.addEventListener("input", () => {
+    state.filters.club = elClubFilter.value;
+    state.visibleCount = PAGE_SIZE;
+    render();
+  });
+}
+if (elReset) {
+  elReset.addEventListener("click", () => {
+    const hadRecordFilter =
+      state.filters.gender || state.filters.age || state.filters.club;
+    const hadRankFilter = window.ArcheryRankings?.hasCustomRankingFilter(state.recordsMode);
+      if (window.ArcheryRankings) window.ArcheryRankings.resetRankingFilters();
+      state.filters.gender = "";
+    state.filters.age = "";
+    state.filters.club = "";
+    if (elGenderFilter) elGenderFilter.value = "";
+    if (elAgeFilter) elAgeFilter.value = "";
+    if (elClubFilter) elClubFilter.value = "";
+    if (hadRecordFilter) render();
+    if (hadRecordFilter || hadRankFilter) render();
+  });
+}
 
   if (elOpenStats) elOpenStats.addEventListener("click", openStatsModal);
   if (elCloseStats) elCloseStats.addEventListener("click", closeStatsModal);
@@ -1395,6 +2121,7 @@
     state.eventSource = "all";
     elPeriod.value = state.filters.period;
     state.visibleCount = PAGE_SIZE;
+    clearDistanceSearch({ rerender: false });
     render();
   });
 
@@ -1454,28 +2181,35 @@
       applyPreference("system");
     }
   });
-})();// --- Sammenleggbare filterkategorier og aktiv-teller ---
+})();
+
+// --- Sammenleggbare filterkategorier og aktiv-teller ---
 (function initFilterDrawer() {
   const toggleBtn = document.getElementById("toggle-filters");
   const groups = document.getElementById("filter-groups");
   const badge = document.getElementById("active-filter-count");
   if (!toggleBtn || !groups) return;
 
-  const selects = ["filter-bow", "filter-discipline", "filter-geo", "filter-period"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
+  const filterIds = [
+    "filter-bow", "filter-discipline", "filter-geo",
+    "filter-period", "filter-gender", "filter-age", "filter-club",
+  ];
+  const controls = filterIds.map((id) => document.getElementById(id)).filter(Boolean);
 
   function updateCount() {
     if (!badge) return;
+    const isRecords = groups.classList.contains("has-record-filters");
     let count = 0;
-    const bow = document.getElementById("filter-bow");
-    const disc = document.getElementById("filter-discipline");
-    const geo = document.getElementById("filter-geo");
+
+    const val = (id) => (document.getElementById(id)?.value || "").trim();
     const period = document.getElementById("filter-period");
 
-    if (bow && bow.value) count += 1;
-    if (disc && disc.value) count += 1;
-    if (geo && geo.value) count += 1;
+    if (val("filter-bow")) count += 1;
+    if (val("filter-discipline")) count += 1;
+    if (!isRecords && val("filter-geo")) count += 1;
+    if (isRecords && val("filter-gender")) count += 1;
+    if (isRecords && val("filter-age")) count += 1;
+    if (isRecords && val("filter-club")) count += 1;
     if (period && period.selectedIndex > 0) count += 1;
 
     badge.textContent = String(count);
@@ -1487,12 +2221,13 @@
     toggleBtn.setAttribute("aria-expanded", String(!collapsed));
   });
 
-  selects.forEach((el) => el.addEventListener("change", updateCount));
+  controls.forEach((el) => {
+    el.addEventListener("change", updateCount);
+    if (el.tagName === "INPUT") el.addEventListener("input", updateCount);
+  });
 
   const resetBtn = document.getElementById("reset-filters");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => setTimeout(updateCount, 0));
-  }
+  if (resetBtn) resetBtn.addEventListener("click", () => setTimeout(updateCount, 0));
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => setTimeout(updateCount, 0));
   });

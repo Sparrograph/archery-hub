@@ -61,8 +61,8 @@
         Stevner <span class="tab-count" id="count-events">0</span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="records">
-        Norske rekorder <span class="tab-count" id="count-records">0</span>
-      </button>
+     Rekorder &amp; Ranking <span class="tab-count" id="count-records">0</span>
+   </button>
     </nav>
 
     <section class="filters" id="filters-panel" aria-label="Søk og filtre">
@@ -129,13 +129,39 @@
           </div>
         </div>
 
-        <div class="filter-group" role="group" aria-labelledby="group-place-time">
-          <div class="filter-group-title" id="group-place-time">
-            <span class="group-dot group-dot-bronze" aria-hidden="true"></span>
-            Sted &amp; tid
+        <div class="filter-group" id="group-record-athlete" role="group" aria-labelledby="group-athlete-title" hidden>
+          <div class="filter-group-title" id="group-athlete-title">
+            <span class="group-dot group-dot-gold" aria-hidden="true"></span>
+            Utøver
           </div>
           <div class="filter-group-fields">
             <div class="filter-field">
+              <label for="filter-gender">Kjønn</label>
+              <select id="filter-gender">
+                <option value="">Alle kjønn</option>
+                <option value="damer">Damer / Jenter</option>
+                <option value="herrer">Herrer / Gutter</option>
+                <option value="mixed">Mixed</option>
+                <option value="annet">Åpen / Annet</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-age">Aldersklasse</label>
+              <select id="filter-age">
+                <option value="">Alle aldre</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-group" role="group" aria-labelledby="group-place-time">
+          <div class="filter-group-title" id="group-place-time">
+            <span class="group-dot group-dot-bronze" aria-hidden="true"></span>
+            <span id="group-place-time-label">Sted &amp; tid</span>
+          </div>
+          <div class="filter-group-fields">
+            <div class="filter-field" id="field-geo">
               <label for="filter-geo">Geografi</label>
               <select id="filter-geo">
                 <option value="">All geografi</option>
@@ -157,13 +183,25 @@
               </select>
             </div>
 
-            <div class="filter-field">
-              <label for="filter-period">Tidsperiode</label>
+            <div class="filter-field" id="field-club" hidden>
+              <label for="filter-club">Klubb</label>
+              <input
+                type="search"
+                id="filter-club"
+                list="record-clubs-list"
+                placeholder="Alle klubber…"
+                autocomplete="off"
+              />
+              <datalist id="record-clubs-list"></datalist>
+            </div>
+
+            <div class="filter-field" id="field-period">
+              <label for="filter-period" id="label-period">Tidsperiode</label>
               <select id="filter-period"></select>
             </div>
           </div>
         </div>
-      </div>
+      
     </section>
     <div class="toolbar" id="toolbar">
       <p id="results-summary" class="results-summary"></p>
@@ -234,6 +272,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
 <script src="./map.js" defer></script>
+<script src="./rankings.js"></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
