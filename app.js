@@ -131,6 +131,7 @@
   const elMediaSource = document.getElementById("filter-media-source");
   const elMediaTopic = document.getElementById("filter-media-topic");
   const elNextStrip = document.getElementById("next-events-strip");
+  const elRecordBanner = document.getElementById("record-banner");
   const elMetaStatus = document.getElementById("meta-status");
 
   // --- Hjelpefunksjoner ---
@@ -1709,6 +1710,79 @@ const EUROPE_COUNTRY_RE =
     const diffDays = (startOfToday() - toDayDate(recDate)) / 86400000;
     return diffDays >= -1 && diffDays <= maxDays;
   }
+  const RECORD_BANNER_MAX_DAYS = 30;
+  const RECORD_BANNER_DISMISS_KEY = "archery-hub-dismissed-record-v1";
+
+  function getRecordBannerKey(rec) {
+    return [rec.record_date, rec.archer, rec.score, rec.division, rec.class_name]
+      .map((v) => String(v || "").trim())
+      .join("|");
+  }
+
+  function renderRecordBanner() {
+    if (!elRecordBanner) return;
+    if (state.activeTab !== "media") {
+      elRecordBanner.hidden = true;
+      return;
+    }
+
+    const fresh = (state.data.records || [])
+      .filter((rec) => isFreshRecord(rec, RECORD_BANNER_MAX_DAYS))
+      .sort((a, b) => {
+        const da = parseDate(a.record_date)?.getTime() || 0;
+        const db = parseDate(b.record_date)?.getTime() || 0;
+        return db - da;
+      });
+
+    if (fresh.length === 0) {
+      elRecordBanner.hidden = true;
+      return;
+    }
+
+    const latest = fresh[0];
+    const bannerKey = getRecordBannerKey(latest);
+    try {
+      if (localStorage.getItem(RECORD_BANNER_DISMISS_KEY) === bannerKey) {
+        elRecordBanner.hidden = true;
+        return;
+      }
+    } catch {}
+
+    const archer = [latest.archer, latest.club].filter(Boolean).join(" · ");
+    const category = [latest.division, latest.class_name].filter(Boolean).join(" / ");
+    const score = latest.score ? `${latest.score} p` : "";
+    const metaParts = [
+      category,
+      latest.round,
+      latest.record_date ? formatDateNo(latest.record_date) : "",
+    ].filter(Boolean);
+    const extraBadge =
+      fresh.length > 1
+        ? `<span class="record-banner-extra">+${fresh.length - 1} til siste ${RECORD_BANNER_MAX_DAYS} dager</span>`
+        : "";
+
+    elRecordBanner.dataset.recordKey = bannerKey;
+    elRecordBanner.innerHTML = `
+      <button type="button" class="record-banner-main" data-jump-records="true">
+        <span class="record-banner-pill">Ny norgesrekord</span>
+        <span class="record-banner-text">
+          <strong>${escapeHtml(archer || "Ny rekord")}</strong>
+          ${score ? `<span class="record-banner-score">${escapeHtml(score)}</span>` : ""}
+          ${metaParts.length ? `<span class="record-banner-meta">${escapeHtml(metaParts.join(" · "))}</span>` : ""}
+        </span>
+        ${extraBadge}
+        <span class="record-banner-cta" aria-hidden="true">Se rekorder →</span>
+      </button>
+      <button
+        type="button"
+        class="record-banner-close"
+        data-dismiss-record="true"
+        aria-label="Skjul rekordmelding"
+        title="Skjul til neste nye rekord"
+      >✕</button>
+    `;
+    elRecordBanner.hidden = false;
+  }
   function renderRecords(items) {
     const rows = items
       .map((rec) => {
@@ -2253,6 +2327,7 @@ function render(options = {}) {
     populateRecordFilterOptions();
     populateMediaSourceOptions();
     syncRecordFilterVisibility(tab);
+    renderRecordBanner();
     renderNextEventsStrip();
     syncUrlFromState();
     syncPresetButtons();
@@ -2817,6 +2892,25 @@ if (elNextStrip) {
       if (!btn) return;
       const targetTab = btn.dataset.jumpTab;
       if (targetTab) switchToTab(targetTab);
+    });
+  }
+  if (elRecordBanner) {
+    elRecordBanner.addEventListener("click", (event) => {
+      if (event.target.closest("[data-dismiss-record]")) {
+        const key = elRecordBanner.dataset.recordKey || "";
+        if (key) {
+          try {
+            localStorage.setItem(RECORD_BANNER_DISMISS_KEY, key);
+          } catch {}
+        }
+        elRecordBanner.hidden = true;
+        return;
+      }
+
+      if (event.target.closest("[data-jump-records]")) {
+        state.recordsMode = "records";
+        switchToTab("records");
+      }
     });
   }
   const elPresetApply = document.getElementById("preset-apply");

@@ -2665,4 +2665,115 @@ a.score-chip:hover {
   .glossary-box {
     grid-template-columns: 1fr;
   }
+}/* Automatisk "Ny norgesrekord"-banner */
+.record-banner {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(201, 138, 91, 0.45);
+  border-left: 3px solid var(--bronze-bright, #c98a5b);
+  background: linear-gradient(
+    90deg,
+    rgba(201, 138, 91, 0.14) 0%,
+    var(--surface) 45%
+  );
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.record-banner[hidden] {
+  display: none;
+}
+
+.record-banner-main {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  padding: 0.58rem 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.record-banner-main:hover .record-banner-cta {
+  text-decoration: underline;
+}
+
+.record-banner-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(201, 138, 91, 0.22);
+  color: var(--bronze-bright, #c98a5b);
+  white-space: nowrap;
+}
+
+.record-banner-text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  font-size: 0.86rem;
+}
+
+.record-banner-score {
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  color: var(--bronze-bright, #c98a5b);
+}
+
+.record-banner-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.record-banner-extra {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.record-banner-cta {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cobalt-bright, #4f8cff);
+  white-space: nowrap;
+}
+
+.record-banner-close {
+  appearance: none;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.record-banner-close:hover {
+  color: var(--text);
+  background: var(--bg-input);
+}
+
+@media (max-width: 680px) {
+  .record-banner-cta {
+    margin-left: 0;
+  }
 }
