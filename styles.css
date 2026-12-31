@@ -2119,4 +2119,43 @@ a.score-chip:hover {
 
 .ranking-table tr.is-nor-row {
   background: var(--cobalt-soft);
+}/* Merkevare-tittel: stram og teknisk/sportslig */
+
+.brand-title {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.24em;
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.brand-main {
+  color: var(--text);
+}
+
+.brand-hub {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05em 0.32em 0.07em;
+  border-radius: 7px;
+  font-size: 0.86em;
+  letter-spacing: 0.03em;
+  background: var(--cobalt-soft, rgba(59, 130, 246, 0.16));
+  color: var(--cobalt-bright, #60a5fa);
+  border: 1px solid var(--cobalt-border, rgba(96, 165, 250, 0.38));
+  transform: translateY(-0.04em);
+}
+
+.brand-tld {
+  margin-left: -0.14em;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.44em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--bronze-bright, #c98a5b);
 }
