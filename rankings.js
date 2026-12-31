@@ -77,7 +77,7 @@
           store.nbfRound = hitRound ? hitRound.id : store.nbf.rounds[0].id;
         }
       } else {
-        store.errors.nbf = nbfRes.reason?.message || "Kunne ikke laste NBF-ranking";
+        store.errors.nbf = nbfRes.reason?.message || "Kunne ikke laste Norgesranking (NBF)";
       }
 
       if (waRes.status === "fulfilled" && waRes.value) {
@@ -89,7 +89,7 @@
           source_url: waRes.value.source_url || "https://www.worldarchery.sport/world-ranking",
         };
       } else {
-        store.errors.wa = waRes.reason?.message || "Kunne ikke laste World Archery-ranking";
+        store.errors.wa = waRes.reason?.message || "Kunne ikke laste Verdensranking (WA)";
       }
 
       store.loaded = true;
@@ -150,7 +150,7 @@
   function renderModeBar(mode) {
     let rightControls = "";
 
-    if (mode === "nbf-ranking") {
+    if (mode === "Norgesranking (NBF)") {
       const seasonOpts = store.nbf.seasons
         .map(
           (s) =>
@@ -207,8 +207,8 @@
       <div class="events-controls-bar records-controls-bar">
         <div class="events-control-group" role="group" aria-label="Velg visning under Rekorder og Ranking">
           <button type="button" class="map-pill records-mode-pill ${mode === "records" ? "active" : ""}" data-records-mode="records">Norske rekorder</button>
-          <button type="button" class="map-pill records-mode-pill ${mode === "nbf-ranking" ? "active" : ""}" data-records-mode="nbf-ranking">NBF Ranking</button>
-          <button type="button" class="map-pill records-mode-pill ${mode === "wa-ranking" ? "active" : ""}" data-records-mode="wa-ranking">World Archery</button>
+          <button type="button" class="map-pill records-mode-pill ${mode === "Norgesranking (NBF)" ? "active" : ""}" data-records-mode="Norgesranking (NBF)">Norgesranking (NBF)</button>
+          <button type="button" class="map-pill records-mode-pill ${mode === "wa-ranking" ? "active" : ""}" data-records-mode="wa-ranking">Verdensranking (WA)</button>
         </div>
         ${rightControls}
       </div>
@@ -220,7 +220,7 @@
       return `<div class="empty-state">Fant ikke <code>data/nbf_ranking.json</code> ennå (${escapeHtml(store.errors.nbf)}).<br />Kjør <code>python scripts/fetch_rankings.py</code> først.</div>`;
     }
     if (!items.length) {
-      return `<div class="empty-state">Ingen skyttere på NBF-rankingen matcher gjeldende filtre. Prøv en annen sesong, runde eller nullstill filtrene.</div>`;
+      return `<div class="empty-state">Ingen skyttere på Norgesranking (NBF) matcher gjeldende filtre. Prøv en annen sesong, runde eller nullstill filtrene.</div>`;
     }
 
     const rows = items
@@ -290,7 +290,7 @@
       return `<div class="empty-state">Fant ikke <code>data/wa_ranking.json</code> ennå (${escapeHtml(store.errors.wa)}).<br />Kjør <code>python scripts/fetch_rankings.py</code> først.</div>`;
     }
     if (!items.length) {
-      return `<div class="empty-state">Ingen skyttere på World Archery-rankingen matcher gjeldende filtre.</div>`;
+      return `<div class="empty-state">Ingen skyttere på Verdensranking (WA) matcher gjeldende filtre.</div>`;
     }
 
     const rows = items

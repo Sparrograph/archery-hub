@@ -385,7 +385,8 @@
     const isEventTab = state.activeTab === "events";
     elExportIcs.hidden = !isEventTab || exportableCount === 0;
     if (!elExportIcs.hidden && !exportFeedbackTimer) {
-      elExportIcs.textContent = `Eksporter .ics (${exportableCount})`;
+      elExportIcs.textContent = `Legg i kalender (${exportableCount})`;
+      elExportIcs.title = "Last ned .ics-fil til kalenderen din";
     }
   }
 
@@ -685,7 +686,7 @@
       if (state.filters.mediaSource) params.set("source", state.filters.mediaSource);
       if (state.filters.mediaTopic) params.set("topic", state.filters.mediaTopic);
     } else if (tab === "events") {
-      if (state.eventSource && state.eventSource !== "all") params.set("src", state.eventSource);
+      if (state.eventSource && state.eventSource !== "nbf") params.set("src", state.eventSource);
       if (state.eventView && state.eventView !== (defaultEventView || "split")) {
         params.set("view", state.eventView);
       }
@@ -763,8 +764,8 @@
     if (saved) {
       btnApply.hidden = false;
       btnApply.classList.toggle("is-active", isActive);
-      btnApply.textContent = isActive ? "Mitt oppsett ✓" : "Mitt oppsett";
-      btnApply.title = `Bruk lagret oppsett (${formatPresetSummary(saved)})`;
+      btnApply.textContent = isActive ? "Mine valg ✓" : "Mine valg";
+      btnApply.title = `Bruk lagrede valg (${formatPresetSummary(saved)})`;
     } else {
       btnApply.hidden = true;
       btnApply.classList.remove("is-active");
@@ -773,12 +774,12 @@
     if (saved && isActive) {
       btnSave.hidden = false;
       btnSave.dataset.mode = "clear";
-      btnSave.textContent = "Fjern oppsett";
+      btnSave.textContent = "Fjern valg";
       btnSave.title = "Slett lagret oppsett fra denne nettleseren";
     } else if (current) {
       btnSave.hidden = false;
       btnSave.dataset.mode = "save";
-      btnSave.textContent = saved ? "Oppdater oppsett" : "Lagre oppsett";
+      btnSave.textContent = saved ? "Oppdater valg" : "Lagre mine valg";
       btnSave.title = `Lagre valgene lokalt i nettleseren (${formatPresetSummary(current)})`;
     } else {
       btnSave.hidden = true;
@@ -2089,9 +2090,9 @@ const EUROPE_COUNTRY_RE =
       <div class="events-shell" data-view="${view}">
         <div class="events-controls-bar">
           <div class="events-control-group" role="group" aria-label="Filtrer stevnekilde">
-            <button type="button" class="map-pill event-source-pill ${state.eventSource === "all" ? "active" : ""}" data-event-source="all">Alle kilder</button>
-            <button type="button" class="map-pill event-source-pill ${state.eventSource === "nbf" ? "active" : ""}" data-event-source="nbf">NBF (Norge)</button>
-            <button type="button" class="map-pill event-source-pill ${state.eventSource === "wa" ? "active" : ""}" data-event-source="wa">World Archery</button>
+            <button type="button" class="map-pill event-source-pill ${state.eventSource === "nbf" ? "active" : ""}" data-event-source="nbf">Norge (NBF)</button>
+            <button type="button" class="map-pill event-source-pill ${state.eventSource === "wa" ? "active" : ""}" data-event-source="wa">Internasjonalt (WA)</button>
+            <button type="button" class="map-pill event-source-pill ${state.eventSource === "all" ? "active" : ""}" data-event-source="all">Alle</button>
           </div>
           <div class="events-view-switch" role="group" aria-label="Velg stevnevisning">
             <button type="button" class="view-btn event-view-pill ${view === "list" ? "active" : ""}" data-event-view="list">Liste</button>
@@ -2189,10 +2190,10 @@ const EUROPE_COUNTRY_RE =
       : "";
 
     if (view === "map") {
-      elSummary.textContent = `Viser ${filtered.length} stevner${radiusSuffix} på kartet (${nbfHits} NBF · ${waHits} World Archery)`;
-    } else {
-      elSummary.textContent = `Viser ${visible.length} av ${filtered.length} stevner${radiusSuffix} (${nbfHits} NBF · ${waHits} World Archery · ${totalEvents} totalt)`;
-    }
+    elSummary.textContent = `Viser ${filtered.length} stevner${radiusSuffix} på kartet (${nbfHits} i Norge · ${waHits} internasjonalt)`;
+  } else {
+    elSummary.textContent = `Viser ${visible.length} av ${filtered.length} stevner${radiusSuffix} (${nbfHits} i Norge · ${waHits} internasjonalt)`;
+  }
 
     const existingShell = elContent.querySelector(".events-shell");
     const needsRemount = !existingShell || existingShell.dataset.view !== view;
@@ -2298,7 +2299,7 @@ function render(options = {}) {
         rk.hasCustomRankingFilter(state.recordsMode);
       elReset.hidden = !hasCustom;
 
-      elSummary.textContent = `Viser ${visible.length} av ${allFiltered.length} skyttere (${totalInMode} totalt på ${isNbf ? "NBF-rankingen" : "World Archery-rankingen"})`;
+      elSummary.textContent = `Viser ${visible.length} av ${allFiltered.length} skyttere (${totalInMode} på ${isNbf ? "Norgesrankingen" : "Verdensrankingen"})`;
       elContent.innerHTML =
         rk.renderModeBar(state.recordsMode) +
         (isNbf ? rk.renderNbfTable(visible) : rk.renderWaTable(visible));
@@ -2341,7 +2342,7 @@ function render(options = {}) {
        state.filters.period !== DEFAULT_PERIOD[tab];
 
  elReset.hidden = !hasCustomFilter;
- elSummary.textContent = `Viser ${visible.length} av ${filtered.length} treff (${totalInTab} totalt i fanen)`;
+ elSummary.textContent = `Viser ${visible.length} av ${filtered.length} treff `;
 
  if (tab === "media") {
    const mediaBadgeCount = [
@@ -2910,7 +2911,7 @@ if (elNextStrip) {
       period: DEFAULT_PERIOD[state.activeTab],
     };
     state.mediaType = "article";
-    state.eventSource = "all";
+    state.eventSource = "nbf";
     elPeriod.value = state.filters.period;
     state.visibleCount = PAGE_SIZE;
     clearDistanceSearch({ rerender: false });
@@ -2924,7 +2925,16 @@ if (elNextStrip) {
 
   initData();
 })();
-
+const elGlossaryToggle = document.getElementById("glossary-toggle");
+  const elGlossaryBox = document.getElementById("archery-glossary");
+  if (elGlossaryToggle && elGlossaryBox) {
+    elGlossaryToggle.addEventListener("click", () => {
+      const willOpen = elGlossaryBox.hidden;
+      elGlossaryBox.hidden = !willOpen;
+      elGlossaryToggle.setAttribute("aria-expanded", String(willOpen));
+      elGlossaryToggle.classList.toggle("is-open", willOpen);
+    });
+  }
 // --- Temavelger (lys / mørk / systemstandard) ---
 (function initThemeSwitcher() {
   const STORAGE_KEY = "archery-hub-theme";

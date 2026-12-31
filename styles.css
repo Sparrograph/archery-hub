@@ -2584,4 +2584,85 @@ a.score-chip:hover {
     justify-content: flex-start;
     flex-wrap: wrap;
   }
+}/* ?-knapp og begrepsforklaring i Utstyr & gren */
+.filter-group-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.filter-group-title-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.help-tip-btn {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.help-tip-btn:hover,
+.help-tip-btn.is-open {
+  border-color: var(--cobalt-border, var(--cobalt-bright, #4f8cff));
+  background: var(--cobalt-soft);
+  color: var(--cobalt-bright, #4f8cff);
+}
+
+.glossary-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.glossary-box[hidden] {
+  display: none;
+}
+
+.glossary-col strong {
+  color: var(--text);
+}
+
+.glossary-col > strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.glossary-col ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+@media (max-width: 680px) {
+  .glossary-box {
+    grid-template-columns: 1fr;
+  }
 }

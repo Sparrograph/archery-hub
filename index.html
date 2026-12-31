@@ -6,14 +6,14 @@
   <title>bueskytterhub.no – Nyheter, stevner, rekorder og ranking</title>
   <meta
     name="description"
-    content="Samlet, søkbart arkiv for norske og internasjonale bueskytternyheter, NBF-terminliste med .ics-eksport, World Archery-stevner og norske rekorder."
+    content="Alt om bueskyting – norske og internasjonale nyheter, stevner, rekorder og ranking."
   />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="nb_NO" />
   <meta property="og:title" content="bueskytterhub.no" />
   <meta
     property="og:description"
-    content="Samlet arkiv for nyheter, NBF-terminliste, World Archery-stevner og norske rekorder."
+    content="Alt om bueskyting – norske og internasjonale nyheter, stevner, rekorder og ranking."
   />
   <script>
     try {
@@ -38,7 +38,7 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1524'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23df3b4b' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='6.8' fill='none' stroke='%23edf2f7' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%234f8cff'/%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -47,7 +47,7 @@
         <h1 class="brand-title">
           <span class="brand-main">BUESKYTTER</span><span class="brand-hub"><span class="hub-h">H</span><span class="hub-u">U</span><span class="hub-b">B</span></span><span class="brand-tld">.no</span>
         </h1>
-        <p class="subtitle">Samlet arkiv for nyheter, stevner, rekorder og ranking</p>
+        <p class="subtitle">Alt om bueskyting – nyheter, stevner, rekorder og ranking</p>
       </div>
       <div class="header-actions">
         <div class="theme-switcher" role="group" aria-label="Velg fargetema">
@@ -82,8 +82,8 @@
           <input
             type="search"
             id="filter-search"
-            aria-label="Søk i arkivet"
-            placeholder="Søk i tittel, sted, land, klubb eller skytter…"
+            aria-label="Søk i nyheter, stevner, rekorder og ranking"
+            placeholder="Søk etter nyheter, stevner, klubb eller skytter…"
             autocomplete="off"
           />
         </div>
@@ -107,9 +107,39 @@
 
       <div class="filter-groups is-collapsed" id="filter-groups">
         <div class="filter-group" role="group" aria-labelledby="group-equipment">
-          <div class="filter-group-title" id="group-equipment">
-            <span class="group-dot group-dot-cobalt" aria-hidden="true"></span>
-            Utstyr &amp; gren
+          <div class="filter-group-title filter-group-title-row" id="group-equipment">
+            <span class="filter-group-title-left">
+              <span class="group-dot group-dot-cobalt" aria-hidden="true"></span>
+              Utstyr &amp; gren
+            </span>
+            <button
+              type="button"
+              id="glossary-toggle"
+              class="help-tip-btn"
+              aria-expanded="false"
+              aria-controls="archery-glossary"
+              title="Hva betyr bueklassene og grenene?"
+            >?</button>
+          </div>
+          <div id="archery-glossary" class="glossary-box" hidden>
+            <div class="glossary-col">
+              <strong>Bueklasser</strong>
+              <ul>
+                <li><strong>Barebow:</strong> Moderne recurvebue uten sikte eller stabilisatorer.</li>
+                <li><strong>Recurve:</strong> Olympisk bueklasse med sikte, klikker og stabilisatorer.</li>
+                <li><strong>Compound:</strong> Trinsebue med kabler, avtrekker og forstørrelsessikte.</li>
+                <li><strong>Tradisjonell:</strong> Trebue, langbue eller historisk bue uten siktehjelpemidler.</li>
+              </ul>
+            </div>
+            <div class="glossary-col">
+              <strong>Grener</strong>
+              <ul>
+                <li><strong>Skive:</strong> Utendørs mot runde målskiver på faste avstander.</li>
+                <li><strong>Inne:</strong> Vintersesong i hall på kortere avstand (vanligvis 18 m).</li>
+                <li><strong>Felt:</strong> Løype i skog og terreng med både kjente og ukjente avstander.</li>
+                <li><strong>3D:</strong> Skogsløype mot naturtro dyrefigurer i skum på ukjente avstander.</li>
+              </ul>
+            </div>
           </div>
           <div class="filter-group-fields">
             <div class="filter-field">
@@ -135,7 +165,6 @@
             </div>
           </div>
         </div>
-
         <div class="filter-group" id="group-record-athlete" role="group" aria-labelledby="group-athlete-title" hidden>
           <div class="filter-group-title" id="group-athlete-title">
             <span class="group-dot group-dot-gold" aria-hidden="true"></span>
@@ -248,10 +277,10 @@
       <p id="results-summary" class="results-summary"></p>
       <div class="toolbar-actions">
         <button type="button" id="preset-apply" class="btn-ghost btn-preset" hidden>
-          Mitt oppsett
+          Mine valg
         </button>
         <button type="button" id="preset-save" class="btn-ghost btn-preset" hidden>
-          Lagre oppsett
+          Lagre mine valg
         </button>
         <button
           type="button"
@@ -261,9 +290,14 @@
         >
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
           <span class="copy-link-label">Del lenke</span>
-        </button>
-        <button type="button" id="export-ics" class="btn-primary" hidden>
-          Eksporter .ics
+        <button
+          type="button"
+          id="export-ics"
+          class="btn-primary"
+          title="Last ned .ics-fil til kalenderen din"
+          hidden
+        >
+          Legg i kalender
         </button>
         <button type="button" id="reset-filters" class="btn-ghost" hidden>
           Nullstill filtre
@@ -284,7 +318,7 @@
     <div class="container footer-inner">
       <div class="footer-stats-bar">
         <span class="footer-stats-summary">
-          <strong>Arkiv:</strong>
+          <strong>Innhold:</strong>
           <span id="count-calendar">0</span> NBF-stevner
           <span class="footer-sep" aria-hidden="true">·</span>
           <span id="count-wa">0</span> World Archery
@@ -296,17 +330,20 @@
         <button type="button" id="open-stats-btn" class="footer-stats-btn">
           Se statistikk →
         </button>
-      </div><nav class="footer-links-bar" aria-label="Nyttige bueskytterlenker">
-        <span class="footer-links-label">Nyttig i hverdagen:</span>
-        <a href="https://www.ianseo.net/" target="_blank" rel="noopener noreferrer">Ianseo (live-resultater)</a>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="https://minidrett.nif.no/" target="_blank" rel="noopener noreferrer">Min Idrett (påmelding)</a>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="https://www.bueskyting.no/" target="_blank" rel="noopener noreferrer">NBF (regelverk &amp; klubber)</a>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="https://www.worldarchery.sport/" target="_blank" rel="noopener noreferrer">World Archery</a>
-      </nav>
-<div class="meta-status" id="meta-status">Laster arkiv…</div>
+      </div>
+      <nav class="footer-links-bar" aria-label="Nyttige bueskytterlenker">
+      <span class="footer-links-label">Nyttig i hverdagen:</span>
+      <a href="https://www.bueskyting.no/" target="_blank" rel="noopener noreferrer">Finn bueskytterklubb</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.ianseo.net/" target="_blank" rel="noopener noreferrer">Ianseo (live-resultater)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://minidrett.nif.no/" target="_blank" rel="noopener noreferrer">Min Idrett (påmelding)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.bueskyting.no/" target="_blank" rel="noopener noreferrer">NBF (regelverk &amp; info)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.worldarchery.sport/" target="_blank" rel="noopener noreferrer">World Archery</a>
+    </nav>
+<div class="meta-status" id="meta-status">Oppdaterer…</div>
       <p class="footer-credit">
         Laget av <strong>E. Bolstad</strong>
         <span class="footer-sep" aria-hidden="true">·</span>
@@ -337,7 +374,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
 <script src="./map.js" defer></script>
-<script src="./rankings.js"></script>
-<script src="./app.js?v=7" defer></script>
+<script src="./rankings.js?v=8"></script>
+<script src="./app.js?v=8" defer></script>
 </body>
 </html>
