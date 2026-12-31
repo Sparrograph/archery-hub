@@ -88,10 +88,13 @@
       gender: "",
       age: "",
       club: "",
+      mediaRegion: "",
+      mediaSource: "",
+      mediaTopic: "",
       period: DEFAULT_PERIOD.media,
     },
     visibleCount: PAGE_SIZE,
-    eventSource: "all", // "all" | "nbf" | "wa"
+    mediaType: "article", // "article" | "all" (60/40) | "video"
   eventView: window.innerWidth >= 1024 ? "split" : "list", // "list" | "map" | "split"
   selectedEventKey: null,
   recordsMode: "records", // "records" | "nbf-ranking" | "wa-ranking"
@@ -124,6 +127,9 @@
   const elExportIcs = document.getElementById("export-ics");
   const elReset = document.getElementById("reset-filters");
   const elLoadMore = document.getElementById("load-more");
+  const elMediaRegion = document.getElementById("filter-media-region");
+  const elMediaSource = document.getElementById("filter-media-source");
+  const elMediaTopic = document.getElementById("filter-media-topic");
   const elMetaStatus = document.getElementById("meta-status");
 
   // --- Hjelpefunksjoner ---
@@ -810,18 +816,227 @@ const DISTANCE_RADII = [25, 50, 100, 150, 200, 300, 500];
         .join("");
     }
   }
+const MAJOR_MEDIA_SOURCES = new Set([
+    "NBF Nyheter",
+    "Bueskydning Danmark",
+    "Bow International",
+    "Archery 360",
+    "Archery Historian",
+    "World Archery",
+    "Lancaster Archery Supply",
+    "Jake Kaminski",
+    "NUSensei",
+  ]);
 
+  function isVideoItem(item) {
+    return item?.type === "video";
+  }
+
+  function getMediaTags(item) {
+    const raw = Array.isArray(item?.tags) ? item.tags : [];
+    return raw.map((t) => String(t).toLowerCase().trim());
+  }
+
+  function isNorwegianMedia(item) {
+    const src = String(item?.source || "").toLowerCase();
+    const tags = getMediaTags(item);
+    return src === "nbf nyheter" || tags.includes("norge") || tags.includes("nbf");
+  }
+
+  function isNorwegianPressSource(item) {
+    if (isVideoItem(item)) return false;
+    const src = String(item?.source || "").trim();
+    if (!src || MAJOR_MEDIA_SOURCES.has(src)) return false;
+    return isNorwegianMedia(item);
+  }
+
+  function matchesMediaRegion(item, region) {
+    if (!region) return true;
+    const src = String(item?.source || "").toLowerCase();
+    const tags = getMediaTags(item);
+    if (region === "norge") return isNorwegianMedia(item);
+    if (region === "norden") {
+      return tags.includes("norden") || src === "bueskydning danmark";
+    }
+    if (region === "internasjonalt") {
+      return !isNorwegianMedia(item) || tags.includes("internasjonalt");
+    }
+    return true;
+  }
+
+  function matchesMediaSource(item, wantedSource) {
+    if (!wantedSource) return true;
+    if (wantedSource === "__norsk_presse__") return isNorwegianPressSource(item);
+    return String(item?.source || "").trim() === wantedSource;
+  }
+
+  function matchesMediaTopic(item, topic) {
+    if (!topic) return true;
+    const tags = getMediaTags(item);
+    const text = `${item?.title || ""} ${item?.summary || ""}`.toLowerCase();
+
+    if (topic === "nyheter") {
+      return (
+        tags.includes("nyheter") ||
+        tags.includes("nbf") ||
+        !isVideoItem(item)
+      );
+    }
+    if (topic === "utstyr") {
+      return (
+        tags.some((t) => ["utstyr", "tester", "produktnytt", "gear", "tuning"].includes(t)) ||
+        /\b(riser|limbs|test|review|bue|pil|piler|sikte|plunger|utstyr|release)\b/i.test(text)
+      );
+    }
+    if (topic === "teknikk") {
+      return (
+        tags.some((t) => ["teknikk", "guide", "tuning", "trening"].includes(t)) ||
+        /\b(teknikk|trening|form|release|anchor|tuning|tips|guide|how to)\b/i.test(text)
+      );
+    }
+    if (topic === "konkurranse") {
+      return (
+        tags.some((t) => ["konkurranse", "world-archery", "stevne"].includes(t)) ||
+        /\b(nm|vm|em|world cup|norgescup|mesterskap|finale|medalje|gull|sølv|bronse|kvalifisering)\b/i.test(text)
+      );
+    }
+    if (topic === "historie") {
+      return (
+        tags.some((t) => ["historie", "tradisjonell", "langbue"].includes(t)) ||
+        /\b(historie|historisk|longbow|langbue|tradisjonell|medieval|viking)\b/i.test(text)
+      );
+    }
+    return true;
+  }
+
+  let mediaSourcePopulated = false;
+  function populateMediaSourceOptions() {
+    if (mediaSourcePopulated || !elMediaSource || state.data.media.length === 0) return;
+
+    const articleCounts = new Map();
+    const videoCounts = new Map();
+    let pressCount = 0;
+
+    for (const item of state.data.media) {
+      const src = String(item?.source || "").trim();
+      if (!src) continue;
+      if (isVideoItem(item)) {
+        videoCounts.set(src, (videoCounts.get(src) || 0) + 1);
+      } else if (isNorwegianPressSource(item)) {
+        pressCount += 1;
+      } else {
+        articleCounts.set(src, (articleCounts.get(src) || 0) + 1);
+      }
+    }
+
+    const sortEntries = (map) =>
+      Array.from(map.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "nb"));
+
+    const articleOpts = sortEntries(articleCounts)
+      .map(([name, count]) => `<option value="${escapeHtml(name)}">${escapeHtml(name)} (${count})</option>`)
+      .join("");
+
+    const pressOpt =
+      pressCount > 0
+        ? `<option value="__norsk_presse__">Norsk presse – aviser m.fl. (${pressCount})</option>`
+        : "";
+
+    const videoOpts = sortEntries(videoCounts)
+      .map(([name, count]) => `<option value="${escapeHtml(name)}">${escapeHtml(name)} (${count})</option>`)
+      .join("");
+
+    elMediaSource.innerHTML = `
+      <option value="">Alle kilder</option>
+      <optgroup label="Artikler &amp; nyheter">
+        ${articleOpts}
+        ${pressOpt}
+      </optgroup>
+      <optgroup label="YouTube-kanaler">
+        ${videoOpts}
+      </optgroup>
+    `;
+    mediaSourcePopulated = true;
+  }
+
+  function interleaveMedia6040(items) {
+    const byDateDesc = (a, b) =>
+      String(b?.published || "").localeCompare(String(a?.published || ""));
+
+    const articles = items.filter((x) => !isVideoItem(x)).sort(byDateDesc);
+    const videos = items.filter((x) => isVideoItem(x)).sort(byDateDesc);
+
+    // Fast 3:2-fletting (60 % artikler, 40 % video)
+    const result = [];
+    let ai = 0;
+    let vi = 0;
+    while (ai < articles.length || vi < videos.length) {
+      for (let i = 0; i < 3 && ai < articles.length; i += 1) {
+        result.push(articles[ai++]);
+      }
+      for (let i = 0; i < 2 && vi < videos.length; i += 1) {
+        result.push(videos[vi++]);
+      }
+    }
+    return result;
+  }
+
+  function getMediaBaseItems() {
+    const { search, mediaRegion, mediaSource, mediaTopic, period } = state.filters;
+    return state.data.media.filter((item) => {
+      if (!matchesMediaRegion(item, mediaRegion)) return false;
+      if (!matchesMediaSource(item, mediaSource)) return false;
+      if (!matchesMediaTopic(item, mediaTopic)) return false;
+      if (!matchesPeriod(item, "media", period)) return false;
+      if (!matchesSearch(item, search)) return false;
+      return true;
+    });
+  }
+
+  function renderMediaTypeBar(baseItems) {
+    const articleCount = baseItems.filter((x) => !isVideoItem(x)).length;
+    const videoCount = baseItems.length - articleCount;
+    const active = state.mediaType;
+
+    const btn = (val, label, count, title = "") => `
+      <button
+        type="button"
+        class="media-type-pill${active === val ? " is-active" : ""}"
+        data-media-type="${val}"
+        aria-pressed="${active === val ? "true" : "false"}"
+        ${title ? `title="${escapeHtml(title)}"` : ""}
+      >
+        <span>${label}</span>
+        <span class="media-pill-count">${count}</span>
+      </button>
+    `;
+
+    return `
+      <div class="media-type-bar" role="group" aria-label="Velg innholdstype">
+        <div class="media-type-pills">
+          ${btn("all", "Alle", baseItems.length, "60 % artikler og 40 % video")}
+          ${btn("article", "Artikler", articleCount)}
+          ${btn("video", "Video", videoCount)}
+        </div>
+        ${active === "all" && articleCount > 0 && videoCount > 0
+          ? `<span class="media-ratio-hint">60/40 prioritert nyhetsmiks</span>`
+          : ""}
+      </div>
+    `;
+  }
   function syncRecordFilterVisibility(tab) {
     const isRecordsTab = tab === "records";
     const mode = isRecordsTab ? state.recordsMode : "other";
     const isRecords = mode === "records";
     const isNbfRank = mode === "nbf-ranking";
     const isWaRank = mode === "wa-ranking";
-
+    const isMedia = tab === "media";
     const elGroups = document.getElementById("filter-groups");
+    const elEquipmentGroup = elBow?.closest(".filter-group");
+    const elMediaSourceGroup = document.getElementById("group-media-source");
     const elAthleteGroup = document.getElementById("group-record-athlete");
     const elFieldGeo = document.getElementById("field-geo");
     const elFieldClub = document.getElementById("field-club");
+    const elFieldMediaTopic = document.getElementById("field-media-topic");
     const elFieldPeriod = document.getElementById("field-period");
     const elPlaceGroup = elFieldGeo?.closest(".filter-group");
     const elDiscField = elDiscipline?.closest(".filter-field");
@@ -832,21 +1047,26 @@ const DISTANCE_RADII = [25, 50, 100, 150, 200, 300, 500];
     if (elGroups) {
       elGroups.classList.toggle("has-record-filters", isRecords || isNbfRank);
     }
+    if (elEquipmentGroup) elEquipmentGroup.hidden = isMedia;
+    if (elMediaSourceGroup) elMediaSourceGroup.hidden = !isMedia;
     if (elAthleteGroup) elAthleteGroup.hidden = !isRecordsTab;
     if (elDiscField) elDiscField.hidden = isWaRank;
     if (elAgeField) elAgeField.hidden = isWaRank;
 
     if (elPlaceGroup) elPlaceGroup.hidden = isWaRank;
-    if (elFieldGeo) elFieldGeo.hidden = isRecordsTab;
+    if (elFieldGeo) elFieldGeo.hidden = isRecordsTab || isMedia;
     if (elFieldClub) elFieldClub.hidden = !(isRecords || isNbfRank);
+    if (elFieldMediaTopic) elFieldMediaTopic.hidden = !isMedia;
     if (elFieldPeriod) elFieldPeriod.hidden = isNbfRank || isWaRank;
 
     if (elPlaceLabel) {
-      elPlaceLabel.textContent = isRecords
-        ? "Klubb & status"
-        : isNbfRank
-          ? "Klubb"
-          : "Sted & tid";
+      elPlaceLabel.textContent = isMedia
+        ? "Tema & tid"
+        : isRecords
+          ? "Klubb & status"
+          : isNbfRank
+            ? "Klubb"
+            : "Sted & tid";
     }
     if (elPeriodLabel) elPeriodLabel.textContent = isRecords ? "Status" : "Tidsperiode";
   }
@@ -854,7 +1074,19 @@ const DISTANCE_RADII = [25, 50, 100, 150, 200, 300, 500];
   function getFilteredItems() {
     const tab = state.activeTab;
     const { search, bow, discipline, geo, period, gender, age, club } = state.filters;
+if (tab === "media") {
+      const base = getMediaBaseItems();
+      const byDateDesc = (a, b) =>
+        String(b?.published || "").localeCompare(String(a?.published || ""));
 
+      if (state.mediaType === "article") {
+        return base.filter((x) => !isVideoItem(x)).sort(byDateDesc);
+      }
+      if (state.mediaType === "video") {
+        return base.filter((x) => isVideoItem(x)).sort(byDateDesc);
+      }
+      return interleaveMedia6040(base);
+    }
     if (tab === "events") {
       const dist = state.distance;
       const useDistance =
@@ -1589,6 +1821,7 @@ function render(options = {}) {
 
     const tab = state.activeTab;
     populateRecordFilterOptions();
+    populateMediaSourceOptions();
     syncRecordFilterVisibility(tab);
 
     elFiltersPanel.hidden = false;
@@ -1655,24 +1888,49 @@ function render(options = {}) {
 
     updateExportButton(0);
 
-    const hasCustomFilter =
-      state.filters.search !== "" ||
-      state.filters.bow !== "" ||
-      state.filters.discipline !== "" ||
-      (tab !== "records" && state.filters.geo !== "") ||
-      (tab === "records" &&
-        (state.filters.gender !== "" ||
-          state.filters.age !== "" ||
-          state.filters.club !== "")) ||
-      state.filters.period !== DEFAULT_PERIOD[tab];
+    const mediaBase = tab === "media" ? getMediaBaseItems() : [];
 
-    elReset.hidden = !hasCustomFilter;
-    elSummary.textContent = `Viser ${visible.length} av ${filtered.length} treff (${totalInTab} totalt i fanen)`;
+ const hasCustomFilter =
+   tab === "media"
+     ? state.filters.search !== "" ||
+       state.filters.mediaRegion !== "" ||
+       state.filters.mediaSource !== "" ||
+       state.filters.mediaTopic !== "" ||
+       state.filters.period !== DEFAULT_PERIOD.media ||
+       state.mediaType !== "article"
+     : state.filters.search !== "" ||
+       state.filters.bow !== "" ||
+       state.filters.discipline !== "" ||
+       (tab !== "records" && state.filters.geo !== "") ||
+       (tab === "records" &&
+         (state.filters.gender !== "" ||
+           state.filters.age !== "" ||
+           state.filters.club !== "")) ||
+       state.filters.period !== DEFAULT_PERIOD[tab];
 
-    const modeBar =
-      tab === "records" && window.ArcheryRankings
-        ? window.ArcheryRankings.renderModeBar("records")
-        : "";
+ elReset.hidden = !hasCustomFilter;
+ elSummary.textContent = `Viser ${visible.length} av ${filtered.length} treff (${totalInTab} totalt i fanen)`;
+
+ if (tab === "media") {
+   const mediaBadgeCount = [
+     state.filters.mediaRegion,
+     state.filters.mediaSource,
+     state.filters.mediaTopic,
+     state.filters.period !== DEFAULT_PERIOD.media ? state.filters.period : "",
+   ].filter(Boolean).length;
+   const elBadge = document.getElementById("active-filter-count");
+   if (elBadge) {
+     elBadge.textContent = String(mediaBadgeCount);
+     elBadge.hidden = mediaBadgeCount === 0;
+   }
+ }
+
+ const modeBar =
+   tab === "media"
+     ? renderMediaTypeBar(mediaBase)
+     : tab === "records" && window.ArcheryRankings
+       ? window.ArcheryRankings.renderModeBar("records")
+       : "";
 
     if (state.loadErrors[tab] && totalInTab === 0) {
       elContent.innerHTML =
@@ -1698,7 +1956,7 @@ function render(options = {}) {
     }
 
     if (tab === "media") {
-      elContent.innerHTML = renderMedia(visible);
+      elContent.innerHTML = modeBar + renderMedia(visible);
     } else {
       elContent.innerHTML = modeBar + renderRecords(visible);
     }
@@ -1757,6 +2015,13 @@ function render(options = {}) {
     }
 
     setActiveTabUI(resolvedTab);
+    const elFilterGroups = document.getElementById("filter-groups");
+    const elToggleFilters = document.getElementById("toggle-filters");
+    if (elFilterGroups && elToggleFilters) {
+      const shouldCollapse = resolvedTab === "media";
+      elFilterGroups.classList.toggle("is-collapsed", shouldCollapse);
+      elToggleFilters.setAttribute("aria-expanded", String(!shouldCollapse));
+    }
     syncPeriodSelect();
     render({ fitMap: true });
   }
@@ -2087,6 +2352,9 @@ if (elReset) {
     state.filters.bow = elBow.value;
     state.filters.discipline = elDiscipline.value;
     state.filters.geo = elGeo.value;
+    state.filters.mediaRegion = elMediaRegion?.value || "";
+    state.filters.mediaSource = elMediaSource?.value || "";
+    state.filters.mediaTopic = elMediaTopic?.value || "";
     state.filters.period = elPeriod.value;
     state.visibleCount = PAGE_SIZE;
     render();
@@ -2097,6 +2365,19 @@ if (elReset) {
   elDiscipline.addEventListener("change", onFilterChange);
   elGeo.addEventListener("change", onFilterChange);
   elPeriod.addEventListener("change", onFilterChange);
+  if (elMediaRegion) elMediaRegion.addEventListener("change", onFilterChange);
+  if (elMediaSource) elMediaSource.addEventListener("change", onFilterChange);
+  if (elMediaTopic) elMediaTopic.addEventListener("change", onFilterChange);
+
+  elContent.addEventListener("click", (event) => {
+    const pill = event.target.closest(".media-type-pill");
+    if (!pill) return;
+    const nextType = pill.dataset.mediaType;
+    if (!nextType || nextType === state.mediaType) return;
+    state.mediaType = nextType;
+    state.visibleCount = PAGE_SIZE;
+    render();
+  });
 
   if (elExportIcs) {
     elExportIcs.addEventListener("click", downloadFilteredIcs);
@@ -2111,13 +2392,23 @@ if (elReset) {
     elBow.value = "";
     elDiscipline.value = "";
     elGeo.value = "";
+    if (elMediaRegion) elMediaRegion.value = "";
+    if (elMediaSource) elMediaSource.value = "";
+    if (elMediaTopic) elMediaTopic.value = "";
     state.filters = {
       search: "",
       bow: "",
       discipline: "",
       geo: "",
+      gender: "",
+      age: "",
+      club: "",
+      mediaRegion: "",
+      mediaSource: "",
+      mediaTopic: "",
       period: DEFAULT_PERIOD[state.activeTab],
     };
+    state.mediaType = "article";
     state.eventSource = "all";
     elPeriod.value = state.filters.period;
     state.visibleCount = PAGE_SIZE;
@@ -2192,25 +2483,35 @@ if (elReset) {
 
   const filterIds = [
     "filter-bow", "filter-discipline", "filter-geo",
+    "filter-media-region", "filter-media-source", "filter-media-topic",
     "filter-period", "filter-gender", "filter-age", "filter-club",
   ];
   const controls = filterIds.map((id) => document.getElementById(id)).filter(Boolean);
 
   function updateCount() {
     if (!badge) return;
+    const activeTab = document.querySelector(".tab.active")?.dataset.tab || "media";
+    const isMedia = activeTab === "media";
     const isRecords = groups.classList.contains("has-record-filters");
     let count = 0;
 
     const val = (id) => (document.getElementById(id)?.value || "").trim();
     const period = document.getElementById("filter-period");
 
-    if (val("filter-bow")) count += 1;
-    if (val("filter-discipline")) count += 1;
-    if (!isRecords && val("filter-geo")) count += 1;
-    if (isRecords && val("filter-gender")) count += 1;
-    if (isRecords && val("filter-age")) count += 1;
-    if (isRecords && val("filter-club")) count += 1;
-    if (period && period.selectedIndex > 0) count += 1;
+    if (isMedia) {
+      if (val("filter-media-region")) count += 1;
+      if (val("filter-media-source")) count += 1;
+      if (val("filter-media-topic")) count += 1;
+      if (period && period.selectedIndex > 0) count += 1;
+    } else {
+      if (val("filter-bow")) count += 1;
+      if (val("filter-discipline")) count += 1;
+      if (!isRecords && val("filter-geo")) count += 1;
+      if (isRecords && val("filter-gender")) count += 1;
+      if (isRecords && val("filter-age")) count += 1;
+      if (isRecords && val("filter-club")) count += 1;
+      if (period && period.selectedIndex > 0) count += 1;
+    }
 
     badge.textContent = String(count);
     badge.hidden = count === 0;
