@@ -22,7 +22,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026227@resultat.bueskyting.no",
@@ -45,7 +48,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026248@resultat.bueskyting.no",
@@ -68,7 +74,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 58.783098,
+    "lon": 5.709434,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026193@resultat.bueskyting.no",
@@ -93,7 +102,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026149@resultat.bueskyting.no",
@@ -116,7 +128,10 @@
     "tags": [
       "felt",
       "norge"
-    ]
+    ],
+    "lat": 60.335701,
+    "lon": 11.285925,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026150@resultat.bueskyting.no",
@@ -139,7 +154,10 @@
     "tags": [
       "felt",
       "norge"
-    ]
+    ],
+    "lat": 60.335701,
+    "lon": 11.285925,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026202@resultat.bueskyting.no",
@@ -164,7 +182,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026223@resultat.bueskyting.no",
@@ -189,7 +210,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.462151,
+    "lon": 6.117225,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026246@resultat.bueskyting.no",
@@ -209,7 +233,10 @@
     },
     "tags": [
       "norge"
-    ]
+    ],
+    "lat": 59.948028,
+    "lon": 10.733446,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026241@resultat.bueskyting.no",
@@ -234,7 +261,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 61.118407,
+    "lon": 10.455518,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026221@resultat.bueskyting.no",
@@ -259,7 +289,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026251@resultat.bueskyting.no",
@@ -282,7 +315,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 63.71729,
+    "lon": 9.789031,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026228@resultat.bueskyting.no",
@@ -305,7 +341,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026239@resultat.bueskyting.no",
@@ -330,7 +369,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 61.453594,
+    "lon": 5.867261,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026179@resultat.bueskyting.no",
@@ -357,7 +399,10 @@
       "norge",
       "skive",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.076822,
+    "lon": 6.768003,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026194@resultat.bueskyting.no",
@@ -382,7 +427,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026203@resultat.bueskyting.no",
@@ -407,7 +455,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026233@resultat.bueskyting.no",
@@ -432,7 +483,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026235@resultat.bueskyting.no",
@@ -457,7 +511,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.424854,
+    "lon": 10.68142,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026259@resultat.bueskyting.no",
@@ -482,7 +539,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.181154,
+    "lon": 9.60559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026106@resultat.bueskyting.no",
@@ -507,7 +567,10 @@
       "inne",
       "nord-norge",
       "norge"
-    ]
+    ],
+    "lat": 67.28465,
+    "lon": 14.539292,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026157@resultat.bueskyting.no",
@@ -530,7 +593,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 59.948028,
+    "lon": 10.733446,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026204@resultat.bueskyting.no",
@@ -555,7 +621,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026205@resultat.bueskyting.no",
@@ -580,7 +649,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026219@resultat.bueskyting.no",
@@ -605,7 +677,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.461968,
+    "lon": 6.116206,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026229@resultat.bueskyting.no",
@@ -628,7 +703,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026249@resultat.bueskyting.no",
@@ -651,7 +729,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 58.783098,
+    "lon": 5.709434,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026195@resultat.bueskyting.no",
@@ -676,7 +757,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026245@resultat.bueskyting.no",
@@ -698,7 +782,10 @@
     "tags": [
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.39414,
+    "lon": 5.32059,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026143@resultat.bueskyting.no",
@@ -723,7 +810,10 @@
       "inne",
       "norge",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.16054,
+    "lon": 8.007266,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026144@resultat.bueskyting.no",
@@ -748,7 +838,10 @@
       "inne",
       "norge",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.160268,
+    "lon": 8.007266,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026224@resultat.bueskyting.no",
@@ -773,7 +866,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.462206,
+    "lon": 6.117643,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026253@resultat.bueskyting.no",
@@ -796,7 +892,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.227182,
+    "lon": 11.165411,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026210@resultat.bueskyting.no",
@@ -818,7 +917,10 @@
     "tags": [
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026206@resultat.bueskyting.no",
@@ -843,7 +945,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026257@resultat.bueskyting.no",
@@ -866,7 +971,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 62.573527,
+    "lon": 6.116559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026230@resultat.bueskyting.no",
@@ -889,7 +997,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026260@resultat.bueskyting.no",
@@ -914,7 +1025,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.181154,
+    "lon": 9.60559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026240@resultat.bueskyting.no",
@@ -939,7 +1053,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 61.453922,
+    "lon": 5.866832,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026196@resultat.bueskyting.no",
@@ -964,7 +1081,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026232@resultat.bueskyting.no",
@@ -987,7 +1107,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026247@resultat.bueskyting.no",
@@ -1014,7 +1137,10 @@
       "norge",
       "skive",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.076822,
+    "lon": 6.768003,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026234@resultat.bueskyting.no",
@@ -1039,7 +1165,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026270@resultat.bueskyting.no",
@@ -1062,7 +1191,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 62.557012,
+    "lon": 11.268978,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026263@resultat.bueskyting.no",
@@ -1087,7 +1219,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026236@resultat.bueskyting.no",
@@ -1112,7 +1247,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.424854,
+    "lon": 10.68142,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026158@resultat.bueskyting.no",
@@ -1135,7 +1273,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 59.948028,
+    "lon": 10.733446,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026180@resultat.bueskyting.no",
@@ -1162,7 +1303,10 @@
       "norge",
       "skive",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.076822,
+    "lon": 6.768003,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026207@resultat.bueskyting.no",
@@ -1187,7 +1331,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026208@resultat.bueskyting.no",
@@ -1212,7 +1359,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026231@resultat.bueskyting.no",
@@ -1235,7 +1385,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026250@resultat.bueskyting.no",
@@ -1258,7 +1411,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 58.783098,
+    "lon": 5.709434,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026197@resultat.bueskyting.no",
@@ -1283,7 +1439,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026254@resultat.bueskyting.no",
@@ -1306,7 +1465,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.227182,
+    "lon": 11.165411,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026266@resultat.bueskyting.no",
@@ -1331,7 +1493,10 @@
       "inne",
       "norge",
       "trøndelag"
-    ]
+    ],
+    "lat": 63.359606,
+    "lon": 10.34163,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026086@resultat.bueskyting.no",
@@ -1356,7 +1521,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 61.448672,
+    "lon": 5.834817,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026242@resultat.bueskyting.no",
@@ -1381,7 +1549,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 61.118407,
+    "lon": 10.455518,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026262@resultat.bueskyting.no",
@@ -1404,7 +1575,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 58.773001,
+    "lon": 5.863353,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026267@resultat.bueskyting.no",
@@ -1429,7 +1603,10 @@
       "inne",
       "norge",
       "trøndelag"
-    ]
+    ],
+    "lat": 63.359606,
+    "lon": 10.34163,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026087@resultat.bueskyting.no",
@@ -1454,7 +1631,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 61.448672,
+    "lon": 5.834817,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026225@resultat.bueskyting.no",
@@ -1479,7 +1659,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.462196,
+    "lon": 6.116999,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026261@resultat.bueskyting.no",
@@ -1504,7 +1687,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.181154,
+    "lon": 9.60559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026269@resultat.bueskyting.no",
@@ -1527,7 +1713,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 63.71729,
+    "lon": 9.789031,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026107@resultat.bueskyting.no",
@@ -1552,7 +1741,10 @@
       "inne",
       "nord-norge",
       "norge"
-    ]
+    ],
+    "lat": 67.310108,
+    "lon": 14.450114,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026211@resultat.bueskyting.no",
@@ -1574,7 +1766,10 @@
     "tags": [
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026255@resultat.bueskyting.no",
@@ -1597,7 +1792,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.650936,
+    "lon": 10.936743,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026209@resultat.bueskyting.no",
@@ -1622,7 +1820,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026271@resultat.bueskyting.no",
@@ -1645,7 +1846,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 62.557012,
+    "lon": 11.268978,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026256@resultat.bueskyting.no",
@@ -1668,7 +1872,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 62.573527,
+    "lon": 6.116559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026237@resultat.bueskyting.no",
@@ -1693,7 +1900,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.424854,
+    "lon": 10.68142,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026268@resultat.bueskyting.no",
@@ -1727,7 +1937,10 @@
       "recurve",
       "tradisjonell",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026272@resultat.bueskyting.no",
@@ -1750,7 +1963,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 63.71729,
+    "lon": 9.789031,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2026274@resultat.bueskyting.no",
@@ -1773,7 +1989,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 68.482714,
+    "lon": 16.887514,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027063@resultat.bueskyting.no",
@@ -1798,7 +2017,10 @@
       "inne",
       "norge",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.139252,
+    "lon": 8.001601,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027110@resultat.bueskyting.no",
@@ -1821,7 +2043,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 68.482714,
+    "lon": 16.887514,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027046@resultat.bueskyting.no",
@@ -1844,7 +2069,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 58.783098,
+    "lon": 5.709434,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027109@resultat.bueskyting.no",
@@ -1867,7 +2095,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 63.71729,
+    "lon": 9.789031,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027052@resultat.bueskyting.no",
@@ -1890,7 +2121,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.227182,
+    "lon": 11.165411,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027098@resultat.bueskyting.no",
@@ -1915,7 +2149,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027003@resultat.bueskyting.no",
@@ -1949,7 +2186,10 @@
       "recurve",
       "tradisjonell",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027007@resultat.bueskyting.no",
@@ -1983,7 +2223,10 @@
       "recurve",
       "tradisjonell",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027026@resultat.bueskyting.no",
@@ -2006,7 +2249,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027005@resultat.bueskyting.no",
@@ -2040,7 +2286,10 @@
       "recurve",
       "tradisjonell",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027006@resultat.bueskyting.no",
@@ -2074,7 +2323,10 @@
       "recurve",
       "tradisjonell",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027031@resultat.bueskyting.no",
@@ -2099,7 +2351,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027021@resultat.bueskyting.no",
@@ -2124,7 +2379,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.461858,
+    "lon": 6.116914,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027055@resultat.bueskyting.no",
@@ -2149,7 +2407,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.181154,
+    "lon": 9.60559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027042@resultat.bueskyting.no",
@@ -2172,7 +2433,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 68.482714,
+    "lon": 16.887514,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027060@resultat.bueskyting.no",
@@ -2195,7 +2459,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 68.482714,
+    "lon": 16.887514,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027073@resultat.bueskyting.no",
@@ -2222,7 +2489,10 @@
       "norge",
       "skive",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.076822,
+    "lon": 6.768003,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027061@resultat.bueskyting.no",
@@ -2245,7 +2515,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 68.482714,
+    "lon": 16.887514,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027071@resultat.bueskyting.no",
@@ -2268,7 +2541,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 63.602892,
+    "lon": 8.978712,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027099@resultat.bueskyting.no",
@@ -2293,7 +2569,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027040@resultat.bueskyting.no",
@@ -2318,7 +2597,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 61.118407,
+    "lon": 10.455518,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027008@resultat.bueskyting.no",
@@ -2343,7 +2625,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027016@resultat.bueskyting.no",
@@ -2368,7 +2653,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027036@resultat.bueskyting.no",
@@ -2393,7 +2681,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.424854,
+    "lon": 10.68142,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027053@resultat.bueskyting.no",
@@ -2416,7 +2707,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.227182,
+    "lon": 11.165411,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027047@resultat.bueskyting.no",
@@ -2439,7 +2733,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 58.783098,
+    "lon": 5.709434,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027074@resultat.bueskyting.no",
@@ -2466,7 +2763,10 @@
       "norge",
       "skive",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.076822,
+    "lon": 6.768003,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027100@resultat.bueskyting.no",
@@ -2491,7 +2791,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027002@resultat.bueskyting.no",
@@ -2514,7 +2817,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 59.427679,
+    "lon": 9.290657,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027027@resultat.bueskyting.no",
@@ -2537,7 +2843,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027032@resultat.bueskyting.no",
@@ -2562,7 +2871,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027095@resultat.bueskyting.no",
@@ -2587,7 +2899,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.427708,
+    "lon": 10.679522,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027022@resultat.bueskyting.no",
@@ -2612,7 +2927,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.462116,
+    "lon": 6.117686,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027056@resultat.bueskyting.no",
@@ -2637,7 +2955,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.181154,
+    "lon": 9.60559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027054@resultat.bueskyting.no",
@@ -2660,7 +2981,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.227182,
+    "lon": 11.165411,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027049@resultat.bueskyting.no",
@@ -2682,7 +3006,10 @@
     "tags": [
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 58.953932,
+    "lon": 5.692604,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027009@resultat.bueskyting.no",
@@ -2707,7 +3034,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027050@resultat.bueskyting.no",
@@ -2729,7 +3059,10 @@
     "tags": [
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 58.953932,
+    "lon": 5.692604,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027045@resultat.bueskyting.no",
@@ -2749,7 +3082,10 @@
     },
     "tags": [
       "norge"
-    ]
+    ],
+    "lat": 59.86988,
+    "lon": 10.841936,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027101@resultat.bueskyting.no",
@@ -2774,7 +3110,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027017@resultat.bueskyting.no",
@@ -2799,7 +3138,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027041@resultat.bueskyting.no",
@@ -2824,7 +3166,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 61.118407,
+    "lon": 10.455518,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027091@resultat.bueskyting.no",
@@ -2849,7 +3194,10 @@
       "inne",
       "nord-norge",
       "norge"
-    ]
+    ],
+    "lat": 68.787353,
+    "lon": 16.532741,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027092@resultat.bueskyting.no",
@@ -2874,7 +3222,10 @@
       "inne",
       "nord-norge",
       "norge"
-    ]
+    ],
+    "lat": 68.787353,
+    "lon": 16.532741,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027093@resultat.bueskyting.no",
@@ -2899,7 +3250,10 @@
       "inne",
       "nord-norge",
       "norge"
-    ]
+    ],
+    "lat": 68.787353,
+    "lon": 16.532741,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027037@resultat.bueskyting.no",
@@ -2924,7 +3278,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.424854,
+    "lon": 10.68142,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027065@resultat.bueskyting.no",
@@ -2944,7 +3301,10 @@
     },
     "tags": [
       "norge"
-    ]
+    ],
+    "lat": 59.949498,
+    "lon": 10.733848,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027114@resultat.bueskyting.no",
@@ -2966,7 +3326,10 @@
     "tags": [
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.948028,
+    "lon": 10.733446,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027030@resultat.bueskyting.no",
@@ -2989,7 +3352,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.007727,
+    "lon": 11.234594,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027058@resultat.bueskyting.no",
@@ -3014,7 +3380,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 61.448672,
+    "lon": 5.834817,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027094@resultat.bueskyting.no",
@@ -3039,7 +3408,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.427664,
+    "lon": 10.678577,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027010@resultat.bueskyting.no",
@@ -3064,7 +3436,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027033@resultat.bueskyting.no",
@@ -3089,7 +3464,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027059@resultat.bueskyting.no",
@@ -3114,7 +3492,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 61.448672,
+    "lon": 5.834817,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027048@resultat.bueskyting.no",
@@ -3137,7 +3518,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 58.783098,
+    "lon": 5.709434,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027102@resultat.bueskyting.no",
@@ -3162,7 +3546,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.264875,
+    "lon": 10.942421,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027015@resultat.bueskyting.no",
@@ -3187,7 +3574,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.462181,
+    "lon": 6.117321,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027062@resultat.bueskyting.no",
@@ -3210,7 +3600,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 60.227182,
+    "lon": 11.165411,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027072@resultat.bueskyting.no",
@@ -3233,7 +3626,10 @@
     "tags": [
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 63.359606,
+    "lon": 10.34163,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027075@resultat.bueskyting.no",
@@ -3260,7 +3656,10 @@
       "norge",
       "skive",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.076822,
+    "lon": 6.768003,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027011@resultat.bueskyting.no",
@@ -3285,7 +3684,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027012@resultat.bueskyting.no",
@@ -3307,7 +3709,10 @@
     "tags": [
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027103@resultat.bueskyting.no",
@@ -3332,7 +3737,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.771016,
+    "lon": 11.133682,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027104@resultat.bueskyting.no",
@@ -3357,7 +3765,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.79777,
+    "lon": 11.0397,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027023@resultat.bueskyting.no",
@@ -3382,7 +3793,10 @@
       "inne",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.462116,
+    "lon": 6.117514,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027024@resultat.bueskyting.no",
@@ -3407,7 +3821,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.961952,
+    "lon": 11.0687,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027057@resultat.bueskyting.no",
@@ -3432,7 +3849,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.181154,
+    "lon": 9.60559,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027038@resultat.bueskyting.no",
@@ -3457,7 +3877,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.424854,
+    "lon": 10.68142,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027076@resultat.bueskyting.no",
@@ -3484,7 +3907,10 @@
       "norge",
       "skive",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.076822,
+    "lon": 6.768003,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027043@resultat.bueskyting.no",
@@ -3509,7 +3935,10 @@
       "inne",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 61.112229,
+    "lon": 10.470388,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027079@resultat.bueskyting.no",
@@ -3534,7 +3963,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027080@resultat.bueskyting.no",
@@ -3559,7 +3991,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027077@resultat.bueskyting.no",
@@ -3584,7 +4019,10 @@
       "3d",
       "norge",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.460572,
+    "lon": 8.768213,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027078@resultat.bueskyting.no",
@@ -3609,7 +4047,10 @@
       "3d",
       "norge",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.460572,
+    "lon": 8.768213,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027051@resultat.bueskyting.no",
@@ -3634,7 +4075,10 @@
       "3d",
       "norge",
       "sørlandet"
-    ]
+    ],
+    "lat": 58.460572,
+    "lon": 8.768213,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027088@resultat.bueskyting.no",
@@ -3656,7 +4100,10 @@
     "tags": [
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.964215,
+    "lon": 11.072667,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027105@resultat.bueskyting.no",
@@ -3679,7 +4126,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 60.627876,
+    "lon": 12.024363,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027106@resultat.bueskyting.no",
@@ -3702,7 +4152,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 60.627876,
+    "lon": 12.024363,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027019@resultat.bueskyting.no",
@@ -3727,7 +4180,10 @@
       "3d",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.497879,
+    "lon": 6.3599,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027034@resultat.bueskyting.no",
@@ -3752,7 +4208,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027035@resultat.bueskyting.no",
@@ -3777,7 +4236,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027018@resultat.bueskyting.no",
@@ -3802,7 +4264,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027020@resultat.bueskyting.no",
@@ -3827,7 +4292,10 @@
       "3d",
       "norge",
       "vestlandet"
-    ]
+    ],
+    "lat": 62.497896,
+    "lon": 6.359884,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027064@resultat.bueskyting.no",
@@ -3847,7 +4315,10 @@
     },
     "tags": [
       "norge"
-    ]
+    ],
+    "lat": 59.948028,
+    "lon": 10.733446,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027111@resultat.bueskyting.no",
@@ -3870,7 +4341,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027112@resultat.bueskyting.no",
@@ -3893,7 +4367,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 60.263472,
+    "lon": 5.416752,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027081@resultat.bueskyting.no",
@@ -3918,7 +4395,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027069@resultat.bueskyting.no",
@@ -3945,7 +4425,10 @@
       "felt",
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 59.995625,
+    "lon": 11.230075,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027068@resultat.bueskyting.no",
@@ -3967,7 +4450,10 @@
     "tags": [
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.771016,
+    "lon": 11.133682,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027070@resultat.bueskyting.no",
@@ -3994,7 +4480,10 @@
       "felt",
       "inne",
       "norge"
-    ]
+    ],
+    "lat": 59.995625,
+    "lon": 11.230075,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027028@resultat.bueskyting.no",
@@ -4019,7 +4508,10 @@
       "3d",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027029@resultat.bueskyting.no",
@@ -4044,7 +4536,10 @@
       "felt",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.285562,
+    "lon": 12.128494,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027086@resultat.bueskyting.no",
@@ -4073,7 +4568,10 @@
       "nord-norge",
       "norge",
       "skive"
-    ]
+    ],
+    "lat": 66.815314,
+    "lon": 15.384917,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027089@resultat.bueskyting.no",
@@ -4096,7 +4594,10 @@
     "tags": [
       "norge",
       "skive"
-    ]
+    ],
+    "lat": 59.427679,
+    "lon": 9.290657,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027087@resultat.bueskyting.no",
@@ -4123,7 +4624,10 @@
       "inne",
       "nord-norge",
       "norge"
-    ]
+    ],
+    "lat": 66.815297,
+    "lon": 15.384939,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027090@resultat.bueskyting.no",
@@ -4146,7 +4650,10 @@
     "tags": [
       "norge",
       "skive"
-    ]
+    ],
+    "lat": 59.427679,
+    "lon": 9.290657,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027039@resultat.bueskyting.no",
@@ -4171,7 +4678,10 @@
       "felt",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 59.940939,
+    "lon": 10.656132,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027082@resultat.bueskyting.no",
@@ -4196,7 +4706,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027013@resultat.bueskyting.no",
@@ -4219,7 +4732,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 62.74103,
+    "lon": 6.437485,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027014@resultat.bueskyting.no",
@@ -4242,7 +4758,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 62.743074,
+    "lon": 6.434352,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027096@resultat.bueskyting.no",
@@ -4265,7 +4784,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 62.557012,
+    "lon": 11.268978,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027097@resultat.bueskyting.no",
@@ -4288,7 +4810,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 62.557012,
+    "lon": 11.268978,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027085@resultat.bueskyting.no",
@@ -4313,7 +4838,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027067@resultat.bueskyting.no",
@@ -4338,7 +4866,10 @@
       "norge",
       "skive",
       "østlandet"
-    ]
+    ],
+    "lat": 60.771016,
+    "lon": 11.133682,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027083@resultat.bueskyting.no",
@@ -4363,7 +4894,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027001@resultat.bueskyting.no",
@@ -4388,7 +4922,10 @@
       "norge",
       "skive",
       "østlandet"
-    ]
+    ],
+    "lat": 59.135697,
+    "lon": 10.18606,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027025@resultat.bueskyting.no",
@@ -4413,7 +4950,10 @@
       "norge",
       "skive",
       "østlandet"
-    ]
+    ],
+    "lat": 60.771016,
+    "lon": 11.133682,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027107@resultat.bueskyting.no",
@@ -4438,7 +4978,10 @@
       "norge",
       "skive",
       "østlandet"
-    ]
+    ],
+    "lat": 61.136228,
+    "lon": 10.510793,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027108@resultat.bueskyting.no",
@@ -4463,7 +5006,10 @@
       "felt",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 61.139874,
+    "lon": 10.517144,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027084@resultat.bueskyting.no",
@@ -4488,7 +5034,10 @@
       "norge",
       "skive",
       "vestlandet"
-    ]
+    ],
+    "lat": 60.38993,
+    "lon": 5.28283,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027044@resultat.bueskyting.no",
@@ -4511,7 +5060,10 @@
     "tags": [
       "3d",
       "norge"
-    ]
+    ],
+    "lat": 63.71729,
+    "lon": 9.789031,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027066@resultat.bueskyting.no",
@@ -4536,7 +5088,10 @@
       "3d",
       "norge",
       "østlandet"
-    ]
+    ],
+    "lat": 60.784968,
+    "lon": 11.136893,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2027113@resultat.bueskyting.no",
@@ -4561,7 +5116,10 @@
       "inne",
       "nord-norge",
       "norge"
-    ]
+    ],
+    "lat": 67.28465,
+    "lon": 14.539292,
+    "geo_source": "nbf_ical"
   },
   {
     "uid": "2028001@resultat.bueskyting.no",
@@ -4581,6 +5139,9 @@
     },
     "tags": [
       "norge"
-    ]
+    ],
+    "lat": 59.948028,
+    "lon": 10.733446,
+    "geo_source": "nbf_ical"
   }
 ]

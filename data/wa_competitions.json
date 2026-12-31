@@ -43,7 +43,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 35.672964,
+    "lon": -79.039292,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31785,
@@ -88,7 +91,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.208182,
+    "lon": 7.375272,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31784,
@@ -133,7 +139,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.208182,
+    "lon": 7.375272,
+    "geo_source": "nominatim"
   },
   {
     "ID": 25359,
@@ -181,7 +190,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 34.053692,
+    "lon": -118.242768,
+    "geo_source": "nominatim"
   },
   {
     "ID": 24471,
@@ -228,7 +240,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 34.053692,
+    "lon": -118.242768,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31783,
@@ -273,7 +288,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.231175,
+    "lon": 7.358879,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31782,
@@ -318,7 +336,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.231175,
+    "lon": 7.358879,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31781,
@@ -363,7 +384,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.231175,
+    "lon": 7.358879,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31780,
@@ -408,7 +432,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.231175,
+    "lon": 7.358879,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31779,
@@ -453,7 +480,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.231175,
+    "lon": 7.358879,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31778,
@@ -498,7 +528,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.778571,
+    "lon": 6.640916,
+    "geo_source": "nominatim"
   },
   {
     "ID": 30283,
@@ -546,7 +579,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 55.928797,
+    "lon": 12.314458,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31777,
@@ -591,7 +627,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.208182,
+    "lon": 7.375272,
+    "geo_source": "nominatim"
   },
   {
     "ID": 32363,
@@ -638,7 +677,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": -42.035067,
+    "lon": 146.636689,
+    "geo_source": "nominatim"
   },
   {
     "ID": 32276,
@@ -685,7 +727,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 45.659895,
+    "lon": 8.793201,
+    "geo_source": "nominatim"
   },
   {
     "ID": 32367,
@@ -732,7 +777,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": -42.035067,
+    "lon": 146.636689,
+    "geo_source": "nominatim"
   },
   {
     "ID": 32359,
@@ -779,7 +827,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": -42.035067,
+    "lon": 146.636689,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31883,
@@ -827,7 +878,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 28.464615,
+    "lon": 77.029919,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31620,
@@ -875,7 +929,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 5.296954,
+    "lon": -4.007103,
+    "geo_source": "nominatim"
   },
   {
     "ID": 32362,
@@ -922,7 +979,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": -42.035067,
+    "lon": 146.636689,
+    "geo_source": "nominatim"
   },
   {
     "ID": 32275,
@@ -969,7 +1029,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 45.671335,
+    "lon": 8.786281,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31573,
@@ -1016,7 +1079,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 54.315159,
+    "lon": -1.918153,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31288,
@@ -1065,7 +1131,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 55.705894,
+    "lon": 9.519057,
+    "geo_source": "nominatim"
   },
   {
     "ID": 31993,
@@ -1112,7 +1181,10 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 46.521827,
+    "lon": 6.632702,
+    "geo_source": "nominatim"
   },
   {
     "ID": 32274,
@@ -1159,6 +1231,9 @@
       "discipline": [],
       "geography": []
     },
-    "tags": []
+    "tags": [],
+    "lat": 45.608577,
+    "lon": 12.462592,
+    "geo_source": "nominatim"
   }
 ]

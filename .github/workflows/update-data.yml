@@ -31,6 +31,9 @@ jobs:
       - name: Skrap NBF-nyheter og norske rekorder
         run: python scripts/scrape_nbf.py
 
+      - name: Geokod stevner for kartvisning
+        run: python scripts/geocode_events.py
+
       - name: Tagg alle arkivfiler
         run: python scripts/tagger.py
 

@@ -1,0 +1,135 @@
+{
+  "intl:carlsbergvej 13, 3400 hillerød, denmark": {
+    "lat": 55.928797,
+    "lon": 12.314458,
+    "source": "nominatim",
+    "query": "Carlsbergvej 13, 3400 Hillerød, Denmark",
+    "updated_at": "2026-12-31T00:12:12Z"
+  },
+  "intl:gallarate (va) - palestra comunale": {
+    "lat": 45.671335,
+    "lon": 8.786281,
+    "source": "nominatim",
+    "query": "Gallarate (VA) - Palestra Comunale",
+    "updated_at": "2026-12-31T00:12:19Z"
+  },
+  "intl:gallarate (va) - palestra comunale, italy": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Gallarate (VA) - Palestra Comunale, Italy",
+    "updated_at": "2026-12-31T00:12:18Z"
+  },
+  "intl:gallarate (va), italy": {
+    "lat": 45.659895,
+    "lon": 8.793201,
+    "source": "nominatim",
+    "query": "Gallarate (VA), Italy",
+    "updated_at": "2026-12-31T00:12:14Z"
+  },
+  "intl:great britain": {
+    "lat": 54.315159,
+    "lon": -1.918153,
+    "source": "nominatim",
+    "query": "Great Britain",
+    "updated_at": "2026-12-31T00:12:22Z"
+  },
+  "intl:gurugram, india": {
+    "lat": 28.464615,
+    "lon": 77.029919,
+    "source": "nominatim",
+    "query": "Gurugram, India",
+    "updated_at": "2026-12-31T00:12:15Z"
+  },
+  "intl:hillingdon archery club, uxbridge": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Hillingdon Archery Club, Uxbridge",
+    "updated_at": "2026-12-31T00:12:21Z"
+  },
+  "intl:hillingdon archery club, uxbridge, great britain": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Hillingdon Archery Club, Uxbridge, Great Britain",
+    "updated_at": "2026-12-31T00:12:20Z"
+  },
+  "intl:lausanne, switzerland": {
+    "lat": 46.521827,
+    "lon": 6.632702,
+    "source": "nominatim",
+    "query": "Lausanne, Switzerland",
+    "updated_at": "2026-12-31T00:12:25Z"
+  },
+  "intl:les agettes, switzerland": {
+    "lat": 46.208182,
+    "lon": 7.375272,
+    "source": "nominatim",
+    "query": "Les Agettes, Switzerland",
+    "updated_at": "2026-12-31T00:12:08Z"
+  },
+  "intl:los angeles, ca, united states of america": {
+    "lat": 34.053692,
+    "lon": -118.242768,
+    "source": "nominatim",
+    "query": "Los Angeles, CA, United States of America",
+    "updated_at": "2026-12-31T00:12:09Z"
+  },
+  "intl:meolo (ve), italy": {
+    "lat": 45.608577,
+    "lon": 12.462592,
+    "source": "nominatim",
+    "query": "Meolo (VE), Italy",
+    "updated_at": "2026-12-31T00:12:26Z"
+  },
+  "intl:north carolina, united states of america": {
+    "lat": 35.672964,
+    "lon": -79.039292,
+    "source": "nominatim",
+    "query": "North Carolina, United States of America",
+    "updated_at": "2026-12-31T00:12:07Z"
+  },
+  "intl:parc des sports de treichville, cote d ivoire": {
+    "lat": 5.296954,
+    "lon": -4.007103,
+    "source": "nominatim",
+    "query": "Parc des Sports de Treichville, Cote d Ivoire",
+    "updated_at": "2026-12-31T00:12:17Z"
+  },
+  "intl:sion, switzerland": {
+    "lat": 46.231175,
+    "lon": 7.358879,
+    "source": "nominatim",
+    "query": "Sion, Switzerland",
+    "updated_at": "2026-12-31T00:12:10Z"
+  },
+  "intl:tasmania, australia": {
+    "lat": -42.035067,
+    "lon": 146.636689,
+    "source": "nominatim",
+    "query": "Tasmania, Australia",
+    "updated_at": "2026-12-31T00:12:14Z"
+  },
+  "intl:willy sørensens pl. 5, 7100 vejle": {
+    "lat": 55.705894,
+    "lon": 9.519057,
+    "source": "nominatim",
+    "query": "Willy Sørensens Pl. 5, 7100 Vejle",
+    "updated_at": "2026-12-31T00:12:25Z"
+  },
+  "intl:willy sørensens pl. 5, 7100 vejle, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Willy Sørensens Pl. 5, 7100 Vejle, Denmark",
+    "updated_at": "2026-12-31T00:12:23Z"
+  },
+  "intl:yverdon-les-bains, switzerland": {
+    "lat": 46.778571,
+    "lon": 6.640916,
+    "source": "nominatim",
+    "query": "Yverdon-les-Bains, Switzerland",
+    "updated_at": "2026-12-31T00:12:11Z"
+  }
+}

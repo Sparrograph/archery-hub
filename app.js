@@ -46,6 +46,12 @@
       { value: "past", label: "Historiske stevner" },
       { value: "all", label: "Alle stevner" },
     ],
+    map: [
+  { value: "upcoming", label: "Kommende stevner" },
+  { value: "next-30d", label: "Neste 30 dager" },
+  { value: "next-90d", label: "Neste 90 dager" },
+  { value: "past", label: "Historiske stevner" },
+  { value: "all", label: "Alle stevner" },],
     records: [
       { value: "active", label: "Gjeldende rekorder" },
       { value: "historical", label: "Historiske (slåtte)" },
@@ -59,6 +65,7 @@
     calendar: "upcoming",
     wa: "upcoming",
     records: "active",
+    map: "upcoming",
   };
 
   const state = {
@@ -901,18 +908,41 @@
   }
 
   function render() {
-    const tab = state.activeTab;
-    const isStats = tab === "stats";
+  const tab = state.activeTab;
+  const isStats = tab === "stats";
+  const isMap = tab === "map";
 
-    elFiltersPanel.hidden = isStats;
-    elToolbar.hidden = isStats;
-    elLoadMoreWrap.hidden = isStats;
+  if (!isMap && window.ArcheryMap) {
+    window.ArcheryMap.destroy();
+  }
 
-    if (isStats) {
-      updateExportButton(0);
-      elContent.innerHTML = renderStats();
-      return;
+  elFiltersPanel.hidden = isStats;
+  elToolbar.hidden = isStats;
+  elLoadMoreWrap.hidden = isStats || isMap;
+
+  if (isStats) {
+    updateExportButton(0);
+    elContent.innerHTML = renderStats();
+    return;
+  }
+
+  if (isMap) {
+    updateExportButton(0);
+    const hasCustomFilter =
+      state.filters.search !== "" ||
+      state.filters.bow !== "" ||
+      state.filters.discipline !== "" ||
+      state.filters.geo !== "" ||
+      state.filters.period !== DEFAULT_PERIOD.map;
+    elReset.hidden = !hasCustomFilter;
+
+    if (window.ArcheryMap) {
+      window.ArcheryMap.render(elContent, state.filters, (summaryText) => {
+        elSummary.textContent = summaryText;
+      });
     }
+    return;
+  }
 
     const totalInTab = state.data[tab].length;
     const filtered = getFilteredItems();
@@ -1077,7 +1107,9 @@
   });
 
   initData();
-})();// --- Temavelger (lys / mørk / systemstandard) ---
+})();
+
+// --- Temavelger (lys / mørk / systemstandard) ---
 (function initThemeSwitcher() {
   const STORAGE_KEY = "archery-hub-theme";
   const root = document.documentElement;
