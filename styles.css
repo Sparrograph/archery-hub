@@ -2359,4 +2359,32 @@ a.score-chip:hover {
   .media-ratio-hint {
     font-size: 0.74rem;
   }
+}/* Merking av mulig betalingsmur på avisartikler */
+.card-meta-source {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.paywall-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  background: rgba(205, 138, 52, 0.14);
+  border: 1px solid rgba(205, 138, 52, 0.36);
+  color: #d99b43;
+  white-space: nowrap;
+}
+
+:root[data-theme="light"] .paywall-badge {
+  background: rgba(184, 115, 24, 0.1);
+  border-color: rgba(184, 115, 24, 0.32);
+  color: #8f560d;
 }

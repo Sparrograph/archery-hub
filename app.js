@@ -513,6 +513,18 @@
     return true;
   }
 
+  function formatGeoLabel(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    const special = { usa: "USA", uk: "UK" };
+    const lower = raw.toLowerCase();
+    if (special[lower]) return special[lower];
+    return lower.replace(
+      /(^|[\s-])(\p{L})/gu,
+      (_, sep, ch) => sep + ch.toLocaleUpperCase("nb-NO")
+    );
+  }
+
   function renderTaxonomyBadges(item) {
     const bows = getTaxonomyList(item, "bow_class");
     const discs = getTaxonomyList(item, "discipline");
@@ -521,7 +533,7 @@
     const html = [
       ...bows.map((t) => `<span class="badge badge-bow">${escapeHtml(t)}</span>`),
       ...discs.map((t) => `<span class="badge badge-disc">${escapeHtml(t)}</span>`),
-      ...geos.map((t) => `<span class="badge badge-geo">${escapeHtml(t)}</span>`),
+      ...geos.map((t) => `<span class="badge badge-geo">${escapeHtml(formatGeoLabel(t))}</span>`),
     ];
 
     return html.length ? `<div class="badges">${html.join("")}</div>` : "";
@@ -846,8 +858,36 @@ const MAJOR_MEDIA_SOURCES = new Set([
   function isNorwegianPressSource(item) {
     if (isVideoItem(item)) return false;
     const src = String(item?.source || "").trim();
-    if (!src || MAJOR_MEDIA_SOURCES.has(src)) return false;
+    if (!src) return false;
     return isNorwegianMedia(item);
+  }
+
+  const OPEN_NO_SOURCES = new Set([
+    "nrk",
+    "nrk.no",
+    "tv 2",
+    "tv2",
+    "tv2.no",
+    "norges idrettsforbund",
+    "idrettsforbundet",
+    "idrettsforbundet.no",
+    "bueskyting.no",
+    "regjeringen.no",
+    "forskning.no",
+    "ung.no",
+    "frvr",
+  ]);
+
+  const OPEN_NO_SOURCE_PATTERN =
+    /\b(kommune|fylkeskommune|idrettslag|idrettskrets|bueskytter|bueskyttere|forbund|museum|universitet|høgskole|statsforvalter|politiet|kartverket)\b/i;
+
+  function isLikelyPaywalled(item) {
+    if (!isNorwegianPressSource(item)) return false;
+    const src = String(item?.source || "").trim();
+    if (!src) return false;
+    if (OPEN_NO_SOURCES.has(src.toLowerCase())) return false;
+    if (OPEN_NO_SOURCE_PATTERN.test(src)) return false;
+    return true;
   }
 
   function matchesMediaRegion(item, region) {
@@ -1181,6 +1221,9 @@ if (tab === "media") {
         const href = safeUrl(item.url);
         const thumb = safeUrl(item.thumbnail);
         const typeLabel = item.type === "video" ? "Video" : "Artikkel";
+        const paywallBadge = isLikelyPaywalled(item)
+          ? `<span class="paywall-badge" title="Artikkelen kan kreve abonnement hos avisen"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Mulig betalingsmur</span>`
+          : "";
         const titleHtml = href
           ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
           : escapeHtml(item.title);
@@ -1190,7 +1233,10 @@ if (tab === "media") {
             ${thumb ? `<img class="card-thumb" src="${escapeHtml(thumb)}" alt="" loading="lazy" />` : ""}
             <div class="card-body">
               <div class="card-meta">
-                <span>${escapeHtml(item.source || "Ukjent kilde")} · ${typeLabel}</span>
+                <span class="card-meta-source">
+                  <span>${escapeHtml(item.source || "Ukjent kilde")} · ${typeLabel}</span>
+                  ${paywallBadge}
+                </span>
                 <time>${escapeHtml(formatDateNo(item.published))}</time>
               </div>
               <h2 class="card-title">${titleHtml}</h2>
