@@ -38,7 +38,7 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1524'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23df3b4b' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='6.8' fill='none' stroke='%23edf2f7' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%234f8cff'/%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <header class="site-header">
@@ -71,7 +71,7 @@
      Rekorder &amp; Ranking <span class="tab-count" id="count-records">0</span>
    </button>
     </nav>
-
+<section id="next-events-strip" class="next-events-strip" aria-label="Neste stevner" hidden></section>
     <section class="filters" id="filters-panel" aria-label="Søk og filtre">
       <div class="search-bar-row">
         <div class="search-box">
@@ -247,6 +247,21 @@
     <div class="toolbar" id="toolbar">
       <p id="results-summary" class="results-summary"></p>
       <div class="toolbar-actions">
+        <button type="button" id="preset-apply" class="btn-ghost btn-preset" hidden>
+          Mitt oppsett
+        </button>
+        <button type="button" id="preset-save" class="btn-ghost btn-preset" hidden>
+          Lagre oppsett
+        </button>
+        <button
+          type="button"
+          id="copy-link"
+          class="btn-ghost btn-copy-link"
+          title="Kopier direkte lenke til gjeldende visning og filtre"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span class="copy-link-label">Del lenke</span>
+        </button>
         <button type="button" id="export-ics" class="btn-primary" hidden>
           Eksporter .ics
         </button>
@@ -281,7 +296,16 @@
         <button type="button" id="open-stats-btn" class="footer-stats-btn">
           Se statistikk →
         </button>
-      </div>
+      </div><nav class="footer-links-bar" aria-label="Nyttige bueskytterlenker">
+        <span class="footer-links-label">Nyttig i hverdagen:</span>
+        <a href="https://www.ianseo.net/" target="_blank" rel="noopener noreferrer">Ianseo (live-resultater)</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://minidrett.nif.no/" target="_blank" rel="noopener noreferrer">Min Idrett (påmelding)</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://www.bueskyting.no/" target="_blank" rel="noopener noreferrer">NBF (regelverk &amp; klubber)</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://www.worldarchery.sport/" target="_blank" rel="noopener noreferrer">World Archery</a>
+      </nav>
 <div class="meta-status" id="meta-status">Laster arkiv…</div>
       <p class="footer-credit">
         Laget av <strong>E. Bolstad</strong>
@@ -314,6 +338,6 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
 <script src="./map.js" defer></script>
 <script src="./rankings.js"></script>
-<script src="./app.js?v=4" defer></script>
+<script src="./app.js?v=7" defer></script>
 </body>
 </html>

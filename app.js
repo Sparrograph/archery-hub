@@ -130,6 +130,7 @@
   const elMediaRegion = document.getElementById("filter-media-region");
   const elMediaSource = document.getElementById("filter-media-source");
   const elMediaTopic = document.getElementById("filter-media-topic");
+  const elNextStrip = document.getElementById("next-events-strip");
   const elMetaStatus = document.getElementById("meta-status");
 
   // --- Hjelpefunksjoner ---
@@ -558,7 +559,265 @@
       state.loadErrors[key] = err.message;
     }
   }
+// --- Delbare URL-lenker og lokalt "Mitt oppsett" ---
+  const PRESET_STORAGE_KEY = "archery-hub-user-preset-v1";
+  const PRESET_FIELDS = [
+    "bow",
+    "discipline",
+    "geo",
+    "gender",
+    "age",
+    "club",
+    "mediaRegion",
+    "mediaSource",
+    "mediaTopic",
+  ];
+  let hasHydratedFromUrl = false;
+  let defaultEventView = null;
+  let copyLinkTimer = null;
 
+  function setSelectIfValid(el, value) {
+    if (!el) return false;
+    const val = String(value || "");
+    if (!val) {
+      el.value = "";
+      return true;
+    }
+    const exists = Array.from(el.options).some((opt) => opt.value === val);
+    if (exists) {
+      el.value = val;
+      return true;
+    }
+    return false;
+  }
+
+  function syncFilterInputsFromState() {
+    if (elSearch) elSearch.value = state.filters.search || "";
+    setSelectIfValid(elBow, state.filters.bow);
+    setSelectIfValid(elDiscipline, state.filters.discipline);
+    setSelectIfValid(elGeo, state.filters.geo);
+    setSelectIfValid(elMediaRegion, state.filters.mediaRegion);
+    setSelectIfValid(elMediaSource, state.filters.mediaSource);
+    setSelectIfValid(elMediaTopic, state.filters.mediaTopic);
+    setSelectIfValid(document.getElementById("filter-gender"), state.filters.gender);
+    setSelectIfValid(document.getElementById("filter-age"), state.filters.age);
+    setSelectIfValid(document.getElementById("filter-club"), state.filters.club);
+    if (!setSelectIfValid(elPeriod, state.filters.period)) {
+      state.filters.period = DEFAULT_PERIOD[state.activeTab];
+      setSelectIfValid(elPeriod, state.filters.period);
+    }
+  }
+
+  function applyUrlState() {
+    defaultEventView = state.eventView || "split";
+    const params = new URLSearchParams(window.location.search);
+    if ([...params.keys()].length === 0) {
+      syncPeriodSelect();
+      return;
+    }
+
+    const rawTab = (params.get("tab") || "").toLowerCase();
+    if (rawTab === "calendar") {
+      state.activeTab = "events";
+      state.eventSource = "nbf";
+    } else if (rawTab === "wa") {
+      state.activeTab = "events";
+      state.eventSource = "wa";
+    } else if (["media", "events", "records"].includes(rawTab)) {
+      state.activeTab = rawTab;
+    }
+
+    const rawType = (params.get("type") || "").toLowerCase();
+    if (["all", "article", "video"].includes(rawType)) {
+      state.mediaType = rawType;
+    }
+
+    const rawSrc = (params.get("src") || "").toLowerCase();
+    if (["all", "nbf", "wa"].includes(rawSrc)) {
+      state.eventSource = rawSrc;
+    }
+
+    const rawView = (params.get("view") || "").toLowerCase();
+    if (["split", "list", "map"].includes(rawView)) {
+      state.eventView = rawView;
+    }
+
+    const rawMode = (params.get("mode") || "").toLowerCase();
+    if (["records", "nbf-ranking", "wa-ranking"].includes(rawMode)) {
+      state.recordsMode = rawMode;
+    }
+
+    state.filters.search = (params.get("q") || "").trim();
+    state.filters.bow = params.get("bow") || "";
+    state.filters.discipline = params.get("disc") || "";
+    state.filters.geo = params.get("geo") || "";
+    state.filters.gender = params.get("gender") || "";
+    state.filters.age = params.get("age") || "";
+    state.filters.club = params.get("club") || "";
+    state.filters.mediaRegion = params.get("region") || "";
+    state.filters.mediaSource = params.get("source") || "";
+    state.filters.mediaTopic = params.get("topic") || "";
+    state.filters.period = params.get("period") || DEFAULT_PERIOD[state.activeTab];
+
+    setActiveTabUI(state.activeTab);
+    const elGroups = document.getElementById("filter-groups");
+    const elToggle = document.getElementById("toggle-filters");
+    if (elGroups && elToggle) {
+      const shouldCollapse = state.activeTab === "media";
+      elGroups.classList.toggle("is-collapsed", shouldCollapse);
+      elToggle.setAttribute("aria-expanded", String(!shouldCollapse));
+    }
+
+    syncPeriodSelect();
+    syncFilterInputsFromState();
+  }
+
+  function syncUrlFromState() {
+    if (!hasHydratedFromUrl) return;
+    const params = new URLSearchParams();
+    const tab = state.activeTab;
+
+    if (tab !== "media") params.set("tab", tab);
+
+    if (tab === "media") {
+      if (state.mediaType && state.mediaType !== "article") params.set("type", state.mediaType);
+      if (state.filters.mediaRegion) params.set("region", state.filters.mediaRegion);
+      if (state.filters.mediaSource) params.set("source", state.filters.mediaSource);
+      if (state.filters.mediaTopic) params.set("topic", state.filters.mediaTopic);
+    } else if (tab === "events") {
+      if (state.eventSource && state.eventSource !== "all") params.set("src", state.eventSource);
+      if (state.eventView && state.eventView !== (defaultEventView || "split")) {
+        params.set("view", state.eventView);
+      }
+      if (state.filters.bow) params.set("bow", state.filters.bow);
+      if (state.filters.discipline) params.set("disc", state.filters.discipline);
+      if (state.filters.geo) params.set("geo", state.filters.geo);
+    } else if (tab === "records") {
+      if (state.recordsMode && state.recordsMode !== "records") params.set("mode", state.recordsMode);
+      if (state.filters.bow) params.set("bow", state.filters.bow);
+      if (state.filters.discipline) params.set("disc", state.filters.discipline);
+      if (state.filters.gender) params.set("gender", state.filters.gender);
+      if (state.filters.age) params.set("age", state.filters.age);
+      if (state.filters.club) params.set("club", state.filters.club);
+    }
+
+    if (state.filters.search) params.set("q", state.filters.search);
+    if (state.filters.period && state.filters.period !== DEFAULT_PERIOD[tab]) {
+      params.set("period", state.filters.period);
+    }
+
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+    try {
+      window.history.replaceState(null, "", nextUrl);
+    } catch {}
+  }
+
+  function loadUserPreset() {
+    try {
+      const raw = localStorage.getItem(PRESET_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      const clean = {};
+      for (const key of PRESET_FIELDS) {
+        if (typeof parsed[key] === "string" && parsed[key].trim()) {
+          clean[key] = parsed[key].trim();
+        }
+      }
+      return Object.keys(clean).length ? clean : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function getCurrentPersonalPreset() {
+    const clean = {};
+    for (const key of PRESET_FIELDS) {
+      const val = String(state.filters[key] || "").trim();
+      if (val) clean[key] = val;
+    }
+    return Object.keys(clean).length ? clean : null;
+  }
+
+  function presetsEqual(a, b) {
+    const objA = a || {};
+    const objB = b || {};
+    return PRESET_FIELDS.every((k) => (objA[k] || "") === (objB[k] || ""));
+  }
+
+  function formatPresetSummary(preset) {
+    if (!preset) return "";
+    return PRESET_FIELDS.map((k) => preset[k]).filter(Boolean).join(" · ");
+  }
+
+  function syncPresetButtons() {
+    const btnApply = document.getElementById("preset-apply");
+    const btnSave = document.getElementById("preset-save");
+    if (!btnApply || !btnSave) return;
+
+    const saved = loadUserPreset();
+    const current = getCurrentPersonalPreset();
+    const isActive = Boolean(saved && presetsEqual(saved, current));
+
+    if (saved) {
+      btnApply.hidden = false;
+      btnApply.classList.toggle("is-active", isActive);
+      btnApply.textContent = isActive ? "Mitt oppsett ✓" : "Mitt oppsett";
+      btnApply.title = `Bruk lagret oppsett (${formatPresetSummary(saved)})`;
+    } else {
+      btnApply.hidden = true;
+      btnApply.classList.remove("is-active");
+    }
+
+    if (saved && isActive) {
+      btnSave.hidden = false;
+      btnSave.dataset.mode = "clear";
+      btnSave.textContent = "Fjern oppsett";
+      btnSave.title = "Slett lagret oppsett fra denne nettleseren";
+    } else if (current) {
+      btnSave.hidden = false;
+      btnSave.dataset.mode = "save";
+      btnSave.textContent = saved ? "Oppdater oppsett" : "Lagre oppsett";
+      btnSave.title = `Lagre valgene lokalt i nettleseren (${formatPresetSummary(current)})`;
+    } else {
+      btnSave.hidden = true;
+      delete btnSave.dataset.mode;
+    }
+  }
+
+  function applyUserPreset() {
+    const saved = loadUserPreset();
+    if (!saved) return;
+
+    for (const key of PRESET_FIELDS) {
+      state.filters[key] = saved[key] || "";
+    }
+
+    const hasMediaPrefs = Boolean(saved.mediaRegion || saved.mediaSource || saved.mediaTopic);
+    const hasEventPrefs = Boolean(saved.bow || saved.discipline || saved.geo);
+    const hasRecordPrefs = Boolean(saved.club || saved.gender || saved.age);
+
+    if (state.activeTab === "media" && !hasMediaPrefs) {
+      const nextTab = hasEventPrefs ? "events" : hasRecordPrefs ? "records" : "media";
+      if (nextTab !== state.activeTab) {
+        state.activeTab = nextTab;
+        state.filters.period = DEFAULT_PERIOD[nextTab];
+        setActiveTabUI(nextTab);
+        const elGroups = document.getElementById("filter-groups");
+        const elToggle = document.getElementById("toggle-filters");
+        if (elGroups && elToggle) {
+          elGroups.classList.remove("is-collapsed");
+          elToggle.setAttribute("aria-expanded", "true");
+        }
+        syncPeriodSelect();
+      }
+    }
+
+    state.visibleCount = PAGE_SIZE;
+    syncFilterInputsFromState();
+    render({ fitMap: true });
+  }
   async function initData() {
     await Promise.all(
       Object.entries(DATA_SOURCES).map(([key, url]) => loadJson(key, url))
@@ -1326,7 +1585,129 @@ if (tab === "media") {
 
     return `<div class="event-list">${rows}</div>`;
   }
+const EUROPE_COUNTRY_RE =
+    /\b(norway|norge|sweden|sverige|denmark|danmark|finland|iceland|island|germany|tyskland|france|frankrike|spain|spania|italy|italia|uk|great britain|england|scotland|wales|ireland|netherlands|belgium|luxembourg|switzerland|austria|poland|czech|slovakia|hungary|slovenia|croatia|serbia|romania|bulgaria|greece|portugal|turkey|türkiye|estonia|latvia|lithuania|ukraine|cyprus|malta)\b/i;
 
+  function toDayDate(dateObj) {
+    return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+  }
+
+  function formatCountdown(startDate, endDate, today) {
+    const startDay = toDayDate(startDate);
+    const endDay = endDate ? toDayDate(endDate) : startDay;
+    if (startDay <= today && endDay >= today) {
+      return { text: "Pågår nå", isLive: true };
+    }
+    const diffDays = Math.round((startDay - today) / 86400000);
+    if (diffDays <= 0) return { text: "I dag", isLive: true };
+    if (diffDays === 1) return { text: "I morgen", isLive: false };
+    return { text: `Om ${diffDays} dager`, isLive: false };
+  }
+
+  function isEuropeanWaEvent(ev) {
+    if (hasTaxonomyMatch(ev, "geography", "europa") || hasTaxonomyMatch(ev, "geography", "norden")) {
+      return true;
+    }
+    const hay = [ev.location, ev.city, ev.country, ev.region, ev.title]
+      .filter(Boolean)
+      .join(" ");
+    return EUROPE_COUNTRY_RE.test(hay);
+  }
+
+  function pickNextEvent(list) {
+    const today = startOfToday();
+    const candidates = [];
+
+    for (const ev of list) {
+      const start = parseDate(ev.start);
+      if (!start) continue;
+      const end = parseDate(ev.end) || start;
+      if (toDayDate(end) < today) continue;
+      candidates.push({ ev, start, end });
+    }
+
+    candidates.sort((a, b) => a.start - b.start);
+    if (candidates.length === 0) return null;
+
+    const first = candidates[0];
+    const firstKey = String(first.ev.start || "").slice(0, 10);
+    const sameDayOthers = candidates
+      .slice(1)
+      .filter((c) => String(c.ev.start || "").slice(0, 10) === firstKey).length;
+
+    return { ...first, sameDayOthers };
+  }
+
+  function renderNextEventsStrip() {
+    if (!elNextStrip) return;
+    if (state.activeTab !== "media") {
+      elNextStrip.hidden = true;
+      return;
+    }
+
+    const today = startOfToday();
+    const nextNo = pickNextEvent(state.data.calendar || []);
+    const waList = state.data.wa || [];
+    const euWa = waList.filter(isEuropeanWaEvent);
+    const nextEu = pickNextEvent(euWa);
+    const nextWaFallback = nextEu ? null : pickNextEvent(waList);
+    const intlPick = nextEu || nextWaFallback;
+    const intlLabel = nextEu ? "Neste i Europa" : "Neste World Archery";
+
+    if (!nextNo && !intlPick) {
+      elNextStrip.hidden = true;
+      return;
+    }
+
+    const renderCard = (label, targetTab, pick, accentClass) => {
+      if (!pick) {
+        return `
+          <button type="button" class="next-event-card ${accentClass}" data-jump-tab="${targetTab}">
+            <div class="next-event-top">
+              <span class="next-event-kicker">${escapeHtml(label)}</span>
+            </div>
+            <div class="next-event-title">Ingen kommende stevner funnet</div>
+            <div class="next-event-meta">Åpne stevnekalenderen →</div>
+          </button>
+        `;
+      }
+
+      const { ev, start, end, sameDayOthers } = pick;
+      const cd = formatCountdown(start, end, today);
+      const place =
+        ev.location ||
+        [ev.city, ev.country].filter(Boolean).join(", ") ||
+        ev.club ||
+        "";
+      const dateText = formatDateNo(ev.start);
+      const extraText = sameDayOthers > 0 ? `+${sameDayOthers} til samme dag` : "";
+      const metaParts = [dateText, place, extraText].filter(Boolean);
+
+      return `
+        <button type="button" class="next-event-card ${accentClass}" data-jump-tab="${targetTab}">
+          <div class="next-event-top">
+            <span class="next-event-kicker">${escapeHtml(label)}</span>
+            <span class="next-event-countdown${cd.isLive ? " is-live" : ""}">${escapeHtml(cd.text)}</span>
+          </div>
+          <div class="next-event-title">${escapeHtml(ev.title || ev.name || "Ukjent stevne")}</div>
+          <div class="next-event-meta">${escapeHtml(metaParts.join(" · "))}</div>
+        </button>
+      `;
+    };
+
+    elNextStrip.innerHTML =
+      renderCard("Neste i Norge", "calendar", nextNo, "is-nbf") +
+      renderCard(intlLabel, "wa", intlPick, "is-wa");
+    elNextStrip.hidden = false;
+  }
+
+  function isFreshRecord(rec, maxDays = 90) {
+    if (!rec || rec.status === "historical" || !rec.record_date) return false;
+    const recDate = parseDate(rec.record_date);
+    if (!recDate) return false;
+    const diffDays = (startOfToday() - toDayDate(recDate)) / 86400000;
+    return diffDays >= -1 && diffDays <= maxDays;
+  }
   function renderRecords(items) {
     const rows = items
       .map((rec) => {
@@ -1334,7 +1715,9 @@ if (tab === "media") {
         const statusBadge = isHistorical
           ? `<span class="badge badge-status-historical">Slått</span>`
           : `<span class="badge badge-status-active">Gjeldende</span>`;
-
+        const freshBadge = isFreshRecord(rec)
+          ? ` <span class="badge badge-record-new" title="Satt de siste 90 dagene">Ny rekord</span>`
+          : "";
         const archerLine = [rec.archer, rec.club].filter(Boolean).join(" · ");
         const categoryLine = [rec.division, rec.class_name].filter(Boolean).join(" / ");
 
@@ -1348,7 +1731,7 @@ if (tab === "media") {
             <td class="score-cell">${escapeHtml(rec.score || "–")}</td>
             <td>${escapeHtml(archerLine || "–")}</td>
             <td>${escapeHtml(rec.record_date ? formatDateNo(rec.record_date) : "–")}</td>
-            <td>${statusBadge}</td>
+            <td>${statusBadge}${freshBadge}</td>
           </tr>
         `;
       })
@@ -1869,6 +2252,9 @@ function render(options = {}) {
     populateRecordFilterOptions();
     populateMediaSourceOptions();
     syncRecordFilterVisibility(tab);
+    renderNextEventsStrip();
+    syncUrlFromState();
+    syncPresetButtons();
 
     elFiltersPanel.hidden = false;
     elToolbar.hidden = false;
@@ -2424,7 +2810,76 @@ if (elReset) {
     state.visibleCount = PAGE_SIZE;
     render();
   });
+if (elNextStrip) {
+    elNextStrip.addEventListener("click", (event) => {
+      const btn = event.target.closest(".next-event-card");
+      if (!btn) return;
+      const targetTab = btn.dataset.jumpTab;
+      if (targetTab) switchToTab(targetTab);
+    });
+  }
+  const elPresetApply = document.getElementById("preset-apply");
+  if (elPresetApply) {
+    elPresetApply.addEventListener("click", applyUserPreset);
+  }
 
+  const elPresetSave = document.getElementById("preset-save");
+  if (elPresetSave) {
+    elPresetSave.addEventListener("click", () => {
+      if (elPresetSave.dataset.mode === "clear") {
+        try {
+          localStorage.removeItem(PRESET_STORAGE_KEY);
+        } catch {}
+        syncPresetButtons();
+        return;
+      }
+      const current = getCurrentPersonalPreset();
+      if (!current) return;
+      try {
+        localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify(current));
+      } catch {}
+      syncPresetButtons();
+    });
+  }
+
+  const elCopyLink = document.getElementById("copy-link");
+  if (elCopyLink) {
+    elCopyLink.addEventListener("click", async () => {
+      syncUrlFromState();
+      const url = window.location.href;
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        const tmp = document.createElement("textarea");
+        tmp.value = url;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch {}
+        document.body.removeChild(tmp);
+      }
+      const label = elCopyLink.querySelector(".copy-link-label");
+      if (label) {
+        if (copyLinkTimer) clearTimeout(copyLinkTimer);
+        label.textContent = copied ? "Lenke kopiert!" : "Kunne ikke kopiere";
+        elCopyLink.classList.toggle("is-copied", copied);
+        copyLinkTimer = setTimeout(() => {
+          label.textContent = "Del lenke";
+          elCopyLink.classList.remove("is-copied");
+          copyLinkTimer = null;
+        }, 2000);
+      }
+    });
+  }
   if (elExportIcs) {
     elExportIcs.addEventListener("click", downloadFilteredIcs);
   }

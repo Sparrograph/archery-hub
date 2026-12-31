@@ -2387,4 +2387,201 @@ a.score-chip:hover {
   background: rgba(184, 115, 24, 0.1);
   border-color: rgba(184, 115, 24, 0.32);
   color: #8f560d;
+}/* Slank "Neste stevne"-stripe over nyhetene */
+.next-events-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.next-events-strip[hidden] {
+  display: none;
+}
+
+.next-event-card {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cobalt-bright, #4f8cff);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s, background 0.15s;
+}
+
+.next-event-card.is-wa {
+  border-left-color: var(--bronze-bright, #c98a5b);
+}
+
+.next-event-card:hover {
+  border-color: var(--cobalt-border, var(--cobalt-bright, #4f8cff));
+  transform: translateY(-1px);
+}
+
+.next-event-card.is-wa:hover {
+  border-color: var(--bronze-bright, #c98a5b);
+}
+
+.next-event-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.next-event-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.next-event-countdown {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--cobalt-soft);
+  color: var(--cobalt-bright, #4f8cff);
+  white-space: nowrap;
+}
+
+.next-event-card.is-wa .next-event-countdown {
+  background: rgba(201, 138, 91, 0.14);
+  color: var(--bronze-bright, #c98a5b);
+}
+
+.next-event-countdown.is-live {
+  background: rgba(223, 59, 75, 0.16);
+  color: #df3b4b;
+}
+
+.next-event-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.next-event-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fersk norgesrekord (siste 90 dager) */
+.badge-record-new {
+  background: rgba(201, 138, 91, 0.16);
+  border: 1px solid rgba(201, 138, 91, 0.42);
+  color: var(--bronze-bright, #c98a5b);
+}
+
+/* Verktøykasse i bunntekst */
+.footer-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.footer-links-label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.footer-links-bar a {
+  color: var(--cobalt-bright, #4f8cff);
+  text-decoration: none;
+}
+
+.footer-links-bar a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .next-events-strip {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .next-event-card {
+    padding: 0.55rem 0.75rem;
+  }
+}/* Del lenke & Mitt oppsett i verktøylinjen */
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-copy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-copy-link.is-copied,
+.btn-preset.is-active {
+  background: var(--cobalt-soft);
+  border-color: var(--cobalt-border, var(--cobalt-bright, #4f8cff));
+  color: var(--cobalt-bright, #4f8cff);
+}/* Fiks for stevnekort i delt visning og lange tekststrenger */
+.event-row {
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+}
+
+.event-main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.events-split-list .event-row {
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 0.55rem 0.85rem;
+  padding: 0.85rem;
+  align-items: start;
+}
+
+.events-split-list .event-actions {
+  grid-column: 2;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+@media (max-width: 680px) {
+  .event-row,
+  .events-split-list .event-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .event-actions,
+  .events-split-list .event-actions {
+    grid-column: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
 }
