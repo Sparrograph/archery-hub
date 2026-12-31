@@ -46,6 +46,13 @@
       { value: "past", label: "Historiske stevner" },
       { value: "all", label: "Alle stevner" },
     ],
+    events: [
+    { value: "upcoming", label: "Kommende stevner" },
+    { value: "next-30d", label: "Neste 30 dager" },
+    { value: "next-90d", label: "Neste 90 dager" },
+    { value: "past", label: "Historiske stevner" },
+    { value: "all", label: "Alle stevner" },
+  ],
     map: [
   { value: "upcoming", label: "Kommende stevner" },
   { value: "next-30d", label: "Neste 30 dager" },
@@ -66,6 +73,7 @@
     wa: "upcoming",
     records: "active",
     map: "upcoming",
+    events: "upcoming",
   };
 
   const state = {
@@ -80,6 +88,9 @@
       period: DEFAULT_PERIOD.media,
     },
     visibleCount: PAGE_SIZE,
+    eventSource: "all", // "all" | "nbf" | "wa"
+  eventView: window.innerWidth >= 1024 ? "split" : "list", // "list" | "map" | "split"
+  selectedEventKey: null,
   };
 
   let exportFeedbackTimer = null;
@@ -321,19 +332,19 @@
   }
 
   function downloadFilteredIcs() {
-    const tab = state.activeTab;
-    if (tab !== "calendar" && tab !== "wa") return;
+    if (state.activeTab !== "events") return;
 
     const exportable = getFilteredItems().filter((ev) => parseDate(ev.start));
     if (exportable.length === 0) return;
 
-    const icsContent = buildIcsCalendar(exportable, tab);
+    const icsKey = state.eventSource === "wa" ? "wa" : "calendar";
+    const icsContent = buildIcsCalendar(exportable, icsKey);
     const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
     link.href = url;
-    link.download = buildIcsFilename(tab);
+    link.download = buildIcsFilename(state.eventSource === "all" ? "stevner" : icsKey);
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -350,7 +361,7 @@
 
   function updateExportButton(exportableCount) {
     if (!elExportIcs) return;
-    const isEventTab = state.activeTab === "calendar" || state.activeTab === "wa";
+    const isEventTab = state.activeTab === "events";
     elExportIcs.hidden = !isEventTab || exportableCount === 0;
     if (!elExportIcs.hidden && !exportFeedbackTimer) {
       elExportIcs.textContent = `Eksporter .ics (${exportableCount})`;
@@ -542,9 +553,50 @@
   }
 
   // --- Filtrering og sortering ---
+  function getEventMapKey(ev) {
+    const kind = ev._kind || (ev.source === "World Archery" ? "wa" : "nbf");
+    return `${kind}:${ev.uid || ev.id || ev.ID || `${ev.title}|${ev.start}`}`;
+  }
+
   function getFilteredItems() {
     const tab = state.activeTab;
     const { search, bow, discipline, geo, period } = state.filters;
+
+    if (tab === "events") {
+      const nbfItems = state.data.calendar.map((ev) => ({
+        ...ev,
+        _kind: "nbf",
+        _mapKey: getEventMapKey({ ...ev, _kind: "nbf" }),
+      }));
+      const waItems = state.data.wa.map((ev) => ({
+        ...ev,
+        _kind: "wa",
+        _mapKey: getEventMapKey({ ...ev, _kind: "wa" }),
+      }));
+
+      const pool =
+        state.eventSource === "nbf"
+          ? nbfItems
+          : state.eventSource === "wa"
+            ? waItems
+            : [...nbfItems, ...waItems];
+
+      const periodTab = period === "next-90d" ? "wa" : "calendar";
+      const items = pool.filter(
+        (item) =>
+          hasTaxonomyMatch(item, "bow_class", bow) &&
+          hasTaxonomyMatch(item, "discipline", discipline) &&
+          hasTaxonomyMatch(item, "geography", geo) &&
+          matchesPeriod(item, periodTab, period) &&
+          matchesSearch(item, search)
+      );
+
+      const desc = period === "past";
+      return [...items].sort((a, b) => {
+        const cmp = String(a.start || "").localeCompare(String(b.start || ""));
+        return desc ? -cmp : cmp;
+      });
+    }
 
     const items = state.data[tab].filter(
       (item) =>
@@ -554,14 +606,6 @@
         matchesPeriod(item, tab, period) &&
         matchesSearch(item, search)
     );
-
-    if (tab === "calendar" || tab === "wa") {
-      const desc = period === "past";
-      return [...items].sort((a, b) => {
-        const cmp = String(a.start || "").localeCompare(String(b.start || ""));
-        return desc ? -cmp : cmp;
-      });
-    }
 
     return items;
   }
@@ -597,15 +641,19 @@
     return `<div class="card-grid">${cards}</div>`;
   }
 
-  function renderEventList(items, { isWa = false } = {}) {
+  function renderEventList(items, { compact = false } = {}) {
     const today = startOfToday();
 
     const rows = items
       .map((ev) => {
+        const isWa = ev._kind === "wa" || ev.source === "World Archery";
         const start = parseDate(ev.start);
         const end = parseDate(ev.end) || start;
         const isPast = end && end < today;
         const href = safeUrl(ev.url);
+        const hasCoords = Number.isFinite(Number(ev.lat)) && Number.isFinite(Number(ev.lon));
+        const mapKey = ev._mapKey || getEventMapKey(ev);
+        const isSelected = state.selectedEventKey === mapKey;
 
         const dayStr = start
           ? start.toLocaleDateString("nb-NO", { day: "numeric", month: "short" })
@@ -617,22 +665,40 @@
             ? `${formatDateNo(ev.start)} – ${formatDateNo(ev.end)}`
             : formatDateNo(ev.start);
 
-        const subtitleParts = [ev.location, dateRange].filter(Boolean);
+        const placeFallback =
+          ev.location ||
+          (!isWa && String(ev.description || "").match(/^\s*sted\s*:\s*(.+)$/im)?.[1]?.trim()) ||
+          "";
+        const subtitleParts = [placeFallback, dateRange].filter(Boolean);
         const linkText = isWa ? "WA-stevne →" : "Stevneside →";
+        const sourceBadge = isWa
+          ? '<span class="badge badge-status-active">World Archery</span>'
+          : '<span class="badge badge-bow">NBF</span>';
 
         return `
-          <article class="event-row ${isWa ? "is-wa" : ""} ${isPast ? "is-past" : ""}">
+          <article
+            class="event-row ${isWa ? "is-wa" : ""} ${isPast ? "is-past" : ""} ${compact ? "is-compact" : ""} ${isSelected ? "is-selected" : ""}"
+            data-event-key="${escapeHtml(mapKey)}"
+          >
             <div class="event-date-box">
               <span class="event-day">${escapeHtml(dayStr)}</span>
               <span class="event-year">${escapeHtml(yearStr)}</span>
             </div>
             <div class="event-main">
-              <h3>${escapeHtml(ev.title || "Uten tittel")}</h3>
+              <div class="event-title-row">
+                ${sourceBadge}
+                <h3>${escapeHtml(ev.title || "Uten tittel")}</h3>
+              </div>
               <p class="event-sub">${escapeHtml(subtitleParts.join(" · "))}</p>
               ${ev.description ? `<p class="card-summary">${escapeHtml(ev.description)}</p>` : ""}
               ${renderTaxonomyBadges(ev)}
             </div>
-            <div>
+            <div class="event-actions">
+              ${
+                hasCoords
+                  ? `<button type="button" class="event-map-btn" data-focus-key="${escapeHtml(mapKey)}">Vis på kart</button>`
+                  : ""
+              }
               ${
                 href
                   ? `<a class="event-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${linkText}</a>`
@@ -907,52 +973,164 @@
     });
   }
 
-  function render() {
-  const tab = state.activeTab;
-  const isStats = tab === "stats";
-  const isMap = tab === "map";
-
-  if (!isMap && window.ArcheryMap) {
-    window.ArcheryMap.destroy();
+  function syncMergedCounts() {
+    const nbfLen = state.data.calendar.length;
+    const waLen = state.data.wa.length;
+    const elEv = document.getElementById("count-events");
+    const elFm = document.getElementById("footer-count-media");
+    const elFr = document.getElementById("footer-count-records");
+    const elCal = document.getElementById("count-calendar");
+    const elWa = document.getElementById("count-wa");
+    if (elEv) elEv.textContent = String(nbfLen + waLen);
+    if (elFm) elFm.textContent = String(state.data.media.length);
+    if (elFr) elFr.textContent = String(state.data.records.length);
+    if (elCal) elCal.textContent = String(nbfLen);
+    if (elWa) elWa.textContent = String(waLen);
   }
 
-  elFiltersPanel.hidden = isStats;
-  elToolbar.hidden = isStats;
-  elLoadMoreWrap.hidden = isStats || isMap;
+  function buildEventsShellHtml(view) {
+    const mapPane = `
+      <div class="events-map-pane">
+        <div class="events-map-head">
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot dot-nbf"></span>NBF</span>
+            <span class="legend-item"><span class="legend-dot dot-wa"></span>World Archery</span>
+            <span class="legend-item"><span class="legend-dot dot-media"></span>Historisk</span>
+          </div>
+          <button type="button" class="map-fit-btn" id="map-fit-btn">Tilpass utsnitt</button>
+        </div>
+        <div id="archery-map-canvas" class="map-canvas ${view === "split" ? "map-canvas-split" : ""}" role="region" aria-label="Interaktivt stevnekart"></div>
+      </div>
+    `;
 
-  if (isStats) {
-    updateExportButton(0);
-    elContent.innerHTML = renderStats();
-    return;
+    let bodyHtml = "";
+    if (view === "list") {
+      bodyHtml = `<div class="events-list-slot"></div>`;
+    } else if (view === "map") {
+      bodyHtml = `<div class="map-shell">${mapPane}</div>`;
+    } else {
+      bodyHtml = `
+        <div class="events-split">
+          <div class="events-split-list">
+            <div class="events-list-slot"></div>
+          </div>
+          <div class="events-split-map">
+            <div class="map-shell">${mapPane}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="events-shell" data-view="${view}">
+        <div class="events-controls-bar">
+          <div class="events-control-group" role="group" aria-label="Filtrer stevnekilde">
+            <button type="button" class="map-pill event-source-pill ${state.eventSource === "all" ? "active" : ""}" data-event-source="all">Alle kilder</button>
+            <button type="button" class="map-pill event-source-pill ${state.eventSource === "nbf" ? "active" : ""}" data-event-source="nbf">NBF (Norge)</button>
+            <button type="button" class="map-pill event-source-pill ${state.eventSource === "wa" ? "active" : ""}" data-event-source="wa">World Archery</button>
+          </div>
+          <div class="events-view-switch" role="group" aria-label="Velg stevnevisning">
+            <button type="button" class="view-btn event-view-pill ${view === "list" ? "active" : ""}" data-event-view="list">Liste</button>
+            <button type="button" class="view-btn event-view-pill ${view === "map" ? "active" : ""}" data-event-view="map">Kart</button>
+            <button type="button" class="view-btn event-view-pill ${view === "split" ? "active" : ""}" data-event-view="split">Delt visning</button>
+          </div>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
   }
 
-  if (isMap) {
-    updateExportButton(0);
+  function renderEventsTab({ fitMap = false } = {}) {
+    const view = state.eventView;
+    const totalEvents = state.data.calendar.length + state.data.wa.length;
+    const filtered = getFilteredItems();
+    const visible = filtered.slice(0, state.visibleCount);
+
+    const exportableCount = filtered.filter((ev) => parseDate(ev.start)).length;
+    updateExportButton(exportableCount);
+
     const hasCustomFilter =
       state.filters.search !== "" ||
       state.filters.bow !== "" ||
       state.filters.discipline !== "" ||
       state.filters.geo !== "" ||
-      state.filters.period !== DEFAULT_PERIOD.map;
+      state.filters.period !== DEFAULT_PERIOD.events ||
+      state.eventSource !== "all";
     elReset.hidden = !hasCustomFilter;
 
-    if (window.ArcheryMap) {
-      window.ArcheryMap.render(elContent, state.filters, (summaryText) => {
-        elSummary.textContent = summaryText;
+    const nbfHits = filtered.filter((e) => e._kind === "nbf").length;
+    const waHits = filtered.filter((e) => e._kind === "wa").length;
+    if (view === "map") {
+      elSummary.textContent = `Viser ${filtered.length} stevner på kartet (${nbfHits} NBF · ${waHits} World Archery)`;
+    } else {
+      elSummary.textContent = `Viser ${visible.length} av ${filtered.length} stevner (${nbfHits} NBF · ${waHits} World Archery · ${totalEvents} totalt)`;
+    }
+
+    const existingShell = elContent.querySelector(".events-shell");
+    const needsRemount = !existingShell || existingShell.dataset.view !== view;
+
+    if (needsRemount) {
+      if (window.ArcheryMap) window.ArcheryMap.destroy();
+      elContent.innerHTML = buildEventsShellHtml(view);
+      if (view !== "list" && window.ArcheryMap) {
+        const canvas = elContent.querySelector("#archery-map-canvas");
+        window.ArcheryMap.mount(canvas);
+      }
+    } else {
+      elContent.querySelectorAll(".event-source-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.eventSource === state.eventSource);
+      });
+      elContent.querySelectorAll(".event-view-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.eventView === view);
       });
     }
-    return;
+
+    if (view !== "map") {
+      const listSlot = elContent.querySelector(".events-list-slot");
+      if (listSlot) {
+        listSlot.innerHTML =
+          filtered.length === 0
+            ? `<div class="empty-state">Ingen stevner matcher gjeldende filtre. Prøv en annen kilde, bredere tidsperiode eller nullstill filtrene.</div>`
+            : renderEventList(visible, { compact: view === "split" });
+      }
+    }
+
+    if (view !== "list" && window.ArcheryMap) {
+      window.ArcheryMap.update(filtered, { fit: fitMap || needsRemount });
+      window.ArcheryMap.invalidateSize();
+    }
+
+    const showLoadMore = view !== "map" && visible.length < filtered.length;
+    elLoadMoreWrap.hidden = !showLoadMore;
+    elLoadMore.hidden = !showLoadMore;
+    if (showLoadMore) {
+      elLoadMore.textContent = `Vis flere (${filtered.length - visible.length} gjenstår)`;
+    }
   }
+
+  function render(options = {}) {
+    syncMergedCounts();
+
+    const tab = state.activeTab;
+    elFiltersPanel.hidden = false;
+    elToolbar.hidden = false;
+
+    if (tab === "events") {
+      renderEventsTab(options);
+      return;
+    }
+
+    if (window.ArcheryMap) {
+      window.ArcheryMap.destroy();
+    }
+
+    elLoadMoreWrap.hidden = false;
 
     const totalInTab = state.data[tab].length;
     const filtered = getFilteredItems();
     const visible = filtered.slice(0, state.visibleCount);
 
-    const isEventTab = tab === "calendar" || tab === "wa";
-    const exportableCount = isEventTab
-      ? filtered.filter((ev) => parseDate(ev.start)).length
-      : 0;
-    updateExportButton(exportableCount);
+    updateExportButton(0);
 
     const hasCustomFilter =
       state.filters.search !== "" ||
@@ -984,8 +1162,6 @@
     }
 
     if (tab === "media") elContent.innerHTML = renderMedia(visible);
-    else if (tab === "calendar") elContent.innerHTML = renderEventList(visible, { isWa: false });
-    else if (tab === "wa") elContent.innerHTML = renderEventList(visible, { isWa: true });
     else elContent.innerHTML = renderRecords(visible);
 
     elLoadMore.hidden = visible.length >= filtered.length;
@@ -1009,8 +1185,22 @@
       exportFeedbackTimer = null;
     }
 
-    state.activeTab = nextTab;
+    let resolvedTab = nextTab;
+    let presetSource = preset?.eventSource || null;
+    if (nextTab === "calendar") {
+      resolvedTab = "events";
+      presetSource = "nbf";
+    } else if (nextTab === "wa") {
+      resolvedTab = "events";
+      presetSource = "wa";
+    }
+
+    state.activeTab = resolvedTab;
     state.visibleCount = PAGE_SIZE;
+
+    if (presetSource) {
+      state.eventSource = presetSource;
+    }
 
     if (preset) {
       state.filters = {
@@ -1024,17 +1214,123 @@
       elBow.value = state.filters.bow;
       elDiscipline.value = state.filters.discipline;
       elGeo.value = "";
-    } else if (nextTab !== "stats") {
-      state.filters.period = DEFAULT_PERIOD[nextTab];
+    } else {
+      state.filters.period = DEFAULT_PERIOD[resolvedTab];
     }
 
-    setActiveTabUI(nextTab);
-    if (nextTab !== "stats") {
-      syncPeriodSelect();
-    }
-    render();
+    setActiveTabUI(resolvedTab);
+    syncPeriodSelect();
+    render({ fitMap: true });
   }
 
+  // --- Hendelser ---
+  elTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextTab = btn.dataset.tab;
+      if (nextTab === state.activeTab) return;
+      switchToTab(nextTab);
+    });
+  });
+
+  elContent.addEventListener("click", (event) => {
+    const sourceBtn = event.target.closest(".event-source-pill");
+    if (sourceBtn) {
+      const nextSource = sourceBtn.dataset.eventSource;
+      if (nextSource && nextSource !== state.eventSource) {
+        state.eventSource = nextSource;
+        state.visibleCount = PAGE_SIZE;
+        state.selectedEventKey = null;
+        render({ fitMap: true });
+      }
+      return;
+    }
+
+    const viewBtn = event.target.closest(".event-view-pill");
+    if (viewBtn) {
+      const nextView = viewBtn.dataset.eventView;
+      if (nextView && nextView !== state.eventView) {
+        state.eventView = nextView;
+        render({ fitMap: true });
+      }
+      return;
+    }
+
+    if (event.target.closest("#map-fit-btn")) {
+      if (window.ArcheryMap) window.ArcheryMap.fitToMarkers(true);
+      return;
+    }
+
+    const focusBtn = event.target.closest(".event-map-btn");
+    if (focusBtn) {
+      const key = focusBtn.dataset.focusKey;
+      if (!key) return;
+      state.selectedEventKey = key;
+
+      if (state.eventView === "list") {
+        state.eventView = window.innerWidth >= 1024 ? "split" : "map";
+        render({ fitMap: false });
+        setTimeout(() => {
+          if (window.ArcheryMap) window.ArcheryMap.focusEvent(key);
+        }, 120);
+      } else {
+        elContent.querySelectorAll(".event-row.is-selected").forEach((r) => r.classList.remove("is-selected"));
+        const row = focusBtn.closest(".event-row");
+        if (row) row.classList.add("is-selected");
+        if (window.ArcheryMap) window.ArcheryMap.focusEvent(key);
+      }
+      return;
+    }
+  });
+
+  // --- Statistikk-modal (bunnlinje + status-pille) ---
+  const elStatsModal = document.getElementById("stats-modal");
+  const elStatsBody = document.getElementById("stats-modal-body");
+  const elOpenStats = document.getElementById("open-stats-btn");
+  const elCloseStats = document.getElementById("close-stats-btn");
+
+  function openStatsModal() {
+    if (!elStatsModal || !elStatsBody) return;
+    elStatsBody.innerHTML = renderStats();
+    elStatsModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeStatsModal() {
+    if (!elStatsModal) return;
+    elStatsModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  if (elOpenStats) elOpenStats.addEventListener("click", openStatsModal);
+  if (elCloseStats) elCloseStats.addEventListener("click", closeStatsModal);
+  if (elMetaStatus) {
+    elMetaStatus.classList.add("is-clickable");
+    elMetaStatus.title = "Klikk for arkivstatistikk";
+    elMetaStatus.addEventListener("click", openStatsModal);
+  }
+  if (elStatsModal) {
+    elStatsModal.addEventListener("click", (event) => {
+      if (event.target === elStatsModal) {
+        closeStatsModal();
+        return;
+      }
+      const jumpBtn = event.target.closest(".stat-jump");
+      if (jumpBtn) {
+        const targetTab = jumpBtn.dataset.jumpTab;
+        const field = jumpBtn.dataset.jumpField;
+        const value = jumpBtn.dataset.jumpValue;
+        closeStatsModal();
+        if (targetTab && field && value) {
+          switchToTab(targetTab, { field, value });
+        }
+      }
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && elStatsModal && !elStatsModal.hidden) {
+      closeStatsModal();
+    }
+  });
   // --- Hendelser ---
   elTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1096,6 +1392,7 @@
       geo: "",
       period: DEFAULT_PERIOD[state.activeTab],
     };
+    state.eventSource = "all";
     elPeriod.value = state.filters.period;
     state.visibleCount = PAGE_SIZE;
     render();
@@ -1157,4 +1454,48 @@
       applyPreference("system");
     }
   });
+})();// --- Sammenleggbare filterkategorier og aktiv-teller ---
+(function initFilterDrawer() {
+  const toggleBtn = document.getElementById("toggle-filters");
+  const groups = document.getElementById("filter-groups");
+  const badge = document.getElementById("active-filter-count");
+  if (!toggleBtn || !groups) return;
+
+  const selects = ["filter-bow", "filter-discipline", "filter-geo", "filter-period"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  function updateCount() {
+    if (!badge) return;
+    let count = 0;
+    const bow = document.getElementById("filter-bow");
+    const disc = document.getElementById("filter-discipline");
+    const geo = document.getElementById("filter-geo");
+    const period = document.getElementById("filter-period");
+
+    if (bow && bow.value) count += 1;
+    if (disc && disc.value) count += 1;
+    if (geo && geo.value) count += 1;
+    if (period && period.selectedIndex > 0) count += 1;
+
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const collapsed = groups.classList.toggle("is-collapsed");
+    toggleBtn.setAttribute("aria-expanded", String(!collapsed));
+  });
+
+  selects.forEach((el) => el.addEventListener("change", updateCount));
+
+  const resetBtn = document.getElementById("reset-filters");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => setTimeout(updateCount, 0));
+  }
+  document.querySelectorAll(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => setTimeout(updateCount, 0));
+  });
+
+  updateCount();
 })();

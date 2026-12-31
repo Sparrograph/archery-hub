@@ -28,6 +28,8 @@
       document.documentElement.setAttribute("data-theme", resolved);
     } catch {}
   </script>
+  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -55,84 +57,114 @@
       <button class="tab active" role="tab" aria-selected="true" data-tab="media">
         Nyheter &amp; Video <span class="tab-count" id="count-media">0</span>
       </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="calendar">
-        Terminliste NBF <span class="tab-count" id="count-calendar">0</span>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="wa">
-        World Archery <span class="tab-count" id="count-wa">0</span>
+      <button class="tab" role="tab" aria-selected="false" data-tab="events">
+        Stevner <span class="tab-count" id="count-events">0</span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="records">
         Norske rekorder <span class="tab-count" id="count-records">0</span>
       </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="map">
-        Kart <span class="tab-count" id="count-map">0</span>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="stats">
-        Statistikk
-      </button>
     </nav>
 
-    <section class="filters" id="filters-panel" aria-label="Filtre">
-      <div class="filter-field filter-search">
-        <label for="filter-search">Søk</label>
-        <input
-          type="search"
-          id="filter-search"
-          placeholder="Søk i tittel, sted, land, klubb eller skytter…"
-          autocomplete="off"
-        />
+    <section class="filters" id="filters-panel" aria-label="Søk og filtre">
+      <div class="search-bar-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="filter-search"
+            aria-label="Søk i arkivet"
+            placeholder="Søk i tittel, sted, land, klubb eller skytter…"
+            autocomplete="off"
+          />
+        </div>
+
+        <button
+          type="button"
+          id="toggle-filters"
+          class="filter-toggle-btn"
+          aria-expanded="true"
+          aria-controls="filter-groups"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+          <span>Filtre</span>
+          <span id="active-filter-count" class="filter-badge" hidden>0</span>
+        </button>
       </div>
 
-      <div class="filter-field">
-        <label for="filter-bow">Bueklasse</label>
-        <select id="filter-bow">
-          <option value="">Alle bueklasser</option>
-          <option value="barebow">Barebow</option>
-          <option value="recurve">Recurve</option>
-          <option value="compound">Compound</option>
-          <option value="tradisjonell">Tradisjonell</option>
-        </select>
-      </div>
+      <div class="filter-groups" id="filter-groups">
+        <div class="filter-group" role="group" aria-labelledby="group-equipment">
+          <div class="filter-group-title" id="group-equipment">
+            <span class="group-dot group-dot-cobalt" aria-hidden="true"></span>
+            Utstyr &amp; gren
+          </div>
+          <div class="filter-group-fields">
+            <div class="filter-field">
+              <label for="filter-bow">Bueklasse</label>
+              <select id="filter-bow">
+                <option value="">Alle bueklasser</option>
+                <option value="barebow">Barebow</option>
+                <option value="recurve">Recurve</option>
+                <option value="compound">Compound</option>
+                <option value="tradisjonell">Tradisjonell</option>
+              </select>
+            </div>
 
-      <div class="filter-field">
-        <label for="filter-discipline">Gren</label>
-        <select id="filter-discipline">
-          <option value="">Alle grener</option>
-          <option value="skive">Skive</option>
-          <option value="felt">Felt</option>
-          <option value="3d">3D</option>
-          <option value="inne">Inne</option>
-        </select>
-      </div>
+            <div class="filter-field">
+              <label for="filter-discipline">Gren</label>
+              <select id="filter-discipline">
+                <option value="">Alle grener</option>
+                <option value="skive">Skive</option>
+                <option value="felt">Felt</option>
+                <option value="3d">3D</option>
+                <option value="inne">Inne</option>
+              </select>
+            </div>
+          </div>
+        </div>
 
-      <div class="filter-field">
-        <label for="filter-geo">Geografi</label>
-        <select id="filter-geo">
-          <option value="">All geografi</option>
-          <optgroup label="Norge">
-            <option value="norge">Hele Norge</option>
-            <option value="østlandet">Østlandet</option>
-            <option value="sørlandet">Sørlandet</option>
-            <option value="vestlandet">Vestlandet</option>
-            <option value="trøndelag">Trøndelag</option>
-            <option value="nord-norge">Nord-Norge</option>
-          </optgroup>
-          <optgroup label="Utland">
-            <option value="norden">Norden</option>
-            <option value="europa">Europa</option>
-            <option value="nord-amerika">Nord-Amerika</option>
-            <option value="asia">Asia</option>
-            <option value="internasjonalt">Internasjonalt</option>
-          </optgroup>
-        </select>
-      </div>
+        <div class="filter-group" role="group" aria-labelledby="group-place-time">
+          <div class="filter-group-title" id="group-place-time">
+            <span class="group-dot group-dot-bronze" aria-hidden="true"></span>
+            Sted &amp; tid
+          </div>
+          <div class="filter-group-fields">
+            <div class="filter-field">
+              <label for="filter-geo">Geografi</label>
+              <select id="filter-geo">
+                <option value="">All geografi</option>
+                <optgroup label="Norge">
+                  <option value="norge">Hele Norge</option>
+                  <option value="østlandet">Østlandet</option>
+                  <option value="sørlandet">Sørlandet</option>
+                  <option value="vestlandet">Vestlandet</option>
+                  <option value="trøndelag">Trøndelag</option>
+                  <option value="nord-norge">Nord-Norge</option>
+                </optgroup>
+                <optgroup label="Utland">
+                  <option value="norden">Norden</option>
+                  <option value="europa">Europa</option>
+                  <option value="nord-amerika">Nord-Amerika</option>
+                  <option value="asia">Asia</option>
+                  <option value="internasjonalt">Internasjonalt</option>
+                </optgroup>
+              </select>
+            </div>
 
-      <div class="filter-field">
-        <label for="filter-period">Tidsperiode</label>
-        <select id="filter-period"></select>
+            <div class="filter-field">
+              <label for="filter-period">Tidsperiode</label>
+              <select id="filter-period"></select>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-
     <div class="toolbar" id="toolbar">
       <p id="results-summary" class="results-summary"></p>
       <div class="toolbar-actions">
@@ -156,12 +188,28 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <div class="footer-stats-bar">
+        <span class="footer-stats-summary">
+          <strong>Arkiv:</strong>
+          <span id="count-calendar">0</span> NBF-stevner
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span id="count-wa">0</span> World Archery
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span id="footer-count-records">0</span> rekorder
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span id="footer-count-media">0</span> nyheter &amp; video
+        </span>
+        <button type="button" id="open-stats-btn" class="footer-stats-btn">
+          Se statistikk →
+        </button>
+      </div>
+
       <p class="footer-credit">
         Laget av <strong>E. Bolstad</strong>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="https://github.com/sparrograph/archery-hub" target="_blank" rel="noopener noreferrer">Kildekode på GitHub</a>
+        <a href="https://github.com/Sparrograph/archery-hub" target="_blank" rel="noopener noreferrer">Kildekode på GitHub</a>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="https://github.com/sparrograph/archery-hub/issues" target="_blank" rel="noopener noreferrer">Meld feil / foreslå kilde</a>
+        <a href="https://github.com/Sparrograph/archery-hub/issues" target="_blank" rel="noopener noreferrer">Meld feil / foreslå kilde</a>
       </p>
       <p class="footer-disclaimer">
         Uavhengig bueskytterprosjekt – ikke tilknyttet NBF eller World Archery.
@@ -170,6 +218,19 @@
       </p>
     </div>
   </footer>
+
+  <div id="stats-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="stats-modal-title">Arkivstatistikk</h2>
+          <p class="modal-subtitle">Klikk på en kategori for å hoppe rett til filtrert arkiv</p>
+        </div>
+        <button type="button" id="close-stats-btn" class="modal-close" aria-label="Lukk statistikk">✕</button>
+      </div>
+      <div id="stats-modal-body" class="modal-body"></div>
+    </div>
+  </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
 <script src="./map.js" defer></script>

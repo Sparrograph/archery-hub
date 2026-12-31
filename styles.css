@@ -1030,3 +1030,567 @@ a {
 :root[data-theme="dark"] .leaflet-tile-pane {
   filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%) saturate(75%);
 }
+/* Oppgradert søk + kategoriserte filterkort */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.filters[hidden] {
+  display: none;
+}
+
+.search-bar-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.7rem 0.9rem 0.7rem 2.65rem;
+  font: inherit;
+  font-size: 0.96rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-box input:focus {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -1px;
+  border-color: var(--cobalt);
+}
+
+.filter-toggle-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.filter-toggle-btn:hover {
+  border-color: var(--cobalt);
+  background: var(--surface-hover);
+}
+
+.filter-toggle-btn[aria-expanded="true"] {
+  border-color: var(--cobalt-border);
+  color: var(--cobalt-bright);
+}
+
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.filter-badge[hidden] {
+  display: none;
+}
+
+.filter-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.filter-groups.is-collapsed {
+  display: none;
+}
+
+.filter-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.75rem 0.9rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.filter-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.group-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.group-dot-cobalt { background: var(--cobalt); }
+.group-dot-bronze { background: var(--bronze); }
+
+.filter-group-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.filter-group .filter-field label {
+  font-size: 0.72rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .filter-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-group-fields {
+    grid-template-columns: 1fr;
+  }
+}/* Samlet Stevner-fane (Kilde, Liste/Kart/Delt visning) */
+.events-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.events-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.events-control-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.events-view-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.view-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.view-btn:hover {
+  color: var(--text);
+}
+
+.view-btn.active {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.events-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface-header);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Delt visning: liste til venstre, kart til høyre */
+.events-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.events-split-list {
+  max-height: clamp(500px, 68vh, 720px);
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+
+.events-split-map {
+  position: sticky;
+  top: 1rem;
+}
+
+.map-canvas-split {
+  height: clamp(460px, 62vh, 665px);
+}
+
+/* Oppgradert stevnerad med kildemerke og Vis på kart-knapp */
+.event-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.event-title-row h3 {
+  margin: 0;
+}
+
+.event-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.event-map-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cobalt-bright);
+  background: var(--cobalt-soft);
+  border: 1px solid var(--cobalt-border);
+  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.event-map-btn:hover {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.event-row.is-compact .card-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.event-row.is-selected {
+  border-color: var(--cobalt);
+  background: var(--surface-hover);
+}
+
+@media (max-width: 1023px) {
+  .events-split {
+    grid-template-columns: 1fr;
+  }
+  .events-split-list {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    order: 2;
+  }
+  .events-split-map {
+    position: static;
+    order: 1;
+  }
+  .map-canvas-split {
+    height: 360px;
+  }
+}
+
+/* Nøkkeltall-linje i bunntekst + klikkbar status-pille */
+.meta-status.is-clickable {
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.meta-status.is-clickable:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt-bright);
+}
+
+.footer-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.footer-stats-summary strong {
+  color: var(--text);
+}
+
+.footer-stats-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cobalt-bright);
+  background: var(--cobalt-soft);
+  border: 1px solid var(--cobalt-border);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.footer-stats-btn:hover {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+/* Statistikk-modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 15, 22, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: min(980px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface-header);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.modal-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.modal-close {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.modal-close:hover {
+  border-color: var(--cobalt);
+  color: var(--text);
+}
+
+.modal-body {
+  padding: 1.25rem;
+  overflow-y: auto;
+}/* Duset, matt lyst tema (mindre skarp kontrast og gjenskinn) */
+:root:not([data-theme="dark"]) {
+  --bg: #e5e8ec;
+  --bg-header: #dce1e7;
+  --bg-input: #eceff2;
+
+  --surface: #f1f3f5;
+  --surface-hover: #e8ecf0;
+  --surface-header: #e1e5eb;
+  --border: #c9d1db;
+  --border-subtle: #d6dce4;
+  --track: #dae0e7;
+  --shadow: 0 1px 2px rgba(24, 34, 48, 0.06);
+
+  --text: #222c38;
+  --muted: #566476;
+
+  --cobalt: #2d60a3;
+  --cobalt-hover: #244f88;
+  --cobalt-bright: #24528e;
+  --cobalt-soft: rgba(45, 96, 163, 0.11);
+  --cobalt-border: rgba(45, 96, 163, 0.30);
+
+  --gold: #9a773c;
+  --gold-bright: #7d5f2d;
+  --gold-soft: rgba(154, 119, 60, 0.12);
+  --gold-border: rgba(154, 119, 60, 0.32);
+
+  --bronze: #8a603e;
+  --bronze-bright: #704c30;
+  --bronze-soft: rgba(138, 96, 62, 0.12);
+  --bronze-border: rgba(138, 96, 62, 0.32);
+
+  --slate: #5f7186;
+  --slate-bright: #46576b;
+  --slate-soft: rgba(95, 113, 134, 0.12);
+  --slate-border: rgba(95, 113, 134, 0.28);
+}
+
+/* Demp gjenskinnet fra kartflisene i lyst tema også */
+:root:not([data-theme="dark"]) .leaflet-tile-pane {
+  filter: brightness(95%) contrast(94%) saturate(80%);
+}/* Typografi: Barlow (titler) + Inter (UI/brødtekst) + JetBrains Mono (tall/datoer) */
+:root {
+  --font-display: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body,
+button,
+input,
+select,
+.leaflet-popup-content {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.site-header h1,
+.tab,
+.modal-header h2,
+.event-title-row h3,
+.map-popup-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.site-header h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tab {
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+
+/* Faste tallbredder på tabeller og datoer + monospace på tellere og datobokser */
+table,
+.results-summary,
+.event-sub,
+.footer-stats-summary {
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-count,
+.filter-badge,
+.meta-status,
+.event-day,
+.event-year,
+.map-cluster div,
+.footer-stats-summary span[id],
+code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.event-day {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.event-year {
+  font-size: 0.76rem;
+}
