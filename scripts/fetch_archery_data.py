@@ -22,7 +22,7 @@ YT_ATOM_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?channel_id={channel
 RSS_FEEDS = [
     {
         "name": "Norsk presse",
-        "url": "https://news.google.com/rss/search?q=(bueskyting+OR+bueskytter+OR+bueskyttere)+when:90d&hl=no&gl=NO&ceid=NO:no",
+       "url": "https://news.google.com/rss/search?q=(bueskyting+OR+bueskytter+OR+bueskyttere)+-site:frvr.com+-site:poki.com+-site:crazygames.com+-site:miniclip.com+-frvr+when:90d&hl=no&gl=NO&ceid=NO:no",
         "tags": ["norge", "nyheter"],
         "is_google_news": True,
     },
@@ -280,7 +280,61 @@ def wa_comp_key(comp: dict[str, Any]) -> str:
 def wa_comp_sort_key(comp: dict[str, Any]) -> str:
     return clean_text(comp.get("DFrom") or comp.get("StartDate") or "")
 
+BLOCKED_MEDIA_SOURCES = (
+    "frvr",
+    "poki",
+    "crazygames",
+    "crazy games",
+    "miniclip",
+    "silvergames",
+    "armorgames",
+    "lagged",
+    "gamepix",
+    "gameflare",
+    "playhop",
+    "y8.com",
+    "1001spill",
+    "123spill",
+    "itch.io",
+    "google play",
+    "app store",
+)
 
+BLOCKED_MEDIA_RE = re.compile(
+    r"\bfrvr\b"
+    r"|\bpoki\b"
+    r"|\bcrazygames\b"
+    r"|\bminiclip\b"
+    r"|\barchero\b"
+    r"|\bbowmasters\b"
+    r"|\bfillefysikk\b"
+    r"|\bapk\b"
+    r"|\bspill(?:e)?\s+gratis\b"
+    r"|\bbueskyting\s+gratis\b"
+    r"|\b(?:mobil|nett|data|pc-|browser-|mobile-|video-)spill\b"
+    r"|\bgratis\s+(?:online\s*)?(?:nett|mobil|data|pc-)?spill\b"
+    r"|\b(?:browser|mobile|video|online)\s+games?\b"
+    r"|\barchery\s+games?\b"
+    r"|\bplay\s+(?:for\s+)?free\b"
+    r"|\bplay\s+online\b"
+    r"|\bfree\s+online\s+game\b"
+    r"|play\.google\.com/store/apps"
+    r"|apps\.apple\.com/"
+    r"|store\.steampowered\.com/app/",
+    re.IGNORECASE,
+)
+
+
+def is_blocked_media_item(item: dict[str, Any]) -> bool:
+    """Luker ut mobilspill, nettleserspill og nedlastingssider."""
+    source = str(item.get("source") or "").lower()
+    if any(blocked in source for blocked in BLOCKED_MEDIA_SOURCES):
+        return True
+    haystack = " ".join(
+        str(item.get(field) or "")
+        for field in ("source", "title", "summary", "description", "url", "link")
+    )
+    return bool(BLOCKED_MEDIA_RE.search(haystack))
 # --- 3. RSS-artikler ---
 def extract_rss_thumbnail(entry: Any) -> str | None:
     for key in ("media_thumbnail", "media_content"):
@@ -489,8 +543,14 @@ def main() -> None:
 
     # 3. RSS-artikler
     print("\n=== 3. RSS-artikler ===")
-    existing_articles = load_json_list("rss_articles.json")
-    incoming_articles = fetch_rss_articles(RSS_FEEDS, limit_per_feed=15)
+    existing_articles = [
+        x for x in load_json_list("rss_articles.json") if not is_blocked_media_item(x)
+    ]
+    incoming_articles = [
+        x
+        for x in fetch_rss_articles(RSS_FEEDS, limit_per_feed=15)
+        if not is_blocked_media_item(x)
+    ]
     merged_articles, added_art, upd_art = merge_records(
         existing_articles,
         incoming_articles,
@@ -521,7 +581,9 @@ def main() -> None:
 
     # 5. Samlet media-arkiv (slår sammen eksisterende media_feed + ferskt flettede kilder)
     print("\n=== 5. Samlet nyhets- og videoarkiv ===")
-    existing_media = load_json_list("media_feed.json")
+    existing_media = [
+        x for x in load_json_list("media_feed.json") if not is_blocked_media_item(x)
+    ]
     merged_media, added_all, upd_all = merge_records(
         existing_media,
         merged_articles + merged_videos,
