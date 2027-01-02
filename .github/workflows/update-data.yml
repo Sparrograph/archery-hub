@@ -2,15 +2,23 @@ name: Oppdater bueskytterdata
 
 on:
   schedule:
-    - cron: "30 5,17 * * *"
+    # Kl. 05:17 UTC (06:17 vintertid / 07:17 sommertid): alt inkl. ranking
+    - cron: "17 5 * * *"
+    # Kl. 17:17 UTC (18:17 vintertid / 19:17 sommertid): nyheter, video, stevner og rekorder
+    - cron: "17 17 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Hent repository
@@ -26,19 +34,42 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Skrap NBF-nyheter og norske rekorder
+        id: nbf
+        continue-on-error: true
         run: python scripts/scrape_nbf.py
 
       - name: Hent NBF-kalender, World Archery, RSS og YouTube
+        id: feed
+        continue-on-error: true
         run: python scripts/fetch_archery_data.py
 
       - name: Hent NBF- og World Archery-ranking
+        id: rank
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 5 * * *'
+        continue-on-error: true
         run: python scripts/fetch_rankings.py
 
       - name: Geokod stevner for kartvisning
+        id: geo
+        continue-on-error: true
         run: python scripts/geocode_events.py
 
-      - name: Tagg alle arkivfiler
+      - name: Tagg alle datafiler
+        id: tag
+        continue-on-error: true
         run: python scripts/tagger.py
+
+      - name: Oppsummer status
+        if: always()
+        run: |
+          {
+            echo "### Oppdateringsstatus"
+            echo "- NBF-nyheter og rekorder: ${{ steps.nbf.outcome }}"
+            echo "- Kalender, WA, RSS og YouTube: ${{ steps.feed.outcome }}"
+            echo "- Ranking (NBF og WA): ${{ steps.rank.outcome }}"
+            echo "- Geokoding: ${{ steps.geo.outcome }}"
+            echo "- Tagging: ${{ steps.tag.outcome }}"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Lagre og push oppdaterte datafiler
         run: |
@@ -48,6 +79,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Ingen nye endringer i data/."
           else
-            git commit -m "Automatisk oppdatering av arkivdata"
+            git commit -m "Automatisk oppdatering av data"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
