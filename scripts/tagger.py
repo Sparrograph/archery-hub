@@ -373,9 +373,13 @@ def _load_news_overrides() -> dict[str, str]:
     except Exception:
         return {}
 
+INVISIBLE_CHARS_RE = re.compile(r"[\u00ad\u200b\u200c\u200d\ufeff]")
 
+
+def _strip_invisible(text: str) -> str:
+    return INVISIBLE_CHARS_RE.sub("", text)
 def _is_empty_or_source_title(title: str, source: str) -> bool:
-    t = title.strip()
+    t = _strip_invisible(title).strip()
     if not t:
         return True
     t_clean = re.sub(r"^[\s\-–—|:]+|[\s\-–—|:]+$", "", t).strip().lower()
@@ -413,11 +417,13 @@ def classify_news_tier(
         return "video"
 
     source = str(record.get("source") or "").strip().lower()
-    title = str(record.get("title") or "")
-    text = " \n ".join(
-        str(record.get(k) or "")
-        for k in ("title", "description", "summary")
-        if str(record.get(k) or "").strip()
+    title = _strip_invisible(str(record.get("title") or ""))
+    text = _strip_invisible(
+        " \n ".join(
+            str(record.get(k) or "")
+            for k in ("title", "description", "summary")
+            if str(record.get(k) or "").strip()
+        )
     )
 
     if source == "nbf" or source.startswith("nbf "):
@@ -461,7 +467,7 @@ def classify_record(
         str(record.get("summary") or ""),
         str(record.get("location") or ""),
     ]
-    text = " \n ".join(p for p in parts if p.strip())
+    text = _strip_invisible(" \n ".join(p for p in parts if p.strip()))
     source = str(record.get("source") or "").strip().lower()
 
     bow_classes = _match_category(text, COMPILED_BOW_CLASSES)

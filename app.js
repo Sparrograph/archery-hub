@@ -831,18 +831,18 @@
       Object.entries(DATA_SOURCES).map(([key, url]) => loadJson(key, url))
     );
 
-    document.getElementById("count-media").textContent = state.data.media.length;
+    document.getElementById("count-media").textContent = getCleanMedia().length;
     document.getElementById("count-calendar").textContent = state.data.calendar.length;
     document.getElementById("count-wa").textContent = state.data.wa.length;
     document.getElementById("count-records").textContent = state.data.records.length;
 
     const total =
-      state.data.media.length +
+      getCleanMedia().length +
       state.data.calendar.length +
       state.data.wa.length +
       state.data.records.length;
 
-    const latestMedia = state.data.media.find((x) => x.published)?.published;
+    const latestMedia = getCleanMedia().find((x) => x.published)?.published;
     elMetaStatus.textContent = latestMedia
       ? `${total} oppføringer · Siste sak ${formatDateNo(latestMedia)}`
       : `${total} oppføringer i arkivet`;
@@ -1218,13 +1218,13 @@ const MAJOR_MEDIA_SOURCES = new Set([
 
   let mediaSourcePopulated = false;
   function populateMediaSourceOptions() {
-    if (mediaSourcePopulated || !elMediaSource || state.data.media.length === 0) return;
+    if (mediaSourcePopulated || !elMediaSource || getCleanMedia().length === 0) return;
 
     const articleCounts = new Map();
     const videoCounts = new Map();
     let pressCount = 0;
 
-    for (const item of state.data.media) {
+    for (const item of getCleanMedia()) {
       const src = String(item?.source || "").trim();
       if (!src) continue;
       if (isVideoItem(item)) {
@@ -1289,7 +1289,7 @@ const MAJOR_MEDIA_SOURCES = new Set([
 
   function getMediaBaseItems() {
     const { search, mediaRegion, mediaSource, mediaTopic, period } = state.filters;
-    return state.data.media.filter((item) => {
+    return getCleanMedia().filter((item) => {
       if (!matchesMediaRegion(item, mediaRegion)) return false;
       if (!matchesMediaSource(item, mediaSource)) return false;
       if (!matchesMediaTopic(item, mediaTopic)) return false;
@@ -1342,6 +1342,9 @@ const MAJOR_MEDIA_SOURCES = new Set([
       return "intl_pro";
     }
     return "media_other";
+  }
+  function getCleanMedia() {
+    return (state.data.media || []).filter((x) => getNewsTier(x) !== "noise");
   }
 
   function renderTierBadge(item) {
@@ -1982,7 +1985,7 @@ function parseNumericScore(val) {
   }
 
   function renderComparisonPanel(title, field, categories) {
-    const media = state.data.media;
+    const media = getCleanMedia();
     const nbf = state.data.calendar;
     const wa = state.data.wa;
 
@@ -2100,7 +2103,7 @@ function parseNumericScore(val) {
 
   function renderStats() {
     const today = startOfToday();
-    const media = state.data.media;
+    const media = getCleanMedia();
     const nbf = state.data.calendar;
     const wa = state.data.wa;
     const records = state.data.records;
@@ -2190,13 +2193,14 @@ function parseNumericScore(val) {
   function syncMergedCounts() {
     const nbfLen = state.data.calendar.length;
     const waLen = state.data.wa.length;
+    const cleanMediaLen = getCleanMedia().length;
     const elEv = document.getElementById("count-events");
     const elFm = document.getElementById("footer-count-media");
     const elFr = document.getElementById("footer-count-records");
     const elCal = document.getElementById("count-calendar");
     const elWa = document.getElementById("count-wa");
     if (elEv) elEv.textContent = String(nbfLen + waLen);
-    if (elFm) elFm.textContent = String(state.data.media.length);
+    if (elFm) elFm.textContent = String(cleanMediaLen);
     if (elFr) elFr.textContent = String(state.data.records.length);
     if (elCal) elCal.textContent = String(nbfLen);
     if (elWa) elWa.textContent = String(waLen);
@@ -2562,7 +2566,7 @@ function render(options = {}) {
 
     elLoadMoreWrap.hidden = false;
 
-    const totalInTab = state.data[tab].length;
+    const totalInTab = tab === "media" ? getCleanMedia().length : state.data[tab].length;
     const filtered = getFilteredItems();
     if (tab === "records") {
       filtered.sort(compareRecords);

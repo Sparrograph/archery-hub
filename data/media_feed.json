@@ -1832,9 +1832,11 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": [],
+      "geography": [
+        "norge"
+      ],
       "news_tier": [
-        "noise"
+        "no_core"
       ]
     }
   },
