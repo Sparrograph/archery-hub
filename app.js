@@ -97,7 +97,7 @@
       period: DEFAULT_PERIOD.media,
     },
     visibleCount: PAGE_SIZE,
-    mediaType: "article", // "article" | "all" (60/40) | "video"
+    mediaType: "no_core", // "no_core" | "nordic" | "intl_pro" | "media_other" | "video" | "all"
   eventView: window.innerWidth >= 1024 ? "split" : "list", // "list" | "map" | "split"
   selectedEventKey: null,
   recordsMode: "records",
@@ -637,7 +637,7 @@
 
     const rawType = (params.get("type") || "").toLowerCase();
     if (["all", "article", "video"].includes(rawType)) {
-      state.mediaType = rawType;
+      state.mediaType = rawType === "article" ? "no_core" : rawType;
     }
 
     const rawSrc = (params.get("src") || "").toLowerCase();
@@ -688,7 +688,7 @@
     if (tab !== "media") params.set("tab", tab);
 
     if (tab === "media") {
-      if (state.mediaType && state.mediaType !== "article") params.set("type", state.mediaType);
+      if (state.mediaType && state.mediaType !== "no_core") params.set("type", state.mediaType);
       if (state.filters.mediaRegion) params.set("region", state.filters.mediaRegion);
       if (state.filters.mediaSource) params.set("source", state.filters.mediaSource);
       if (state.filters.mediaTopic) params.set("topic", state.filters.mediaTopic);
@@ -1299,34 +1299,113 @@ const MAJOR_MEDIA_SOURCES = new Set([
     });
   }
 
-  function renderMediaTypeBar(baseItems) {
-    const articleCount = baseItems.filter((x) => !isVideoItem(x)).length;
-    const videoCount = baseItems.length - articleCount;
-    const active = state.mediaType;
+  const MEDIA_TIER_META = {
+    no_core: {
+      label: "Norsk bueskyting",
+      hint: "NBF, norske klubber og lokalaviser med stevne- eller klubbinfo",
+    },
+    nordic: {
+      label: "Norden",
+      hint: "Nordiske bueskytterforbund og fagmiljø",
+    },
+    intl_pro: {
+      label: "Internasjonalt fag",
+      hint: "Bow International, Archery 360 og Archery Historian",
+    },
+    media_other: {
+      label: "Øvrig i media",
+      hint: "Indirekte omtale, portretter og breddepresse",
+    },
+    video: {
+      label: "Video",
+      hint: "YouTube-kanaler om bueskyting",
+    },
+    all: {
+      label: "Alle",
+      hint: "60/40 miks (støy og spill filtrert ut)",
+    },
+  };
 
-    const btn = (val, label, count, title = "") => `
-      <button
-        type="button"
-        class="media-type-pill${active === val ? " is-active" : ""}"
-        data-media-type="${val}"
-        aria-pressed="${active === val ? "true" : "false"}"
-        ${title ? `title="${escapeHtml(title)}"` : ""}
-      >
-        <span>${label}</span>
-        <span class="media-pill-count">${count}</span>
-      </button>
-    `;
+  function getNewsTier(item) {
+    if (!item) return "media_other";
+    if (isVideoItem(item)) return "video";
+    const t = item.taxonomy?.news_tier?.[0];
+    if (t) return t;
+    const src = String(item.source || "").toLowerCase();
+    if (src === "nbf" || src.startsWith("nbf ")) return "no_core";
+    if (src.includes("bueskydning danmark")) return "nordic";
+    if (
+      src.includes("bow international") ||
+      src.includes("archery 360") ||
+      src.includes("archery historian")
+    ) {
+      return "intl_pro";
+    }
+    return "media_other";
+  }
+
+  function renderTierBadge(item) {
+    const tier = getNewsTier(item);
+    if (tier === "video") return "";
+    const src = String(item?.source || "").toLowerCase();
+    if (tier === "no_core") {
+      return src === "nbf" || src.startsWith("nbf ")
+        ? `<span class="tier-badge is-nbf">NBF</span>`
+        : `<span class="tier-badge is-local">Lokalavis · sport</span>`;
+    }
+    if (tier === "nordic") return `<span class="tier-badge is-nordic">Norden</span>`;
+    if (tier === "intl_pro") return `<span class="tier-badge is-intl">Fagpresse</span>`;
+    if (tier === "media_other") return `<span class="tier-badge is-other">I media</span>`;
+    return "";
+  }
+
+  function renderMediaTypeBar(baseItems) {
+    const cleanBase = baseItems.filter((x) => getNewsTier(x) !== "noise");
+    const counts = {
+      no_core: 0,
+      nordic: 0,
+      intl_pro: 0,
+      media_other: 0,
+      video: 0,
+      all: cleanBase.length,
+    };
+
+    cleanBase.forEach((x) => {
+      const t = getNewsTier(x);
+      if (t in counts) counts[t] += 1;
+    });
+
+    const active = MEDIA_TIER_META[state.mediaType] ? state.mediaType : "no_core";
+
+    const btn = (val) => {
+      const meta = MEDIA_TIER_META[val];
+      return `
+        <button
+          type="button"
+          class="media-type-pill${active === val ? " is-active" : ""}"
+          data-media-type="${val}"
+          aria-pressed="${active === val ? "true" : "false"}"
+          title="${escapeHtml(meta.hint)}"
+        >
+          <span>${meta.label}</span>
+          <span class="media-pill-count">${counts[val]}</span>
+        </button>
+      `;
+    };
+
+    const activeHint = MEDIA_TIER_META[active]?.hint || "";
 
     return `
-      <div class="media-type-bar" role="group" aria-label="Velg innholdstype">
+      <div class="media-type-bar" role="group" aria-label="Velg nyhetskategori">
         <div class="media-type-pills">
-          ${btn("all", "Alle", baseItems.length, "60 % artikler og 40 % video")}
-          ${btn("article", "Artikler", articleCount)}
-          ${btn("video", "Video", videoCount)}
+          ${btn("no_core")}
+          ${btn("nordic")}
+          ${btn("intl_pro")}
+          ${btn("media_other")}
+          ${btn("video")}
+          ${btn("all")}
         </div>
-        ${active === "all" && articleCount > 0 && videoCount > 0
-          ? `<span class="media-ratio-hint">60/40 prioritert nyhetsmiks</span>`
-          : ""}
+        ${activeHint ? `<span class="media-ratio-hint">${escapeHtml(activeHint)}</span>` : ""}
       </div>
     `;
   }
@@ -1382,17 +1461,15 @@ const MAJOR_MEDIA_SOURCES = new Set([
     const tab = state.activeTab;
     const { search, bow, discipline, geo, period, gender, age, club } = state.filters;
 if (tab === "media") {
-      const base = getMediaBaseItems();
+      const base = getMediaBaseItems().filter((x) => getNewsTier(x) !== "noise");
       const byDateDesc = (a, b) =>
         String(b?.published || "").localeCompare(String(a?.published || ""));
 
-      if (state.mediaType === "article") {
-        return base.filter((x) => !isVideoItem(x)).sort(byDateDesc);
+      if (state.mediaType === "all") {
+        return interleaveMedia6040(base);
       }
-      if (state.mediaType === "video") {
-        return base.filter((x) => isVideoItem(x)).sort(byDateDesc);
-      }
-      return interleaveMedia6040(base);
+      const targetTier = MEDIA_TIER_META[state.mediaType] ? state.mediaType : "no_core";
+      return base.filter((x) => getNewsTier(x) === targetTier).sort(byDateDesc);
     }
     if (tab === "events") {
       const dist = state.distance;
@@ -1488,6 +1565,7 @@ if (tab === "media") {
         const href = safeUrl(item.url);
         const thumb = safeUrl(item.thumbnail);
         const typeLabel = item.type === "video" ? "Video" : "Artikkel";
+        const tierBadge = renderTierBadge(item);
         const paywallBadge = isLikelyPaywalled(item)
           ? `<span class="paywall-badge" title="Artikkelen kan kreve abonnement hos avisen"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Mulig betalingsmur</span>`
           : "";
@@ -1502,6 +1580,7 @@ if (tab === "media") {
               <div class="card-meta">
                 <span class="card-meta-source">
                   <span>${escapeHtml(item.source || "Ukjent kilde")} · ${typeLabel}</span>
+                  ${tierBadge}
                   ${paywallBadge}
                 </span>
                 <time>${escapeHtml(formatDateNo(item.published))}</time>
@@ -2501,7 +2580,7 @@ function render(options = {}) {
        state.filters.mediaSource !== "" ||
        state.filters.mediaTopic !== "" ||
        state.filters.period !== DEFAULT_PERIOD.media ||
-       state.mediaType !== "article"
+       state.mediaType !== "no_core"
      : state.filters.search !== "" ||
        state.filters.bow !== "" ||
        state.filters.discipline !== "" ||

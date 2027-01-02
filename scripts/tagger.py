@@ -257,10 +257,203 @@ def _match_category(
     return sorted(matches)
 
 
-def classify_record(record: dict[str, Any]) -> dict[str, list[str]]:
+NEWS_OVERRIDES_FILE = DATA_DIR / "news_overrides.json"
+VALID_NEWS_TIERS = {"no_core", "nordic", "intl_pro", "media_other", "noise", "video"}
+
+NORDIC_FED_SOURCES = (
+    "bueskydning danmark",
+    "svenska bågskytte",
+    "bågskytteförbundet",
+    "suomen jousiampujain",
+    "jousiammunta",
+)
+
+INTL_PRO_SOURCES = (
+    "bow international",
+    "archery 360",
+    "archery360",
+    "archery historian",
+    "world archery",
+)
+
+CRIME_NOISE_RE = re.compile(
+    r"\bdrap(?:ene|et|smann|smenn|s)?\b"
+    r"|\bkongsbergdrap\w*"
+    r"|\bbastøy\b"
+    r"|\bpoliti(?:sak|aksjon|etterforsk)\w*"
+    r"|\brettssak\w*"
+    r"|\bvaretekt\b"
+    r"|\bfengsel\b"
+    r"|\bpågrepet\b"
+    r"|\bdømt\s+til\b"
+    r"|\bskjøt\s+med\s+pil\b"
+    r"|\bpil\s+(?:havnet|skutt)\s+i\b"
+    r"|\bluftvåpen\b",
+    re.IGNORECASE,
+)
+
+NARRATIVE_PENALTY_RE = re.compile(
+    r"\bfestival\w*"
+    r"|\bmiddelalder\w*"
+    r"|\bmarked\b"
+    r"|\blaiv\b"
+    r"|\brollespill\b"
+    r"|\bsirkus\b"
+    r"|\bfilm(?:en)?\b"
+    r"|\btv-serie\b"
+    r"|\butstilling\w*"
+    r"|\bquiz\b"
+    r"|\bspillexpo\b"
+    r"|\bkjøper\b"
+    r"|\baksje\w*"
+    r"|\bomsetter\b",
+    re.IGNORECASE,
+)
+
+NO_ARCHERY_CORE_RE = re.compile(
+    r"\bbueskytter\w*"
+    r"|\bbueskyting\w*"
+    r"|\bbueklubb\w*"
+    r"|\bbueskytterklubb\w*"
+    r"|\bbueskytterlag\w*"
+    r"|\bnbf\b"
+    r"|\bworld\s+archery\b"
+    r"|\brecurve\b"
+    r"|\bbarebow\b"
+    r"|\bcompound(?:bue|skytter)?\b"
+    r"|\blangbue\b"
+    r"|\bfeltstevne\w*"
+    r"|\b3d[- ]stevne\w*"
+    r"|\binnestevne\w*"
+    r"|\butestevne\w*"
+    r"|\bnorgescup\w*"
+    r"|\bnorgesrekord\w*",
+    re.IGNORECASE,
+)
+
+SPORT_CONTEXT_RE = re.compile(
+    r"\bstevne\w*"
+    r"|\bmesterskap\w*"
+    r"|\bnm\b|\bem\b|\bvm\b|\bol\b"
+    r"|\blandslag\w*"
+    r"|\bmedalje\w*"
+    r"|\bgull\b|\bsølv\b|\bbronse\b"
+    r"|\bfinale\w*"
+    r"|\bpall(?:en|plass)?\b"
+    r"|\bverdenstoppen\b"
+    r"|\bnybegynnerkurs\w*"
+    r"|\bskytehall\w*"
+    r"|\bmidt\s+i\s+blinken\b"
+    r"|\binnendørs\b",
+    re.IGNORECASE,
+)
+
+GENERAL_ARCHERY_RE = re.compile(
+    r"\bpil\s+og\s+bog\w*"
+    r"|\bpil\s+og\s+bue\w*"
+    r"|\bbow\s+and\s+arrow\b"
+    r"|\barchery\b"
+    r"|\barcher(?:s)?\b",
+    re.IGNORECASE,
+)
+
+
+def _load_news_overrides() -> dict[str, str]:
+    if not NEWS_OVERRIDES_FILE.exists():
+        return {}
+    try:
+        raw = json.loads(NEWS_OVERRIDES_FILE.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return {}
+        return {
+            str(k).strip(): str(v).strip()
+            for k, v in raw.items()
+            if str(v).strip() in VALID_NEWS_TIERS
+        }
+    except Exception:
+        return {}
+
+
+def _is_empty_or_source_title(title: str, source: str) -> bool:
+    t = title.strip()
+    if not t:
+        return True
+    t_clean = re.sub(r"^[\s\-–—|:]+|[\s\-–—|:]+$", "", t).strip().lower()
+    s_clean = source.strip().lower()
+    if not t_clean or t_clean == s_clean:
+        return True
+    s_stem = re.sub(r"\.(no|dk|se|fi|com|net|org)$", "", s_clean)
+    return bool(s_stem and t_clean == s_stem)
+
+
+def classify_news_tier(
+    record: dict[str, Any],
+    overrides: dict[str, str] | None = None,
+) -> str:
+    """
+    Deler medieinnhold i prioriterte nivåer:
+    - no_core: NBF, norske klubber og lokalaviser med sports-/stevnesignaler
+    - nordic: nordiske forbund/fagkilder
+    - intl_pro: internasjonal fagpresse (Bow International, Archery 360 mfl.)
+    - media_other: indirekte omtale, narrativ krok, engelsk allmennpresse
+    - noise: tomme titler, kriminalitet eller urelaterte sidebar-treff
+    - video: YouTube-videoer
+    """
+    rec_id = str(record.get("id") or "").strip()
+    url = str(record.get("url") or "").strip()
+    if overrides:
+        if url in overrides:
+            return overrides[url]
+        if rec_id in overrides:
+            return overrides[rec_id]
+
+    rec_type = str(record.get("type") or "").strip().lower()
+    url_low = url.lower()
+    if rec_type == "video" or "youtube.com/" in url_low or "youtu.be/" in url_low:
+        return "video"
+
+    source = str(record.get("source") or "").strip().lower()
+    title = str(record.get("title") or "")
+    text = " \n ".join(
+        str(record.get(k) or "")
+        for k in ("title", "description", "summary")
+        if str(record.get(k) or "").strip()
+    )
+
+    if source == "nbf" or source.startswith("nbf "):
+        return "no_core"
+    if any(k in source for k in NORDIC_FED_SOURCES):
+        return "nordic"
+    if any(k in source for k in INTL_PRO_SOURCES):
+        return "intl_pro"
+
+    if _is_empty_or_source_title(title, source):
+        return "noise"
+    if CRIME_NOISE_RE.search(text):
+        return "noise"
+
+    has_penalty = bool(NARRATIVE_PENALTY_RE.search(text))
+    if NO_ARCHERY_CORE_RE.search(text):
+        return "media_other" if has_penalty else "no_core"
+    if SPORT_CONTEXT_RE.search(text):
+        return "media_other" if has_penalty else "no_core"
+    if GENERAL_ARCHERY_RE.search(text):
+        return "media_other"
+    if source == "norges idrettsforbund":
+        return "media_other"
+
+    return "noise"
+
+
+def classify_record(
+    record: dict[str, Any],
+    *,
+    is_news: bool = False,
+    news_overrides: dict[str, str] | None = None,
+) -> dict[str, list[str]]:
     """
     Analyserer tittel, beskrivelse/utdrag og sted, og returnerer
-    standardisert taksonomi for bueklasse, gren og geografi.
+    standardisert taksonomi for bueklasse, gren, geografi (og news_tier for nyheter).
     """
     parts = [
         str(record.get("title") or ""),
@@ -275,34 +468,49 @@ def classify_record(record: dict[str, Any]) -> dict[str, list[str]]:
     disciplines = _match_category(text, COMPILED_DISCIPLINES)
     geography = set(_match_category(text, COMPILED_GEOGRAPHY))
 
-    # Kildebasert kontekst
-    if source == "nbf":
+    # Kildebasert kontekst (matcher både "NBF" og "NBF Nyheter")
+    if source == "nbf" or source.startswith("nbf "):
         geography.add("norge")
-    elif source == "world archery":
+    elif source == "world archery" or source.startswith("world archery "):
         geography.add("internasjonalt")
 
     # Treff på en norsk landsdel impliserer alltid "norge"
     if geography & set(NORWAY_REGIONS):
         geography.add("norge")
 
-    return {
+    taxonomy: dict[str, list[str]] = {
         "bow_class": bow_classes,
         "discipline": disciplines,
         "geography": sorted(geography),
     }
+
+    if is_news:
+        tier = classify_news_tier(record, overrides=news_overrides)
+        taxonomy["news_tier"] = [tier]
+        if tier == "no_core":
+            geography.add("norge")
+            taxonomy["geography"] = sorted(geography)
+
+    return taxonomy
 
 
 def enrich_record(
     record: dict[str, Any],
     *,
     preserve_existing_tags: bool = True,
+    is_news: bool = False,
+    news_overrides: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """
     Returnerer en kopi av oppføringen med oppdatert 'taxonomy'-blokk
     og standardiserte tagger flettet inn i 'tags'.
     """
     enriched = dict(record)
-    taxonomy = classify_record(enriched)
+    taxonomy = classify_record(
+        enriched,
+        is_news=is_news,
+        news_overrides=news_overrides,
+    )
     enriched["taxonomy"] = taxonomy
 
     auto_tags = (
@@ -319,8 +527,6 @@ def enrich_record(
         }
         merged_tags = sorted(existing_tags | auto_tags)
     else:
-        # Beholder ikke-taksonomiske kildetagger (f.eks. "utstyr", "teknikk"),
-        # men erstatter gamle auto-tagger slik at justerte regler slår gjennom.
         non_taxonomy_tags = {
             str(t).strip().lower()
             for t in (enriched.get("tags") or [])
@@ -348,6 +554,9 @@ def enrich_file(
         print(f"  [Advarsel] {filename} er ikke en liste – hopper over.")
         return 0, Counter()
 
+    is_news = filename in {"media_feed.json", "nbf_news.json"}
+    news_overrides = _load_news_overrides() if is_news else None
+
     updated_records: list[dict[str, Any]] = []
     stats: Counter[str] = Counter()
 
@@ -355,6 +564,8 @@ def enrich_file(
         enriched = enrich_record(
             rec,
             preserve_existing_tags=preserve_existing_tags,
+            is_news=is_news,
+            news_overrides=news_overrides,
         )
         updated_records.append(enriched)
         for cat_tags in enriched["taxonomy"].values():
@@ -381,9 +592,8 @@ def main() -> None:
         count, stats = enrich_file(filename, preserve_existing_tags=True)
         print(f"Behandlet {count} oppføringer.")
         if stats:
-            top = ", ".join(f"{tag}: {n}" for tag, n in stats.most_common(10))
+            top = ", ".join(f"{tag}: {n}" for tag, n in stats.most_common(12))
             print(f"Mest brukte taksonomi-tagger: {top}")
-        print()
 
 
 if __name__ == "__main__":

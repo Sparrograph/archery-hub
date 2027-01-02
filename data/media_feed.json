@@ -15,7 +15,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -34,7 +37,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -53,7 +59,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -72,7 +81,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -91,7 +103,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -110,7 +125,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -130,7 +148,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -149,7 +170,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -168,7 +192,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -191,7 +218,10 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -216,6 +246,9 @@
       "geography": [
         "internasjonalt",
         "nord-amerika"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -235,7 +268,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -258,6 +294,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "noise"
       ]
     }
   },
@@ -277,7 +316,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -297,7 +341,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -323,7 +370,10 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -342,7 +392,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -361,7 +414,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -381,7 +437,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -406,6 +465,9 @@
       "geography": [
         "asia",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -425,7 +487,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -444,7 +509,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -467,6 +535,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -488,7 +559,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -508,7 +582,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -534,6 +611,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -557,6 +637,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -582,6 +665,9 @@
       "geography": [
         "europa",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -605,6 +691,9 @@
       "discipline": [],
       "geography": [
         "norden"
+      ],
+      "news_tier": [
+        "nordic"
       ]
     }
   },
@@ -630,7 +719,10 @@
         "recurve"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -653,7 +745,10 @@
         "compound"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -681,6 +776,9 @@
       "discipline": [],
       "geography": [
         "asia"
+      ],
+      "news_tier": [
+        "intl_pro"
       ]
     }
   },
@@ -704,6 +802,9 @@
       "discipline": [],
       "geography": [
         "norden"
+      ],
+      "news_tier": [
+        "nordic"
       ]
     }
   },
@@ -723,7 +824,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -743,7 +847,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -766,7 +873,10 @@
         "compound"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -789,6 +899,9 @@
       "discipline": [],
       "geography": [
         "norden"
+      ],
+      "news_tier": [
+        "nordic"
       ]
     }
   },
@@ -808,7 +921,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -827,7 +943,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -847,7 +966,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -871,7 +993,10 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -890,7 +1015,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -916,6 +1046,9 @@
       "discipline": [],
       "geography": [
         "nord-amerika"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -936,7 +1069,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -959,6 +1095,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -982,6 +1121,9 @@
       "discipline": [],
       "geography": [
         "norden"
+      ],
+      "news_tier": [
+        "nordic"
       ]
     }
   },
@@ -1003,7 +1145,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "nordic"
+      ]
     }
   },
   {
@@ -1025,7 +1170,12 @@
       "discipline": [
         "inne"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -1045,7 +1195,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1073,6 +1226,9 @@
       "geography": [
         "asia",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1103,6 +1259,9 @@
         "asia",
         "europa",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1124,7 +1283,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "nordic"
+      ]
     }
   },
   {
@@ -1147,6 +1309,9 @@
       "geography": [
         "nord-norge",
         "norge"
+      ],
+      "news_tier": [
+        "noise"
       ]
     }
   },
@@ -1175,6 +1340,9 @@
       "geography": [
         "asia",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1204,7 +1372,10 @@
         "3d",
         "inne"
       ],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -1228,6 +1399,9 @@
       "discipline": [],
       "geography": [
         "nord-amerika"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1252,6 +1426,9 @@
       "discipline": [],
       "geography": [
         "nord-amerika"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1280,6 +1457,9 @@
       "geography": [
         "europa",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1306,6 +1486,9 @@
       ],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1332,6 +1515,9 @@
       "discipline": [],
       "geography": [
         "asia"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1353,7 +1539,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1376,7 +1565,10 @@
         "recurve"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1396,7 +1588,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1417,7 +1612,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "nordic"
+      ]
     }
   },
   {
@@ -1447,6 +1645,9 @@
         "europa",
         "internasjonalt",
         "nord-amerika"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1467,7 +1668,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1487,7 +1691,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1513,6 +1720,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1541,6 +1751,9 @@
       "geography": [
         "internasjonalt",
         "norden"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1564,7 +1777,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1594,6 +1810,9 @@
         "asia",
         "europa",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1613,7 +1832,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -1639,6 +1861,9 @@
       "discipline": [],
       "geography": [
         "asia"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1662,7 +1887,10 @@
         "recurve"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1683,7 +1911,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "nordic"
+      ]
     }
   },
   {
@@ -1705,7 +1936,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -1731,6 +1965,9 @@
       "discipline": [],
       "geography": [
         "asia"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1752,7 +1989,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "nordic"
+      ]
     }
   },
   {
@@ -1775,7 +2015,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1801,6 +2044,9 @@
       "discipline": [],
       "geography": [
         "asia"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1820,7 +2066,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -1840,7 +2091,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1860,7 +2114,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -1888,6 +2145,9 @@
       "geography": [
         "asia",
         "nord-amerika"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1911,6 +2171,9 @@
       "discipline": [],
       "geography": [
         "norden"
+      ],
+      "news_tier": [
+        "nordic"
       ]
     }
   },
@@ -1937,6 +2200,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1963,6 +2229,9 @@
       "discipline": [],
       "geography": [
         "asia"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -1985,7 +2254,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2008,7 +2280,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2027,7 +2302,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "media_other"
+      ]
     }
   },
   {
@@ -2046,7 +2324,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -2072,6 +2353,9 @@
       "discipline": [],
       "geography": [
         "asia"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -2095,7 +2379,10 @@
         "recurve"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2114,7 +2401,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -2137,7 +2429,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2163,7 +2458,10 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2186,7 +2484,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2209,7 +2510,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2232,7 +2536,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2256,6 +2563,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -2280,6 +2590,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -2299,7 +2612,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "media_other"
+      ]
     }
   },
   {
@@ -2325,6 +2641,9 @@
       "discipline": [],
       "geography": [
         "internasjonalt"
+      ],
+      "news_tier": [
+        "video"
       ]
     }
   },
@@ -2346,7 +2665,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2365,7 +2687,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -2388,6 +2713,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "noise"
       ]
     }
   },
@@ -2407,7 +2735,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -2428,7 +2761,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "video"
+      ]
     }
   },
   {
@@ -2447,7 +2783,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "noise"
+      ]
     }
   },
   {
@@ -2470,7 +2809,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2492,7 +2834,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2514,7 +2859,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2536,7 +2884,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2558,7 +2909,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2581,7 +2935,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2603,7 +2960,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2626,7 +2986,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2649,7 +3012,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2678,6 +3044,9 @@
       "geography": [
         "asia",
         "internasjonalt"
+      ],
+      "news_tier": [
+        "intl_pro"
       ]
     }
   },
@@ -2703,7 +3072,10 @@
       "discipline": [
         "felt"
       ],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2728,7 +3100,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2749,7 +3124,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2770,7 +3148,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2793,7 +3174,10 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2814,7 +3198,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2835,7 +3222,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2856,7 +3246,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2877,7 +3270,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2901,7 +3297,10 @@
         "compound"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2922,7 +3321,10 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [],
+      "news_tier": [
+        "intl_pro"
+      ]
     }
   },
   {
@@ -2947,7 +3349,12 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -2969,7 +3376,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -2991,7 +3403,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3013,7 +3430,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3035,7 +3457,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3059,6 +3486,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3088,6 +3518,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3110,7 +3543,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3132,7 +3570,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3161,7 +3604,11 @@
         "felt"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3184,7 +3631,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3208,7 +3660,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3231,7 +3687,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3255,6 +3716,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3277,7 +3741,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3306,6 +3775,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3328,7 +3800,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3354,6 +3831,9 @@
       "geography": [
         "asia",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3376,7 +3856,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3398,7 +3883,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3424,6 +3914,9 @@
       "geography": [
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3446,7 +3939,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3473,7 +3971,12 @@
         "3d",
         "felt"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3509,6 +4012,9 @@
         "internasjonalt",
         "nord-amerika",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3531,7 +4037,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3553,7 +4064,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3586,6 +4102,9 @@
         "internasjonalt",
         "nord-amerika",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3608,7 +4127,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3636,7 +4160,12 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3668,6 +4197,9 @@
       "geography": [
         "internasjonalt",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3690,7 +4222,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3714,6 +4251,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3736,7 +4276,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3764,6 +4309,9 @@
         "europa",
         "internasjonalt",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3788,6 +4336,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3810,7 +4361,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3839,6 +4395,9 @@
       "geography": [
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3868,6 +4427,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3893,7 +4455,12 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3917,7 +4484,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "norden"
+        "norden",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3942,6 +4513,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -3964,7 +4538,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -3986,7 +4565,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4015,6 +4599,9 @@
       "geography": [
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4037,7 +4624,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4070,6 +4662,9 @@
         "internasjonalt",
         "nord-amerika",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4092,7 +4687,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4114,7 +4714,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4136,7 +4741,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4158,7 +4768,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4184,6 +4799,9 @@
       "geography": [
         "internasjonalt",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4208,7 +4826,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4235,6 +4857,9 @@
       "geography": [
         "internasjonalt",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4259,6 +4884,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4281,7 +4909,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4310,6 +4943,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4332,7 +4968,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4358,6 +4999,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4380,7 +5024,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4404,7 +5053,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "norden"
+        "norden",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4427,7 +5080,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4451,6 +5109,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4473,7 +5134,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4502,6 +5168,9 @@
       "geography": [
         "norden",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4524,7 +5193,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4548,7 +5222,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "norden"
+        "norden",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4575,6 +5253,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4599,6 +5280,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4628,6 +5312,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4650,7 +5337,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4672,7 +5364,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4701,6 +5398,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4723,7 +5423,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4745,7 +5450,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4776,7 +5486,11 @@
       "geography": [
         "europa",
         "internasjonalt",
-        "nord-amerika"
+        "nord-amerika",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4799,7 +5513,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4825,6 +5544,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4849,6 +5571,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4875,6 +5600,9 @@
       "geography": [
         "norge",
         "trøndelag"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4901,6 +5629,9 @@
       "geography": [
         "asia",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4927,6 +5658,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4951,7 +5685,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -4974,7 +5712,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -4996,7 +5739,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5018,7 +5766,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5040,7 +5793,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5062,7 +5820,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5092,7 +5855,11 @@
         "skive"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5117,6 +5884,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5139,7 +5909,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5163,7 +5938,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5186,7 +5965,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5210,7 +5994,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5233,7 +6021,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5255,7 +6048,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5277,7 +6075,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5308,6 +6111,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5339,6 +6145,9 @@
         "norge",
         "vestlandet",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5368,6 +6177,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5397,6 +6209,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5426,6 +6241,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5459,6 +6277,9 @@
         "internasjonalt",
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5487,6 +6308,9 @@
         "asia",
         "internasjonalt",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5516,6 +6340,9 @@
       "geography": [
         "norge",
         "trøndelag"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5543,7 +6370,11 @@
         "skive"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5569,7 +6400,12 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5595,6 +6431,9 @@
       "geography": [
         "norge",
         "trøndelag"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5627,6 +6466,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5651,6 +6493,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5675,6 +6520,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5701,6 +6549,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5727,6 +6578,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5749,7 +6603,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5771,7 +6630,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5793,7 +6657,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5815,7 +6684,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5837,7 +6711,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5859,7 +6738,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5890,7 +6774,11 @@
       ],
       "geography": [
         "internasjonalt",
-        "nord-amerika"
+        "nord-amerika",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5923,6 +6811,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5950,6 +6841,9 @@
       ],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -5975,7 +6869,12 @@
       "discipline": [
         "inne"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -5997,7 +6896,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6023,6 +6927,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6045,7 +6952,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6074,6 +6986,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6101,7 +7016,12 @@
         "3d",
         "felt"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6125,6 +7045,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6147,7 +7070,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6171,7 +7099,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6201,7 +7133,11 @@
         "felt"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6224,7 +7160,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6246,7 +7187,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6270,7 +7216,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "norden"
+        "norden",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6293,7 +7243,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6315,7 +7270,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6337,7 +7297,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6363,6 +7328,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6389,6 +7357,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6414,7 +7385,12 @@
       "discipline": [
         "inne"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6440,6 +7416,9 @@
       "geography": [
         "nord-norge",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6464,6 +7443,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6491,7 +7473,11 @@
         "skive"
       ],
       "geography": [
-        "asia"
+        "asia",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6514,7 +7500,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6536,7 +7527,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6562,6 +7558,9 @@
       "geography": [
         "norden",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6586,6 +7585,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6608,7 +7610,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6630,7 +7637,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6654,6 +7666,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6676,7 +7691,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6698,7 +7718,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6723,7 +7748,12 @@
         "recurve"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6747,6 +7777,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6769,7 +7802,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6791,7 +7829,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6813,7 +7856,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6837,7 +7885,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6860,7 +7912,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6889,6 +7946,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6911,7 +7971,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6938,7 +8003,11 @@
         "3d"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -6961,7 +8030,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -6983,7 +8057,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7007,6 +8086,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7029,7 +8111,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7055,6 +8142,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7077,7 +8167,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7099,7 +8194,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7125,6 +8225,9 @@
       "geography": [
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7152,7 +8255,11 @@
         "3d"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7178,7 +8285,12 @@
       "discipline": [
         "felt"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7200,7 +8312,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7222,7 +8339,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7247,7 +8369,12 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7272,7 +8399,12 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7294,7 +8426,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7316,7 +8453,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7345,6 +8487,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7367,7 +8512,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7394,7 +8544,11 @@
         "felt"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7417,7 +8571,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7442,7 +8601,12 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7467,7 +8631,12 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7498,6 +8667,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7520,7 +8692,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7546,6 +8723,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7570,7 +8750,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "norden"
+        "norden",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7593,7 +8777,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7615,7 +8804,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7644,6 +8838,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7666,7 +8863,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7690,7 +8892,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7717,6 +8923,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7746,6 +8955,9 @@
       "geography": [
         "europa",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7768,7 +8980,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7790,7 +9007,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7812,7 +9034,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7834,7 +9061,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7868,7 +9100,11 @@
         "felt"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7896,7 +9132,11 @@
         "3d"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7919,7 +9159,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -7945,6 +9190,9 @@
       "geography": [
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7971,6 +9219,9 @@
       "geography": [
         "norden",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -7993,7 +9244,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8018,7 +9274,12 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8040,7 +9301,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8067,7 +9333,11 @@
         "felt"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8099,6 +9369,9 @@
         "internasjonalt",
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8121,7 +9394,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8143,7 +9421,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8165,7 +9448,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8187,7 +9475,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8209,7 +9502,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8231,7 +9529,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8256,7 +9559,12 @@
       "discipline": [
         "inne"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8283,7 +9591,11 @@
         "3d"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8306,7 +9618,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8330,7 +9647,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "norden"
+        "norden",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8358,7 +9679,11 @@
         "3d"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8386,7 +9711,11 @@
         "3d"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8412,7 +9741,12 @@
         "tradisjonell"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8436,6 +9770,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8458,7 +9795,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8482,7 +9824,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8505,7 +9851,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8531,6 +9882,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8560,7 +9914,11 @@
         "felt"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8583,7 +9941,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8607,7 +9970,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8633,7 +10000,12 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8659,6 +10031,9 @@
       "geography": [
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8681,7 +10056,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8706,7 +10086,12 @@
       "discipline": [
         "inne"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8728,7 +10113,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8750,7 +10140,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8772,7 +10167,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8796,6 +10196,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8821,7 +10224,12 @@
         "barebow"
       ],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -8847,6 +10255,9 @@
       "geography": [
         "nord-norge",
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8874,7 +10285,11 @@
         "3d"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8902,7 +10317,11 @@
         "3d"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8932,7 +10351,11 @@
         "felt"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8957,6 +10380,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -8979,7 +10405,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9005,6 +10436,9 @@
       "geography": [
         "norge",
         "vestlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9032,6 +10466,9 @@
       ],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9060,6 +10497,9 @@
         "europa",
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9084,7 +10524,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9109,7 +10553,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9136,7 +10584,11 @@
       "discipline": [],
       "geography": [
         "europa",
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9161,7 +10613,11 @@
       "bow_class": [],
       "discipline": [],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9190,7 +10646,12 @@
       "discipline": [
         "skive"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9218,7 +10679,12 @@
       "discipline": [
         "3d"
       ],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9249,6 +10715,9 @@
         "norge",
         "vestlandet",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9279,7 +10748,11 @@
         "3d"
       ],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9307,7 +10780,11 @@
       ],
       "discipline": [],
       "geography": [
-        "europa"
+        "europa",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9334,6 +10811,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9360,6 +10840,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9391,6 +10874,9 @@
         "europa",
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9413,7 +10899,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9435,7 +10926,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9457,7 +10953,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9488,7 +10989,11 @@
       "geography": [
         "asia",
         "europa",
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9520,6 +11025,9 @@
         "europa",
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9542,7 +11050,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9564,7 +11077,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9590,7 +11108,11 @@
       "discipline": [],
       "geography": [
         "asia",
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9613,7 +11135,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9637,6 +11164,9 @@
       "discipline": [],
       "geography": [
         "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9666,7 +11196,11 @@
         "felt"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9689,7 +11223,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9718,6 +11257,9 @@
       "geography": [
         "norge",
         "østlandet"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9740,7 +11282,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9762,7 +11309,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9791,7 +11343,11 @@
         "skive"
       ],
       "geography": [
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   },
@@ -9814,7 +11370,12 @@
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
-      "geography": []
+      "geography": [
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
+      ]
     }
   },
   {
@@ -9840,7 +11401,11 @@
       "discipline": [],
       "geography": [
         "europa",
-        "internasjonalt"
+        "internasjonalt",
+        "norge"
+      ],
+      "news_tier": [
+        "no_core"
       ]
     }
   }
