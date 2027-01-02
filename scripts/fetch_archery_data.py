@@ -13,24 +13,71 @@ from typing import Any
 import feedparser
 import requests
 from icalendar import Calendar
-
+from bs4 import BeautifulSoup
 # --- Konfigurasjon ---
 NBF_ICAL_URL = "https://resultat.bueskyting.no/Event/Calendar"
 WA_API_BASE = "https://api.worldarchery.org/"
 YT_ATOM_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+SE_EVENTS_URL = "https://resultat.bagskytte.se/UpcomingEvents"
+DK_EVENTS_API_URL = "https://bueskydningdanmark.dk/wp-json/tribe/events/v1/events"
 
 RSS_FEEDS = [
     {
         "name": "Norsk presse",
-       "url": "https://news.google.com/rss/search?q=(bueskyting+OR+bueskytter+OR+bueskyttere)+-site:frvr.com+-site:poki.com+-site:crazygames.com+-site:miniclip.com+-frvr+when:90d&hl=no&gl=NO&ceid=NO:no",
+        "url": "https://news.google.com/rss/search?q=(bueskyting+OR+bueskytter+OR+bueskyttere)+-site:frvr.com+-site:poki.com+-site:crazygames.com+-site:miniclip.com+-frvr+when:90d&hl=no&gl=NO&ceid=NO:no",
         "tags": ["norge", "nyheter"],
         "is_google_news": True,
     },
+    # --- Norden ---
     {
         "name": "Bueskydning Danmark",
         "url": "https://bueskydningdanmark.dk/feed/",
-        "tags": ["norden", "nyheter", "internasjonalt"],
+        "tags": ["norden", "danmark", "nyheter", "internasjonalt"],
     },
+    {
+        "name": "Svenska Bågskytteförbundet",
+        "url": "http://www.bagskytte.se/2.3622505218094947351f830/12.3622505218094947351fff3.portlet?state=rss&sv.contenttype=text/xml;charset=UTF-8",
+        "tags": ["norden", "sverige", "nyheter", "internasjonalt"],
+    },
+    {
+        # sjal.fi blokkerer vanlig RSS med HTTP 202 – prøver Google News site:-søk som fallback
+        "name": "Suomen Jousiampujain Liitto",
+        "url": "https://news.google.com/rss/search?q=site:sjal.fi&hl=fi&gl=FI&ceid=FI:fi",
+        "tags": ["norden", "finland", "nyheter", "internasjonalt"],
+        "is_google_news": True,
+    },
+    {
+        "name": "Bogfimisamband Íslands",
+        "url": "https://bogfimi.is/feed/",
+        "tags": ["norden", "island", "nyheter", "internasjonalt"],
+    },
+    {
+        "name": "Archery.is (Island)",
+        "url": "https://archery.is/feed/",
+        "tags": ["norden", "island", "nyheter", "internasjonalt"],
+    },
+    # --- Baltikum ---
+    {
+        "name": "Eesti Vibuliit",
+        "url": "https://vibuliit.ee/feed/",
+        "tags": ["baltikum", "estland", "nyheter", "internasjonalt"],
+    },
+    {
+        "name": "Eesti Maastikuvibu Liit",
+        "url": "https://www.faae.ee/feed/",
+        "tags": ["baltikum", "estland", "felt", "nyheter", "internasjonalt"],
+    },
+    {
+        "name": "Latvijas Loka šaušanas federācija",
+        "url": "https://archery.lv/feed/",
+        "tags": ["baltikum", "latvia", "nyheter", "internasjonalt"],
+    },
+    {
+        "name": "Lietuvos lankininkų federacija",
+        "url": "https://archery.lt/feed/",
+        "tags": ["baltikum", "litauen", "nyheter", "internasjonalt"],
+    },
+    # --- Internasjonalt fag ---
     {
         "name": "Bow International",
         "url": "https://www.bow-international.com/feed/",
@@ -501,27 +548,292 @@ def fetch_youtube_videos(
 
     return videos
 
+def _parse_se_coord(raw: str | None) -> float | None:
+    text = clean_text(raw).replace(",", ".")
+    if not text:
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        return None
 
+
+def _valid_se_coords(lat: float | None, lon: float | None) -> bool:
+    return (
+        lat is not None
+        and lon is not None
+        and 54.8 <= lat <= 69.5
+        and 10.5 <= lon <= 24.5
+    )
+
+
+def fetch_se_calendar(page_size: int = 100, max_pages: int = 10) -> list[dict[str, Any]]:
+    """Henter kommende svenske konkurranser fra resultat.bagskytte.se/UpcomingEvents."""
+    headers = {"User-Agent": "ArcheryHubBot/0.6 (+https://github.com/Sparrograph/archery-hub)"}
+    events: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for page in range(1, max_pages + 1):
+        resp = requests.get(
+            SE_EVENTS_URL,
+            params={"Page": page, "PageSize": page_size},
+            headers=headers,
+            timeout=20,
+        )
+        resp.raise_for_status()
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+        rows = soup.select("div.list-row.event-row")
+        if not rows:
+            break
+
+        new_on_page = 0
+        for row in rows:
+            ev_id = clean_text(row.get("data-event-id"))
+            if not ev_id or ev_id in seen_ids:
+                continue
+            seen_ids.add(ev_id)
+            new_on_page += 1
+
+            link = row.select_one("strong a[href]")
+            if not link:
+                continue
+            title = clean_text(link.get_text(" ", strip=True))
+            href = clean_text(link.get("href")).split("?", 1)[0]
+            if href.startswith("/"):
+                href = f"https://resultat.bagskytte.se{href}"
+
+            # Linje: "Tävling · Stockamöllans Idrottsförening"
+            meta_el = row.select_one("div.small.muted")
+            meta_text = clean_text(meta_el.get_text(" ", strip=True)) if meta_el else ""
+            meta_parts = [clean_text(p) for p in meta_text.split("·") if clean_text(p)]
+            event_type = meta_parts[0] if meta_parts else ""
+            organizer = meta_parts[1] if len(meta_parts) > 1 else ""
+
+            # Ta bare med faktiske stevner (hopp over møter/utdanning)
+            if event_type and "tävling" not in event_type.lower():
+                continue
+
+            # Linje: "2027-01-02 · Bäckaledsvägen 22" (ev. datointervall)
+            date_el = row.select_one("div.tiny.faint.num")
+            date_line = clean_text(date_el.get_text(" ", strip=True)) if date_el else ""
+            found_dates = re.findall(r"\b(\d{4}-\d{2}-\d{2})\b", date_line)
+            start_str = found_dates[0] if found_dates else clean_text(row.get("data-date"))
+            if not start_str:
+                continue
+            end_str = (
+                found_dates[1]
+                if len(found_dates) >= 2 and found_dates[1] > start_str
+                else None
+            )
+
+            location_parts = [
+                clean_text(p)
+                for p in date_line.split("·")
+                if clean_text(p) and not re.search(r"\b\d{4}-\d{2}-\d{2}\b", p)
+            ]
+            location = ", ".join(location_parts)
+
+            badges = [
+                clean_text(b.get_text(" ", strip=True))
+                for b in row.select("span.badge")
+                if clean_text(b.get_text(" ", strip=True))
+            ]
+
+            desc_lines: list[str] = []
+            if organizer:
+                desc_lines.append(f"Arrangør: {organizer}")
+            if event_type:
+                desc_lines.append(f"Type: {event_type}")
+            if badges:
+                desc_lines.append(f"Info: {' · '.join(badges)}")
+            if location:
+                desc_lines.append(f"Sted: {location}")
+
+            lat = _parse_se_coord(row.get("data-lat"))
+            lon = _parse_se_coord(row.get("data-lng"))
+            has_coords = _valid_se_coords(lat, lon)
+
+            events.append(
+                {
+                    "uid": f"se-{ev_id}@resultat.bagskytte.se",
+                    "title": f"{title} - {organizer}" if organizer and organizer.lower() not in title.lower() else title,
+                    "start": start_str,
+                    "end": end_str,
+                    "location": location,
+                    "description": "\n".join(desc_lines),
+                    "url": href,
+                    "source": "Svenska Bågskytteförbundet",
+                    "country": "SE",
+                    "organizer": organizer,
+                    "lat": round(lat, 6) if has_coords and lat is not None else None,
+                    "lon": round(lon, 6) if has_coords and lon is not None else None,
+                    "geo_source": "bagskytte" if has_coords else None,
+                }
+            )
+
+        if new_on_page == 0:
+            break
+
+    return events
+
+
+def fetch_dk_calendar(per_page: int = 50, max_pages: int = 10) -> list[dict[str, Any]]:
+    """Henter kommende danske stevner fra Bueskydning Danmark (Tribe REST API)."""
+    headers = {"User-Agent": "ArcheryHubBot/0.6 (+https://github.com/Sparrograph/archery-hub)"}
+    events: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for page in range(1, max_pages + 1):
+        resp = requests.get(
+            DK_EVENTS_API_URL,
+            params={
+                "per_page": per_page,
+                "categories": "alle-staevner",
+                "page": page,
+            },
+            headers=headers,
+            timeout=20,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+        items = payload.get("events") or []
+        if not items:
+            break
+
+        for ev in items:
+            ev_id = str(ev.get("id") or "").strip()
+            if not ev_id or ev_id in seen_ids:
+                continue
+            seen_ids.add(ev_id)
+
+            title = clean_text(html.unescape(str(ev.get("title") or "")))
+            start_raw = clean_text(ev.get("start_date"))
+            end_raw = clean_text(ev.get("end_date"))
+            start_str = start_raw[:10] if len(start_raw) >= 10 else ""
+            end_date = end_raw[:10] if len(end_raw) >= 10 else ""
+            if not title or not start_str:
+                continue
+            end_str = end_date if end_date and end_date > start_str else None
+
+            venue = ev.get("venue") if isinstance(ev.get("venue"), dict) else {}
+            venue_name = clean_text(html.unescape(str(venue.get("venue") or "")))
+            address = clean_text(html.unescape(str(venue.get("address") or "")))
+            zip_code = clean_text(str(venue.get("zip") or ""))
+            city = clean_text(html.unescape(str(venue.get("city") or "")))
+            zip_city = clean_text(f"{zip_code} {city}")
+            location = ", ".join(p for p in [address, zip_city] if p) or venue_name
+
+            organizers = [
+                clean_text(html.unescape(str(o.get("organizer") or "")))
+                for o in (ev.get("organizer") or [])
+                if isinstance(o, dict) and clean_text(o.get("organizer"))
+            ]
+            organizer = ", ".join(organizers)
+
+            cats = [
+                c for c in (ev.get("categories") or []) if isinstance(c, dict)
+            ]
+            cat_slugs = {clean_text(c.get("slug")).lower() for c in cats}
+            cat_names = [
+                clean_text(html.unescape(str(c.get("name") or "")))
+                for c in cats
+                if clean_text(c.get("name")) and clean_text(c.get("slug")).lower() != "alle-staevner"
+            ]
+            # Unngå at "udendoersstaevne" overstyrer tydelig innendørstittel
+            if "indendørs" in title.lower():
+                cat_names = [n for n in cat_names if "udendørs" not in n.lower()]
+
+            desc_lines: list[str] = []
+            if organizer:
+                desc_lines.append(f"Arrangør: {organizer}")
+            if venue_name:
+                desc_lines.append(f"Sted: {venue_name}")
+            if location and location != venue_name:
+                desc_lines.append(f"Adresse: {location}")
+            if cat_names:
+                desc_lines.append(f"Kategorier: {', '.join(cat_names)}")
+
+            events.append(
+                {
+                    "uid": f"dk-{ev_id}@bueskydningdanmark.dk",
+                    "title": title,
+                    "start": start_str,
+                    "end": end_str,
+                    "location": location,
+                    "description": "\n".join(desc_lines),
+                    "url": clean_text(ev.get("url")),
+                    "source": "Bueskydning Danmark",
+                    "country": "DK",
+                    "organizer": organizer,
+                    "dk_categories": sorted(cat_slugs),
+                    "lat": None,
+                    "lon": None,
+                    "geo_source": None,
+                }
+            )
+
+        total_pages = int(payload.get("total_pages") or 1)
+        if page >= total_pages:
+            break
+
+    return events
+
+
+def preserve_existing_geo(
+    existing: list[dict[str, Any]],
+    merged: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    geo_by_uid = {
+        clean_text(e.get("uid")): e
+        for e in existing
+        if e.get("lat") is not None and e.get("lon") is not None
+    }
+    for item in merged:
+        if item.get("lat") is not None and item.get("lon") is not None:
+            continue
+        prev = geo_by_uid.get(clean_text(item.get("uid")))
+        if prev:
+            item["lat"] = prev["lat"]
+            item["lon"] = prev["lon"]
+            item["geo_source"] = prev.get("geo_source") or "cache"
+    return merged
 def main() -> None:
     # 1. NBF terminliste (arkiverer både historiske og fremtidige stevner)
-    print("=== 1. NBF-terminliste (iCal -> historisk arkiv) ===")
+    # 1b. Nordiske stevner (Sverige + Danmark)
+    print("\n=== 1b. Nordiske stevner (Sverige & Danmark) ===")
+    existing_nordic = load_json_list("nordic_calendar.json")
+    incoming_nordic: list[dict[str, Any]] = []
     try:
-        existing_nbf = load_json_list("nbf_calendar.json")
-        incoming_nbf = fetch_nbf_calendar(upcoming_only=False)
-        merged_nbf, added, updated = merge_records(
-            existing_nbf,
-            incoming_nbf,
+        se_events = fetch_se_calendar()
+        print(f"  Sverige (SBF): {len(se_events)} stevner")
+        incoming_nordic.extend(se_events)
+    except requests.RequestException as exc:
+        print(f"  Feil mot svensk terminliste (beholder eksisterende): {exc}")
+    try:
+        dk_events = fetch_dk_calendar()
+        print(f"  Danmark (BDK): {len(dk_events)} stevner")
+        incoming_nordic.extend(dk_events)
+    except (requests.RequestException, ValueError) as exc:
+        print(f"  Feil mot dansk terminliste (beholder eksisterende): {exc}")
+
+    if incoming_nordic:
+        merged_nordic, added_no, upd_no = merge_records(
+            existing_nordic,
+            incoming_nordic,
             key_fn=lambda e: clean_text(e.get("uid")),
             sort_key=lambda e: clean_text(e.get("start")),
-            reverse=False,  # Kronologisk eldste -> nyeste / fremtidige
+            reverse=False,
         )
-        save_json("nbf_calendar.json", merged_nbf)
+        merged_nordic = preserve_existing_geo(existing_nordic, merged_nordic)
+        save_json("nordic_calendar.json", merged_nordic)
         print(
-            f"Totalt: {len(merged_nbf)} stevner (+{added} nye, ~{updated} oppdaterte)"
+            f"Totalt i nordic_calendar.json: {len(merged_nordic)} stevner "
+            f"(+{added_no} nye, ~{upd_no} oppdaterte)"
         )
-    except requests.RequestException as exc:
-        print(f"Feil mot NBF iCal (beholder eksisterende arkiv): {exc}")
-
+    else:
+        print("  Ingen nye nordiske stevner hentet – beholder eksisterende fil.")
+        
     # 2. World Archery stevner
     print("\n=== 2. World Archery API (COMPETITIONS -> historisk arkiv) ===")
     try:

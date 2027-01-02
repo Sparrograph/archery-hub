@@ -258,7 +258,7 @@ def _match_category(
 
 
 NEWS_OVERRIDES_FILE = DATA_DIR / "news_overrides.json"
-VALID_NEWS_TIERS = {"no_core", "nordic", "intl_pro", "media_other", "noise", "video"}
+VALID_NEWS_TIERS = {"no_core", "nordic", "baltic", "intl_pro", "media_other", "noise", "video"}
 
 NORDIC_FED_SOURCES = (
     "bueskydning danmark",
@@ -266,7 +266,40 @@ NORDIC_FED_SOURCES = (
     "bågskytteförbundet",
     "suomen jousiampujain",
     "jousiammunta",
+    "sjal.fi",
+    "bogfimisamband",
+    "archery.is",
 )
+
+NORDIC_FED_DOMAINS = (
+    "bueskydningdanmark.dk",
+    "bagskytte.se",
+    "sjal.fi",
+    "bogfimi.is",
+    "archery.is",
+)
+
+BALTIC_FED_SOURCES = (
+    "eesti vibuliit",
+    "eesti maastikuvibu",
+    "latvijas loka",
+    "lietuvos lankinink",
+)
+
+BALTIC_FED_DOMAINS = (
+    "vibuliit.ee",
+    "faae.ee",
+    "archery.lv",
+    "archery.lt",
+)
+
+
+def _url_matches_domain(url_low: str, domains: tuple[str, ...]) -> bool:
+    for d in domains:
+        if f"//{d}/" in url_low or f".{d}/" in url_low or url_low.endswith(f"//{d}") or url_low.endswith(f".{d}"):
+            return True
+    return False
+
 
 INTL_PRO_SOURCES = (
     "bow international",
@@ -428,8 +461,10 @@ def classify_news_tier(
 
     if source == "nbf" or source.startswith("nbf "):
         return "no_core"
-    if any(k in source for k in NORDIC_FED_SOURCES):
+    if any(k in source for k in NORDIC_FED_SOURCES) or _url_matches_domain(url_low, NORDIC_FED_DOMAINS):
         return "nordic"
+    if any(k in source for k in BALTIC_FED_SOURCES) or _url_matches_domain(url_low, BALTIC_FED_DOMAINS):
+        return "baltic"
     if any(k in source for k in INTL_PRO_SOURCES):
         return "intl_pro"
 
@@ -484,6 +519,28 @@ def classify_record(
     if geography & set(NORWAY_REGIONS):
         geography.add("norge")
 
+    country = str(record.get("country") or "").strip().upper()
+    if country == "SE" or "svenska bågskytte" in source or "bågskytteförbundet" in source:
+        geography.update({"sverige", "norden"})
+    elif country == "DK" or "bueskydning danmark" in source:
+        geography.update({"danmark", "norden"})
+
+    if country in {"SE", "DK"}:
+        disc_set = set(disciplines)
+        text_low = text.lower()
+        if re.search(r"\b(?:indendørs\w*|inomhus\w*|sbf\s*12/18|12/18|18\s*m)\b", text_low):
+            disc_set.add("inne")
+        if re.search(r"\b(?:fältskytte|fält)\b", text_low):
+            disc_set.add("felt")
+        if re.search(r"\b3d\b", text_low):
+            disc_set.add("3d")
+        if (
+            re.search(r"\b(?:udendørs\w*|utomhus\w*|70\s*m|60\s*m|50\s*m|tavla|skive)\b", text_low)
+            and "indendørs" not in text_low
+            and "inomhus" not in text_low
+        ):
+            disc_set.add("skive")
+        disciplines = sorted(disc_set)
     taxonomy: dict[str, list[str]] = {
         "bow_class": bow_classes,
         "discipline": disciplines,
@@ -493,8 +550,11 @@ def classify_record(
     if is_news:
         tier = classify_news_tier(record, overrides=news_overrides)
         taxonomy["news_tier"] = [tier]
-        if tier == "no_core":
-            geography.add("norge")
+        if tier == "nordic":
+            geography.add("norden")
+            taxonomy["geography"] = sorted(geography)
+        elif tier == "baltic":
+            geography.update({"baltikum", "europa", "internasjonalt"})
             taxonomy["geography"] = sorted(geography)
 
     return taxonomy
@@ -588,6 +648,7 @@ def main() -> None:
     targets = [
         "media_feed.json",
         "nbf_calendar.json",
+        "nordic_calendar.json",
         "nbf_news.json",
         "nbf_records.json",
         "wa_competitions.json",

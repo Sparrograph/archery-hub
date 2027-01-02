@@ -1,0 +1,5068 @@
+[
+  {
+    "uid": "se-2027028@resultat.bagskytte.se",
+    "title": "Slandöpilen (även på distans) - Södertälje Bågskytteförening",
+    "start": "2027-01-02",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Södertälje Bågskytteförening\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027028",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Södertälje Bågskytteförening",
+    "lat": 59.196429,
+    "lon": 17.627166,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027047@resultat.bagskytte.se",
+    "title": "Förstapilen - Stockamöllans Idrottsförening",
+    "start": "2027-01-02",
+    "end": null,
+    "location": "Bäckaledsvägen 22",
+    "description": "Arrangør: Stockamöllans Idrottsförening\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Bäckaledsvägen 22",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027047",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Stockamöllans Idrottsförening",
+    "lat": 55.903754,
+    "lon": 13.390827,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027090@resultat.bagskytte.se",
+    "title": "Nyåret 2027 - Skogens IF Korsvägen",
+    "start": "2027-01-02",
+    "end": null,
+    "location": "Herrgårdsvägen 31",
+    "description": "Arrangør: Skogens IF Korsvägen\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Herrgårdsvägen 31",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027090",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skogens IF Korsvägen",
+    "lat": 57.26719,
+    "lon": 16.4225,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027083@resultat.bagskytte.se",
+    "title": "Tibro 25:an - Tibro Bågskyttesällskap",
+    "start": "2027-01-06",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Tibro Bågskyttesällskap\nType: Tävling\nInfo: Nationell tävling · SBF 25 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027083",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Tibro Bågskyttesällskap",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8068@bueskydningdanmark.dk",
+    "title": "Copenhagen Archery Challenge 4 (UDSOLGT)",
+    "start": "2027-01-08",
+    "end": null,
+    "location": "Hvidkildevej 64, 2400 København NV",
+    "description": "Arrangør: Københavns Bueskyttelaug\nSted: Københvans Bueskyttelaug\nAdresse: Hvidkildevej 64, 2400 København NV\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/copenhagen-archery-challenge-4/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Københavns Bueskyttelaug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.699834,
+    "lon": 12.515352,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-6871@bueskydningdanmark.dk",
+    "title": "Nytårspokalen",
+    "start": "2027-01-09",
+    "end": null,
+    "location": "Parkvej 78, 2630 Taastrup",
+    "description": "Arrangør: TIK Bueskydning\nSted: Taastrup Idrætscenter\nAdresse: Parkvej 78, 2630 Taastrup\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/nytaarspokalen-3/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "TIK Bueskydning",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.651579,
+    "lon": 12.317386,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027116@resultat.bagskytte.se",
+    "title": "Avestaträffen 4, 60 pil, WA-tävling. (Distansmöjlighet för juniorer) - Avesta Bågskytteklubb",
+    "start": "2027-01-09",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Avesta Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · WA Tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027116",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Avesta Bågskytteklubb",
+    "lat": 60.216667,
+    "lon": 16.333333,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027052@resultat.bagskytte.se",
+    "title": "Bruksträffen 2 - Bågskytteklubben Iggesund",
+    "start": "2027-01-16",
+    "end": null,
+    "location": "Skolgatan 8",
+    "description": "Arrangør: Bågskytteklubben Iggesund\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Skolgatan 8",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027052",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Iggesund",
+    "lat": 61.643998,
+    "lon": 17.077105,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027077@resultat.bagskytte.se",
+    "title": "Sundsträffen - Bågskytteklubben Gripen",
+    "start": "2027-01-16",
+    "end": null,
+    "location": "Vaktgatan 7",
+    "description": "Arrangør: Bågskytteklubben Gripen\nType: Tävling\nInfo: SBF 12/18 60 pil\nSted: Vaktgatan 7",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027077",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Gripen",
+    "lat": 55.592231,
+    "lon": 12.938733,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027121@resultat.bagskytte.se",
+    "title": "Aspvikspilen 6 - Kungsängens Bågskytteklubb",
+    "start": "2027-01-16",
+    "end": null,
+    "location": "Hasselbacksvägen 4",
+    "description": "Arrangør: Kungsängens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Hasselbacksvägen 4",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027121",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Kungsängens Bågskytteklubb",
+    "lat": 59.486763,
+    "lon": 17.689748,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027098@resultat.bagskytte.se",
+    "title": "SOBK Våren 1 - Sundsvall-Ortvikens Bågskytteklubb",
+    "start": "2027-01-20",
+    "end": null,
+    "location": "Enhörningsvägen 33",
+    "description": "Arrangør: Sundsvall-Ortvikens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Enhörningsvägen 33",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027098",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Sundsvall-Ortvikens Bågskytteklubb",
+    "lat": 62.373128,
+    "lon": 17.348266,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027029@resultat.bagskytte.se",
+    "title": "Brukspilen (även på distans) - Södertälje Bågskytteförening",
+    "start": "2027-01-21",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Södertälje Bågskytteförening\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027029",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Södertälje Bågskytteförening",
+    "lat": 59.196429,
+    "lon": 17.627166,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-7086@bueskydningdanmark.dk",
+    "title": "Sankt Sebastian Cup + FM senior og 50+",
+    "start": "2027-01-23",
+    "end": null,
+    "location": "Sædekildegaårdsvej 4, 5250 Odense SV",
+    "description": "Arrangør: Arcus\nSted: Belling Idrætscenter\nAdresse: Sædekildegaårdsvej 4, 5250 Odense SV\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/sankt-sebastian-cup-fm-senior-og-50/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Arcus",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.362103,
+    "lon": 10.338619,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-7254@bueskydningdanmark.dk",
+    "title": "Polar Cup Ungdom 8-12 m",
+    "start": "2027-01-23",
+    "end": null,
+    "location": "Janesvej 2, 8220 Brabrand",
+    "description": "Arrangør: Aarhus Bueskyttelaug\nSted: Idrætenshallen på Stensagerskolen\nAdresse: Janesvej 2, 8220 Brabrand\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/vinterstaevne-ungdom-8-12-m/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Aarhus Bueskyttelaug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 56.16677,
+    "lon": 10.137611,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027061@resultat.bagskytte.se",
+    "title": "Linköpingsträffen - Linköpings Skytteförening",
+    "start": "2027-01-23",
+    "end": null,
+    "location": "Värö Solgläntan",
+    "description": "Arrangør: Linköpings Skytteförening\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Värö Solgläntan",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027061",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Linköpings Skytteförening",
+    "lat": 58.410188,
+    "lon": 15.545805,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027064@resultat.bagskytte.se",
+    "title": "Vinterpilen - Trelleborgs Bågskytteklubb",
+    "start": "2027-01-23",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027064",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027071@resultat.bagskytte.se",
+    "title": "DM Inomhus Skåne - Trelleborgs Bågskytteklubb",
+    "start": "2027-01-23",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027071",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-7256@bueskydningdanmark.dk",
+    "title": "Polar Cup18 m",
+    "start": "2027-01-24",
+    "end": null,
+    "location": "Janesvej 2, 8220 Brabrand",
+    "description": "Arrangør: Aarhus Bueskyttelaug\nSted: Idrætenshallen på Stensagerskolen\nAdresse: Janesvej 2, 8220 Brabrand\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/vinterstaevne-18-m/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Aarhus Bueskyttelaug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 56.16677,
+    "lon": 10.137611,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-8322@bueskydningdanmark.dk",
+    "title": "Indendørs 50+ DM",
+    "start": "2027-01-24",
+    "end": null,
+    "location": "Sædekildegaårdsvej 4, 5250 Odense SV",
+    "description": "Arrangør: Arcus\nSted: Belling Idrætscenter\nAdresse: Sædekildegaårdsvej 4, 5250 Odense SV\nKategorier: WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/indendoers-50-dm/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Arcus",
+    "dk_categories": [
+      "alle-staevner",
+      "udendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.362103,
+    "lon": 10.338619,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-8516@bueskydningdanmark.dk",
+    "title": "Mulvarpejagten Ungdom",
+    "start": "2027-01-30",
+    "end": null,
+    "location": "Lundtoftevej 53, 2800 Kongens Lyngby",
+    "description": "Arrangør: Lyngby Bueskyttelaug\nSted: Lyngby Idrætsby\nAdresse: Lundtoftevej 53, 2800 Kongens Lyngby\nKategorier: 3D",
+    "url": "https://bueskydningdanmark.dk/kalender/mulvarpejagten/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Lyngby Bueskyttelaug",
+    "dk_categories": [
+      "3d",
+      "alle-staevner"
+    ],
+    "lat": 55.781126,
+    "lon": 12.50853,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027081@resultat.bagskytte.se",
+    "title": "Storsjöpilen - Östersunds Bågskytteklubb",
+    "start": "2027-01-30",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Östersunds Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027081",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Östersunds Bågskytteklubb",
+    "lat": 63.25,
+    "lon": 14.916667,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8613@bueskydningdanmark.dk",
+    "title": "Mulvarpejagten U21, senior og 50+",
+    "start": "2027-01-31",
+    "end": null,
+    "location": "Lundtoftevej 53, 2800 Kongens Lyngby",
+    "description": "Arrangør: Lyngby Bueskyttelaug\nSted: Lyngby Idrætsby\nAdresse: Lundtoftevej 53, 2800 Kongens Lyngby\nKategorier: 3D",
+    "url": "https://bueskydningdanmark.dk/kalender/mulvarpejagten-u21-senior-og-50/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Lyngby Bueskyttelaug",
+    "dk_categories": [
+      "3d",
+      "alle-staevner"
+    ],
+    "lat": 55.781126,
+    "lon": 12.50853,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027082@resultat.bagskytte.se",
+    "title": "Storsjöträffen - Östersunds Bågskytteklubb",
+    "start": "2027-01-31",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Östersunds Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027082",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Östersunds Bågskytteklubb",
+    "lat": 63.25,
+    "lon": 14.916667,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-7465@bueskydningdanmark.dk",
+    "title": "Indendørs JM 50+",
+    "start": "2027-02-06",
+    "end": null,
+    "location": "Baunevej 11, 8464 Galten",
+    "description": "Arrangør: Galten Skovby Bueskydning\nSted: Baunevej 11. 8464 Galten\nAdresse: Baunevej 11, 8464 Galten\nKategorier: Indendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/indendoers-jm-50/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Galten Skovby Bueskydning",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne"
+    ],
+    "lat": 56.153762,
+    "lon": 9.93493,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027008@resultat.bagskytte.se",
+    "title": "Bollnäs 25:an - Bollnäs Bågskytteklubb",
+    "start": "2027-02-06",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Bollnäs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 25 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027008",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bollnäs Bågskytteklubb",
+    "lat": 61.351301,
+    "lon": 16.397201,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027091@resultat.bagskytte.se",
+    "title": "Blåjungfrupilen 2027 - Skogens IF Korsvägen",
+    "start": "2027-02-06",
+    "end": null,
+    "location": "Stengatan 21",
+    "description": "Arrangør: Skogens IF Korsvägen\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Stengatan 21",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027091",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skogens IF Korsvägen",
+    "lat": 57.257074,
+    "lon": 16.44497,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-6502@bueskydningdanmark.dk",
+    "title": "Frederiksborgpokalen",
+    "start": "2027-02-07",
+    "end": null,
+    "location": "Carlsbergvej 13, 3400 Hillerød",
+    "description": "Arrangør: Hillerød Bueskyttealug\nSted: Hillerød Bueskyttelaug\nAdresse: Carlsbergvej 13, 3400 Hillerød\nKategorier: Indendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/frederiksborgpokalen-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Hillerød Bueskyttealug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne"
+    ],
+    "lat": 55.928797,
+    "lon": 12.314458,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-7467@bueskydningdanmark.dk",
+    "title": "Indendørs stævne i Galten-Skovby Bueskydning",
+    "start": "2027-02-07",
+    "end": null,
+    "location": "Baunevej 11, 8464 Galten",
+    "description": "Arrangør: Galten Skovby Bueskydning\nSted: Baunevej 11. 8464 Galten\nAdresse: Baunevej 11, 8464 Galten\nKategorier: Indendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/indendoers-staevne-i-galten-skovby-bueskydning/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Galten Skovby Bueskydning",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne"
+    ],
+    "lat": 56.153762,
+    "lon": 9.93493,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027009@resultat.bagskytte.se",
+    "title": "Balderträffen - Bollnäs Bågskytteklubb",
+    "start": "2027-02-07",
+    "end": null,
+    "location": "Hedgatan 10",
+    "description": "Arrangør: Bollnäs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Hedgatan 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027009",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bollnäs Bågskytteklubb",
+    "lat": 61.351207,
+    "lon": 16.377027,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027119@resultat.bagskytte.se",
+    "title": "Djäknepilen 12/18m - Strängnäs Bågskytteklubb",
+    "start": "2027-02-07",
+    "end": null,
+    "location": "Byggnad 104 Eldsundsviken",
+    "description": "Arrangør: Strängnäs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling - Ungdom · SBF 12/18 60 pil\nSted: Byggnad 104 Eldsundsviken",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027119",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Strängnäs Bågskytteklubb",
+    "lat": 59.388852,
+    "lon": 17.000257,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027105@resultat.bagskytte.se",
+    "title": "TAIF Våren 1 - Timrå Allmänna Idrottsförening",
+    "start": "2027-02-10",
+    "end": null,
+    "location": "Gymnasievägen 10",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · SBF 12/18 30 pil\nSted: Gymnasievägen 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027105",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.508076,
+    "lon": 17.347423,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8071@bueskydningdanmark.dk",
+    "title": "Copenhagen Archery Challenge 5 (UDSOLGT)",
+    "start": "2027-02-12",
+    "end": null,
+    "location": "Hvidkildevej 64, 2400 København NV",
+    "description": "Arrangør: Københavns Bueskyttelaug\nSted: Københvans Bueskyttelaug\nAdresse: Hvidkildevej 64, 2400 København NV\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/copenhagen-archery-challenge-5/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Københavns Bueskyttelaug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.699834,
+    "lon": 12.515352,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-8360@bueskydningdanmark.dk",
+    "title": "Kloster Skydning",
+    "start": "2027-02-13",
+    "end": null,
+    "location": "Ringstedvej 20, Sorø",
+    "description": "Arrangør: Sorø Bueskyttelaug\nSted: Sorø Hallen\nAdresse: Ringstedvej 20, Sorø\nKategorier: 3D",
+    "url": "https://bueskydningdanmark.dk/kalender/kloster-skydning-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Sorø Bueskyttelaug",
+    "dk_categories": [
+      "3d",
+      "alle-staevner"
+    ],
+    "lat": 55.439424,
+    "lon": 11.563595,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-8491@bueskydningdanmark.dk",
+    "title": "Gimli Classic 2027",
+    "start": "2027-02-13",
+    "end": null,
+    "location": "Verningevej 11, 5672 Broby",
+    "description": "Arrangør: Broby Bueskytte Klub\nSted: Broby Fritidscenter\nAdresse: Verningevej 11, 5672 Broby\nKategorier: Indendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/gimli-classic-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Broby Bueskytte Klub",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne"
+    ],
+    "lat": 55.255116,
+    "lon": 10.238654,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027007@resultat.bagskytte.se",
+    "title": "Tibroträffen 2027 - Tibro Bågskyttesällskap",
+    "start": "2027-02-13",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Tibro Bågskyttesällskap\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027007",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Tibro Bågskyttesällskap",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027016@resultat.bagskytte.se",
+    "title": "Handelsbanken cup (12m) - Tranås Bågskytteklubb",
+    "start": "2027-02-13",
+    "end": null,
+    "location": "Sofia Dahlbergs gata 3",
+    "description": "Arrangør: Tranås Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Sofia Dahlbergs gata 3",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027016",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Tranås Bågskytteklubb",
+    "lat": 58.02803,
+    "lon": 14.993273,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027117@resultat.bagskytte.se",
+    "title": "Avestaträffen 5, 60 pil, WA-tävling, (Distansmöjlighet för juniorer) - Avesta Bågskytteklubb",
+    "start": "2027-02-13",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Avesta Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · WA Tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027117",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Avesta Bågskytteklubb",
+    "lat": 60.216667,
+    "lon": 16.333333,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027003@resultat.bagskytte.se",
+    "title": "Borlängeträffen - BSK Dalpilen",
+    "start": "2027-02-14",
+    "end": null,
+    "location": "Gyllehemsvägen 35, 78437 BORLÄNGE",
+    "description": "Arrangør: BSK Dalpilen\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Gyllehemsvägen 35, 78437 BORLÄNGE",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027003",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "BSK Dalpilen",
+    "lat": 60.476362,
+    "lon": 15.462978,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027035@resultat.bagskytte.se",
+    "title": "Väsbypilen 2027 - Upplands Väsby Bågskytteklubb",
+    "start": "2027-02-14",
+    "end": null,
+    "location": "Husarvägen 29",
+    "description": "Arrangør: Upplands Väsby Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Husarvägen 29",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027035",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Upplands Väsby Bågskytteklubb",
+    "lat": 59.151643,
+    "lon": 17.390196,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027079@resultat.bagskytte.se",
+    "title": "Lilla Borlängeträffen - Bågskytteklubben Dalpilen",
+    "start": "2027-02-14",
+    "end": null,
+    "location": "Gyllehemsvägen 35",
+    "description": "Arrangør: Bågskytteklubben Dalpilen\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Gyllehemsvägen 35",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027079",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Dalpilen",
+    "lat": 60.476373,
+    "lon": 15.462973,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027084@resultat.bagskytte.se",
+    "title": "Tibroträffen 12M 2027 - Tibro Bågskyttesällskap",
+    "start": "2027-02-14",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Tibro Bågskyttesällskap\nType: Tävling\nInfo: Nationell tävling - Ungdom · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027084",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Tibro Bågskyttesällskap",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027030@resultat.bagskytte.se",
+    "title": "Kiholmsträffen (även på distans) - Södertälje Bågskytteförening",
+    "start": "2027-02-16",
+    "end": "2027-02-18",
+    "location": "",
+    "description": "Arrangør: Södertälje Bågskytteförening\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027030",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Södertälje Bågskytteförening",
+    "lat": 59.196429,
+    "lon": 17.627166,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027005@resultat.bagskytte.se",
+    "title": "Tyresövåren - Tyresö BS",
+    "start": "2027-02-20",
+    "end": "2027-02-21",
+    "location": "Box 2105, 13502 TYRESÖ",
+    "description": "Arrangør: Tyresö BS\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Box 2105, 13502 TYRESÖ",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027005",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Tyresö BS",
+    "lat": 59.245229,
+    "lon": 18.227581,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027039@resultat.bagskytte.se",
+    "title": "Wä Open - Kristianstads Bågskytteklubb",
+    "start": "2027-02-20",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Kristianstads Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027039",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Kristianstads Bågskytteklubb",
+    "lat": 56.0,
+    "lon": 14.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027115@resultat.bagskytte.se",
+    "title": "Potatisträffen 2 - Mjölby Bågskyttesällskap",
+    "start": "2027-02-20",
+    "end": "2027-02-21",
+    "location": "",
+    "description": "Arrangør: Mjölby Bågskyttesällskap\nType: Tävling",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027115",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Mjölby Bågskyttesällskap",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8171@bueskydningdanmark.dk",
+    "title": "Vinterjagten 3D",
+    "start": "2027-02-21",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Esbjerg Archery\nKategorier: 3D",
+    "url": "https://bueskydningdanmark.dk/kalender/vinterjagten-3d/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Esbjerg Archery",
+    "dk_categories": [
+      "3d",
+      "alle-staevner"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027051@resultat.bagskytte.se",
+    "title": "DM Tavla NSBF - Bågskytteklubben Sturarna",
+    "start": "2027-02-21",
+    "end": null,
+    "location": "Gyllehemsvägen 35",
+    "description": "Arrangør: Bågskytteklubben Sturarna\nType: Tävling\nInfo: Distriktsmästerskap · SBF 12/18 60 pil\nSted: Gyllehemsvägen 35",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027051",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Sturarna",
+    "lat": 59.838372,
+    "lon": 17.576078,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne",
+        "skive"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "skive",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8557@bueskydningdanmark.dk",
+    "title": "Navek European Indoor Championships 2027",
+    "start": "2027-02-22",
+    "end": "2027-02-27",
+    "location": "Antalya",
+    "description": "Arrangør: World Archery Europe\nSted: Antalya, Tyrkiet\nAdresse: Antalya\nKategorier: Indendørsstævne, Mesterskab, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/navek-european-indoor-championships-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "World Archery Europe",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "mesterskab",
+      "wa-godkendt"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "europa",
+        "internasjonalt",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "europa",
+      "inne",
+      "internasjonalt",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027122@resultat.bagskytte.se",
+    "title": "Kvällsträffen 63 - Kungsängens Bågskytteklubb",
+    "start": "2027-02-24",
+    "end": null,
+    "location": "Hasselbacksvägen 4",
+    "description": "Arrangør: Kungsängens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Hasselbacksvägen 4",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027122",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Kungsängens Bågskytteklubb",
+    "lat": 59.487111,
+    "lon": 17.690091,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8216@bueskydningdanmark.dk",
+    "title": "FM Ungdom 2027",
+    "start": "2027-02-27",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Broby Bueskytte Klub\nKategorier: Indendørsstævne, Mesterskab",
+    "url": "https://bueskydningdanmark.dk/kalender/fm-ungdom-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Broby Bueskytte Klub",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "mesterskab"
+    ],
+    "lat": 55.254562,
+    "lon": 10.233176,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027038@resultat.bagskytte.se",
+    "title": "Robin Helsingborg - Helsingborgs Bågskytteklubb",
+    "start": "2027-02-27",
+    "end": "2027-02-28",
+    "location": "Mellersta Stenbocksgatan 10",
+    "description": "Arrangør: Helsingborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Mellersta Stenbocksgatan 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027038",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Helsingborgs Bågskytteklubb",
+    "lat": 56.051804,
+    "lon": 12.705856,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027106@resultat.bagskytte.se",
+    "title": "Timråpilen - Timrå Allmänna Idrottsförening",
+    "start": "2027-02-27",
+    "end": null,
+    "location": "Sportvägen 2",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · SBF 12/18 60 pil\nSted: Sportvägen 2",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027106",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.505467,
+    "lon": 17.347981,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8211@bueskydningdanmark.dk",
+    "title": "Troldejagt",
+    "start": "2027-02-28",
+    "end": null,
+    "location": "Hvidkildevej 64, 2400 København NV",
+    "description": "Arrangør: Københavns Bueskyttelaug\nSted: Københvans Bueskyttelaug\nAdresse: Hvidkildevej 64, 2400 København NV\nKategorier: 3D, Indendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/troldejagt/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Københavns Bueskyttelaug",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "indendoersstaevne"
+    ],
+    "lat": 55.699834,
+    "lon": 12.515352,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d",
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027099@resultat.bagskytte.se",
+    "title": "Midvinterpilen - Sundsvall-Ortvikens Bågskytteklubb",
+    "start": "2027-02-28",
+    "end": null,
+    "location": "Sportvägen 1",
+    "description": "Arrangør: Sundsvall-Ortvikens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Sportvägen 1",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027099",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Sundsvall-Ortvikens Bågskytteklubb",
+    "lat": 62.505325,
+    "lon": 17.348545,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-7088@bueskydningdanmark.dk",
+    "title": "Indendørs Senior DM",
+    "start": "2027-03-06",
+    "end": "2027-03-07",
+    "location": "Mozartvej 5, 7500 Holstebro",
+    "description": "Arrangør: Holstebro Bueskytte Forening\nSted: Holstebro Bueskytteforening\nAdresse: Mozartvej 5, 7500 Holstebro\nKategorier: Indendørsstævne, Mesterskab, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/indendoers-dm-for-50/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Holstebro Bueskytte Forening",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "mesterskab",
+      "wa-godkendt"
+    ],
+    "lat": 56.361042,
+    "lon": 8.629949,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027031@resultat.bagskytte.se",
+    "title": "Kringelpilen (även på distans) - Södertälje Bågskytteförening",
+    "start": "2027-03-06",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Södertälje Bågskytteförening\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027031",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Södertälje Bågskytteförening",
+    "lat": 59.196429,
+    "lon": 17.627166,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027032@resultat.bagskytte.se",
+    "title": "Seriefinal Skåneserien - Skånes Bågskytteförbund",
+    "start": "2027-03-06",
+    "end": null,
+    "location": "Bäckaledsvägen 22",
+    "description": "Arrangør: Skånes Bågskytteförbund\nType: Tävling\nInfo: Distriktstävling · SBF 12/18 60 pil\nSted: Bäckaledsvägen 22",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027032",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skånes Bågskytteförbund",
+    "lat": 55.903776,
+    "lon": 13.390746,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027036@resultat.bagskytte.se",
+    "title": "Strängasläppet -27 - Skövde Bågskytteklubb",
+    "start": "2027-03-06",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skövde Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027036",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skövde Bågskytteklubb",
+    "lat": 58.389633,
+    "lon": 13.845634,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027093@resultat.bagskytte.se",
+    "title": "Kanonpilen - Åtvidabergs Bågskytteklubb",
+    "start": "2027-03-06",
+    "end": null,
+    "location": "Bruksgatan 7",
+    "description": "Arrangør: Åtvidabergs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Bruksgatan 7",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027093",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Åtvidabergs Bågskytteklubb",
+    "lat": 58.198522,
+    "lon": 16.00627,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8309@bueskydningdanmark.dk",
+    "title": "8m / 12m stævne",
+    "start": "2027-03-07",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Hinnum Hut\nKategorier: Indendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/8m-12m-staevne-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Hinnum Hut",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-6930@bueskydningdanmark.dk",
+    "title": "Indendørs Ungdoms skiveskydning DM 2027",
+    "start": "2027-03-13",
+    "end": "2027-03-14",
+    "location": "Parkvej 78, 2630 Taastrup",
+    "description": "Arrangør: TIK Bueskydning\nSted: Taastrup Idrætscenter\nAdresse: Parkvej 78, 2630 Taastrup\nKategorier: Mesterskab, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/indendoers-ungdoms-skiveskydning-dm-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "TIK Bueskydning",
+    "dk_categories": [
+      "alle-staevner",
+      "mesterskab",
+      "wa-godkendt"
+    ],
+    "lat": 55.651579,
+    "lon": 12.317386,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027017@resultat.bagskytte.se",
+    "title": "Tranåsträffen 2027 vår  (18m) - Tranås Bågskytteklubb",
+    "start": "2027-03-13",
+    "end": null,
+    "location": "Sofia Dahlbergs gata 3",
+    "description": "Arrangør: Tranås Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Sofia Dahlbergs gata 3",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027017",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Tranås Bågskytteklubb",
+    "lat": 58.02803,
+    "lon": 14.993273,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027018@resultat.bagskytte.se",
+    "title": "Marspilen - Skurups Bågskytteklubb",
+    "start": "2027-03-13",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skurups Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027018",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skurups Bågskytteklubb",
+    "lat": 55.481509,
+    "lon": 13.554477,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8429@bueskydningdanmark.dk",
+    "title": "Grundtræner Modul D – DIF Træner 1 (forår Vestdanmark)",
+    "start": "2027-03-14",
+    "end": null,
+    "location": "Vejlby Centervej 53, 8240 Aarhus",
+    "description": "Arrangør: DIF\nSted: Idrætshøjskolen Aarhus\nAdresse: Vejlby Centervej 53, 8240 Aarhus\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/grundtraener-modul-d-dif-traener-1/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 56.192595,
+    "lon": 10.206249,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027033@resultat.bagskytte.se",
+    "title": "Vårknallen 2027 med DM för VGBF - Borås Bågskyttesällskap",
+    "start": "2027-03-14",
+    "end": null,
+    "location": "Almenäsvägen 11",
+    "description": "Arrangør: Borås Bågskyttesällskap\nType: Tävling\nInfo: Distriktsmästerskap · SBF 12/18 60 pil\nSted: Almenäsvägen 11",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027033",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Borås Bågskyttesällskap",
+    "lat": 57.745606,
+    "lon": 12.927171,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8074@bueskydningdanmark.dk",
+    "title": "25 meter rekordstævne",
+    "start": "2027-03-20",
+    "end": null,
+    "location": "Hvidkildevej 64, 2400 København NV",
+    "description": "Arrangør: Københavns Bueskyttelaug\nSted: Københvans Bueskyttelaug\nAdresse: Hvidkildevej 64, 2400 København NV\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/25-meter-rekordstaevne/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Københavns Bueskyttelaug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.699834,
+    "lon": 12.515352,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027002@resultat.bagskytte.se",
+    "title": "JSM inomhus 2027 - Timrå AIF",
+    "start": "2027-03-20",
+    "end": "2027-03-21",
+    "location": "Älvstrandsvägen 2 i Sörberge",
+    "description": "Arrangør: Timrå AIF\nType: Tävling\nInfo: Svenskt mästerskap · SBF 12/18 60 pil\nSted: Älvstrandsvägen 2 i Sörberge",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027002",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå AIF",
+    "lat": 62.504196,
+    "lon": 17.346897,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8090@bueskydningdanmark.dk",
+    "title": "Påskestævne",
+    "start": "2027-03-29",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Bueklubben.dk – Sydfyn\nKategorier: 3D, Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/paaskestaevne/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Bueklubben.dk – Sydfyn",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "udendoersstaevne"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d",
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027107@resultat.bagskytte.se",
+    "title": "TAIF Våren 2 - Timrå Allmänna Idrottsförening",
+    "start": "2027-03-31",
+    "end": null,
+    "location": "Gymnasievägen 10",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · SBF 12/18 30 pil\nSted: Gymnasievägen 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027107",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.508076,
+    "lon": 17.347423,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8246@bueskydningdanmark.dk",
+    "title": "Forbundsmøde 2027",
+    "start": "2027-04-03",
+    "end": null,
+    "location": "Landbrugsvej 65, 5260 Odense",
+    "description": "Arrangør: Bueskydning Danmark\nSted: Dalum Langbrugsskole\nAdresse: Landbrugsvej 65, 5260 Odense\nKategorier: Møder",
+    "url": "https://bueskydningdanmark.dk/kalender/forbundsmoede-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Bueskydning Danmark",
+    "dk_categories": [
+      "alle-staevner",
+      "moeder"
+    ],
+    "lat": 55.365613,
+    "lon": 10.395099,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027001@resultat.bagskytte.se",
+    "title": "Inomhus-SM - Bollnäs BK",
+    "start": "2027-04-03",
+    "end": "2027-04-04",
+    "location": "Snoddasgatan 12",
+    "description": "Arrangør: Bollnäs BK\nType: Tävling\nInfo: Svenskt mästerskap · SBF 12/18 60 pil\nSted: Snoddasgatan 12",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027001",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bollnäs BK",
+    "lat": 61.353499,
+    "lon": 16.395672,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8518@bueskydningdanmark.dk",
+    "title": "Dyrehaverunden",
+    "start": "2027-04-10",
+    "end": null,
+    "location": "Vangeboled 9, 2840 Holte",
+    "description": "Arrangør: Lyngby Bueskyttelaug\nSted: Ravnholm Skole\nAdresse: Vangeboled 9, 2840 Holte\nKategorier: 3D",
+    "url": "https://bueskydningdanmark.dk/kalender/dyrehaverunden-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Lyngby Bueskyttelaug",
+    "dk_categories": [
+      "3d",
+      "alle-staevner"
+    ],
+    "lat": 55.808484,
+    "lon": 12.511326,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-8434@bueskydningdanmark.dk",
+    "title": "Grundtræner Modul D – DIF Træner 1 (forår Østdanmark)",
+    "start": "2027-04-11",
+    "end": null,
+    "location": "Brøndby Stadion 20, 2605 Brøndby",
+    "description": "Arrangør: DIF\nSted: Idrættens Hus\nAdresse: Brøndby Stadion 20, 2605 Brøndby\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/grundtraener-modul-d-dif-traener-1-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 55.647327,
+    "lon": 12.417826,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027100@resultat.bagskytte.se",
+    "title": "SOBK Våren 2 - Sundsvall-Ortvikens Bågskytteklubb",
+    "start": "2027-04-14",
+    "end": null,
+    "location": "Enhörningsvägen 33",
+    "description": "Arrangør: Sundsvall-Ortvikens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Enhörningsvägen 33",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027100",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Sundsvall-Ortvikens Bågskytteklubb",
+    "lat": 62.373156,
+    "lon": 17.348222,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8366@bueskydningdanmark.dk",
+    "title": "Begynderstævne",
+    "start": "2027-04-17",
+    "end": null,
+    "location": "Sønderhedevej 25, 6710 Esbjerg",
+    "description": "Arrangør: Esbjerg Archery\nSted: Esbjerg Archery\nAdresse: Sønderhedevej 25, 6710 Esbjerg",
+    "url": "https://bueskydningdanmark.dk/kalender/begynderstaevne-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Esbjerg Archery",
+    "dk_categories": [
+      "alle-staevner"
+    ],
+    "lat": 55.56344,
+    "lon": 8.346914,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-8423@bueskydningdanmark.dk",
+    "title": "Genner Hoel 2027",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "location": "Haderslevvej 462, 6200 Aabenraa",
+    "description": "Arrangør: Aabenraa Bueskyttelaug\nSted: Genner Hoel\nAdresse: Haderslevvej 462, 6200 Aabenraa\nKategorier: 3D, Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/genner-hoel-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Aabenraa Bueskyttelaug",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "udendoersstaevne"
+    ],
+    "lat": 55.10983,
+    "lon": 9.440725,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d",
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "dk-8662@bueskydningdanmark.dk",
+    "title": "Begynderstævne",
+    "start": "2027-04-18",
+    "end": null,
+    "location": "Sønderhedevej 25, 6710 Esbjerg",
+    "description": "Arrangør: Esbjerg Archery\nSted: Esbjerg Archery\nAdresse: Sønderhedevej 25, 6710 Esbjerg",
+    "url": "https://bueskydningdanmark.dk/kalender/begynderstaevne-3/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Esbjerg Archery",
+    "dk_categories": [
+      "alle-staevner"
+    ],
+    "lat": 55.56344,
+    "lon": 8.346914,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027123@resultat.bagskytte.se",
+    "title": "Kvällsträffen 64 - Kungsängens Bågskytteklubb",
+    "start": "2027-04-21",
+    "end": null,
+    "location": "Hasselbacksvägen 4",
+    "description": "Arrangør: Kungsängens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Hasselbacksvägen 4",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027123",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Kungsängens Bågskytteklubb",
+    "lat": 59.487242,
+    "lon": 17.689898,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8442@bueskydningdanmark.dk",
+    "title": "Kandidattræner Modul D – DIF Træner 2 (weekend 1 forår)",
+    "start": "2027-04-24",
+    "end": "2027-04-25",
+    "location": "Brøndby Stadion 20, 2605 Brøndby",
+    "description": "Arrangør: DIF\nSted: Idrættens Hus\nAdresse: Brøndby Stadion 20, 2605 Brøndby\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/kandidattraener-modul-d-dif-traener-2-weekend-1/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 55.647327,
+    "lon": 12.417826,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027067@resultat.bagskytte.se",
+    "title": "Vaggerydsjakten 2027 - Bågskytteklubben Vaggeryd",
+    "start": "2027-04-24",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Bågskytteklubben Vaggeryd\nType: Tävling\nInfo: Nationell tävling · 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027067",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Vaggeryd",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027066@resultat.bagskytte.se",
+    "title": "Älgjakten - Huskvarna Bågskytteklubb",
+    "start": "2027-04-25",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Huskvarna Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027066",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Huskvarna Bågskytteklubb",
+    "lat": 57.79187,
+    "lon": 14.273926,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027089@resultat.bagskytte.se",
+    "title": "Hörlegropa 2027 - Tibro Bågskyttesällskap",
+    "start": "2027-05-01",
+    "end": null,
+    "location": "Fröstorp",
+    "description": "Arrangør: Tibro Bågskyttesällskap\nType: Tävling\nInfo: Nationell tävling · 3D\nSted: Fröstorp",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027089",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Tibro Bågskyttesällskap",
+    "lat": 58.417173,
+    "lon": 14.216255,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-7871@bueskydningdanmark.dk",
+    "title": "3D-stævne i Søskoven",
+    "start": "2027-05-02",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: TB3D\nKategorier: 3D, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/3d-staevne-i-soeskoven/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "TB3D",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "wa-godkendt"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027068@resultat.bagskytte.se",
+    "title": "Telge 3D - Södertälje Bågskytteförening",
+    "start": "2027-05-08",
+    "end": null,
+    "location": "Lina 3",
+    "description": "Arrangør: Södertälje Bågskytteförening\nType: Tävling\nInfo: Nationell tävling · 3D\nSted: Lina 3",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027068",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Södertälje Bågskytteförening",
+    "lat": 59.217479,
+    "lon": 17.573213,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8506@bueskydningdanmark.dk",
+    "title": "3D stævne",
+    "start": "2027-05-09",
+    "end": null,
+    "location": "Gestenvej 41a, 6600 Vejem",
+    "description": "Arrangør: Vejen Bueskytteforening\nSted: Vejen Bueskytteforening\nAdresse: Gestenvej 41a, 6600 Vejem\nKategorier: 3D, Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/3d-staevne-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Vejen Bueskytteforening",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "udendoersstaevne"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d",
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027095@resultat.bagskytte.se",
+    "title": "Vårsläppet 2027 - Stockholms Bågskjutningsklubb",
+    "start": "2027-05-09",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Stockholms Bågskjutningsklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027095",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Stockholms Bågskjutningsklubb",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027037@resultat.bagskytte.se",
+    "title": "Billinge 3D - Skövde Bågskytteklubb",
+    "start": "2027-05-15",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skövde Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027037",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skövde Bågskytteklubb",
+    "lat": 58.389633,
+    "lon": 13.845634,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027048@resultat.bagskytte.se",
+    "title": "Billevångsträffen - Stockamöllans Idrottsförening",
+    "start": "2027-05-15",
+    "end": null,
+    "location": "Billevång",
+    "description": "Arrangør: Stockamöllans Idrottsförening\nType: Tävling\nInfo: Nationell tävling · SBF 70/50\nSted: Billevång",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027048",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Stockamöllans Idrottsförening",
+    "lat": 55.951444,
+    "lon": 13.342568,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027055@resultat.bagskytte.se",
+    "title": "Sommarpilen 1 - Trelleborgs Bågskytteklubb",
+    "start": "2027-05-18",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027055",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8444@bueskydningdanmark.dk",
+    "title": "Kandidattræner Modul D – DIF Træner 2 (weekend 2 forår)",
+    "start": "2027-05-22",
+    "end": "2027-05-23",
+    "location": "Brøndby Stadion 20, 2605 Brøndby",
+    "description": "Arrangør: DIF\nSted: Idrættens Hus\nAdresse: Brøndby Stadion 20, 2605 Brøndby\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/kandidattraener-modul-d-dif-traener-2-weekend-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 55.647327,
+    "lon": 12.417826,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027013@resultat.bagskytte.se",
+    "title": "Solskenspilen - Hässleholms Bågskytteklubb",
+    "start": "2027-05-22",
+    "end": null,
+    "location": "Ridhusvägen 7",
+    "description": "Arrangør: Hässleholms Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50\nSted: Ridhusvägen 7",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027013",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Hässleholms Bågskytteklubb",
+    "lat": 56.14305,
+    "lon": 13.77934,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027096@resultat.bagskytte.se",
+    "title": "Rönnåsjakten - Föreningen Wij Bågskyttar Ockelbo",
+    "start": "2027-05-22",
+    "end": null,
+    "location": "Rönnåsvägen 82",
+    "description": "Arrangør: Föreningen Wij Bågskyttar Ockelbo\nType: Tävling\nInfo: Nationell tävling · 3D\nSted: Rönnåsvägen 82",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027096",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Föreningen Wij Bågskyttar Ockelbo",
+    "lat": 60.9003,
+    "lon": 16.623952,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8389@bueskydningdanmark.dk",
+    "title": "3D Jagtstævne",
+    "start": "2027-05-23",
+    "end": null,
+    "location": "Ringstedvej 20, 4180 Sorø",
+    "description": "Arrangør: Sorø Bueskyttelaug\nSted: Sorø Bueskyttelaug\nAdresse: Ringstedvej 20, 4180 Sorø\nKategorier: 3D, Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/3d-jagtstaevne-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Sorø Bueskyttelaug",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "udendoersstaevne"
+    ],
+    "lat": 55.439424,
+    "lon": 11.563595,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d",
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027034@resultat.bagskytte.se",
+    "title": "Göta Kanaltrofén 3D - Bågskytteklubben Bågspännarna",
+    "start": "2027-05-23",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Bågskytteklubben Bågspännarna\nType: Tävling\nInfo: 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027034",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Bågspännarna",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027087@resultat.bagskytte.se",
+    "title": "Gävlebockens 3D - Gävle Bågskytteklubb",
+    "start": "2027-05-23",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Gävle Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027087",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Gävle Bågskytteklubb",
+    "lat": 60.675013,
+    "lon": 17.146702,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8494@bueskydningdanmark.dk",
+    "title": "GSB Outdoor Special",
+    "start": "2027-05-29",
+    "end": null,
+    "location": "Baunevej 11, 8464 Galten",
+    "description": "Arrangør: Galten Skovby Bueskydning\nSted: Baunevej 11. 8464 Galten\nAdresse: Baunevej 11, 8464 Galten\nKategorier: Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/gsb-outdoor-special-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Galten Skovby Bueskydning",
+    "dk_categories": [
+      "alle-staevner",
+      "udendoersstaevne"
+    ],
+    "lat": 56.153762,
+    "lon": 9.93493,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027062@resultat.bagskytte.se",
+    "title": "Solgläntan - Linköpings Skytteförening",
+    "start": "2027-05-29",
+    "end": null,
+    "location": "Värö Solgläntan",
+    "description": "Arrangør: Linköpings Skytteförening\nType: Tävling\nInfo: Distriktsmästerskap · Nationell tävling · SBF 70/50\nSted: Värö Solgläntan",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027062",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Linköpings Skytteförening",
+    "lat": 58.410188,
+    "lon": 15.545805,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027045@resultat.bagskytte.se",
+    "title": "Pärejakten / Skånska DM - Bjäre Bågskyttesällskap",
+    "start": "2027-05-30",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Bjäre Bågskyttesällskap\nType: Tävling\nInfo: Distriktsmästerskap · Nationell tävling · 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027045",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bjäre Bågskyttesällskap",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027056@resultat.bagskytte.se",
+    "title": "Sommarpilen 2 - Trelleborgs Bågskytteklubb",
+    "start": "2027-06-01",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027056",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027049@resultat.bagskytte.se",
+    "title": "Stockajunioren - Stockamöllans Idrottsförening",
+    "start": "2027-06-05",
+    "end": null,
+    "location": "Billevång",
+    "description": "Arrangør: Stockamöllans Idrottsförening\nType: Tävling\nInfo: Nationell tävling · SBF 36 pil\nSted: Billevång",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027049",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Stockamöllans Idrottsförening",
+    "lat": 55.951444,
+    "lon": 13.342568,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027080@resultat.bagskytte.se",
+    "title": "Linafälten - Södertälje Bågskytteförening",
+    "start": "2027-06-05",
+    "end": null,
+    "location": "Lina 3",
+    "description": "Arrangør: Södertälje Bågskytteförening\nType: Tävling\nInfo: Nationell tävling · Fält\nSted: Lina 3",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027080",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Södertälje Bågskytteförening",
+    "lat": 59.217496,
+    "lon": 17.573217,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8392@bueskydningdanmark.dk",
+    "title": "Åbne Jyske Mesterskaber – Ungdom, Senior og 50+",
+    "start": "2027-06-06",
+    "end": null,
+    "location": "Sønderhedevej 6, 7200 Grindsted",
+    "description": "Arrangør: Hinnum Hut\nSted: Hinnum Hut\nAdresse: Sønderhedevej 6, 7200 Grindsted\nKategorier: Mesterskab, Udendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/aabne-jyske-mesterskaber-ungdom-senior-og-50/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Hinnum Hut",
+    "dk_categories": [
+      "alle-staevner",
+      "mesterskab",
+      "udendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.770848,
+    "lon": 8.904707,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027085@resultat.bagskytte.se",
+    "title": "Stallarholmsfälten 2027 - Stallarholmens Bågskytteklubb",
+    "start": "2027-06-06",
+    "end": null,
+    "location": "Vannestavägen",
+    "description": "Arrangør: Stallarholmens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · Fält\nSted: Vannestavägen",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027085",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Stallarholmens Bågskytteklubb",
+    "lat": 59.352424,
+    "lon": 17.200174,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027108@resultat.bagskytte.se",
+    "title": "Timråträffen - Timrå Allmänna Idrottsförening",
+    "start": "2027-06-06",
+    "end": null,
+    "location": "Gymnasievägen 10",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · SBF 70/50\nSted: Gymnasievägen 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027108",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.508076,
+    "lon": 17.347423,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-7931@bueskydningdanmark.dk",
+    "title": "3D Fæstningsstævne",
+    "start": "2027-06-12",
+    "end": null,
+    "location": "Kastellet Fredericia",
+    "description": "Arrangør: Trelde Næs Bueskydning\nSted: Kastellet Fredericia\nKategorier: 3D",
+    "url": "https://bueskydningdanmark.dk/kalender/3d-faestningsstaevne-4/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Trelde Næs Bueskydning",
+    "dk_categories": [
+      "3d",
+      "alle-staevner"
+    ],
+    "lat": 55.559419,
+    "lon": 9.766122,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027075@resultat.bagskytte.se",
+    "title": "Sundspilen - Bågskytteklubben Gripen",
+    "start": "2027-06-12",
+    "end": null,
+    "location": "Vaktgatan 7",
+    "description": "Arrangør: Bågskytteklubben Gripen\nType: Tävling\nInfo: SBF 70/50\nSted: Vaktgatan 7",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027075",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Gripen",
+    "lat": 55.592219,
+    "lon": 12.938769,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8386@bueskydningdanmark.dk",
+    "title": "Østdanske Mesterskab – Ungdom, Senior og 50+",
+    "start": "2027-06-13",
+    "end": null,
+    "location": "Vordingborg",
+    "description": "Arrangør: Vordingborg Bueskyttelaug\nSted: Vordingborg\nKategorier: Mesterskab, Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/oestdanske-mesterskab-ungdom-senior-og-50/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Vordingborg Bueskyttelaug",
+    "dk_categories": [
+      "alle-staevner",
+      "mesterskab",
+      "udendoersstaevne"
+    ],
+    "lat": 55.010252,
+    "lon": 11.909748,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "dk-8562@bueskydningdanmark.dk",
+    "title": "European Games",
+    "start": "2027-06-18",
+    "end": "2027-06-24",
+    "location": "Istanbul",
+    "description": "Arrangør: World Archery Europe\nSted: Istanbul\nKategorier: International, Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/european-games/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "World Archery Europe",
+    "dk_categories": [
+      "alle-staevner",
+      "international",
+      "udendoersstaevne"
+    ],
+    "lat": 55.683955,
+    "lon": 12.569284,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "europa",
+        "internasjonalt",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "europa",
+      "internasjonalt",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027019@resultat.bagskytte.se",
+    "title": "Arne Ljungqvist Minne I - Skurups Bågskytteklubb",
+    "start": "2027-06-19",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skurups Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 36 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027019",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skurups Bågskytteklubb",
+    "lat": 55.481509,
+    "lon": 13.554477,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027020@resultat.bagskytte.se",
+    "title": "Arne Ljungqvist Minne II - Skurups Bågskytteklubb",
+    "start": "2027-06-19",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skurups Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 36 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027020",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skurups Bågskytteklubb",
+    "lat": 55.481509,
+    "lon": 13.554477,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027069@resultat.bagskytte.se",
+    "title": "Midsommarpilen - Södertälje Bågskytteförening",
+    "start": "2027-06-19",
+    "end": null,
+    "location": "Lina 3",
+    "description": "Arrangør: Södertälje Bågskytteförening\nType: Tävling\nInfo: Nationell tävling · SBF 70/50\nSted: Lina 3",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027069",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Södertälje Bågskytteförening",
+    "lat": 59.217479,
+    "lon": 17.573187,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027086@resultat.bagskytte.se",
+    "title": "Visentfälten 2027, 2x12 mål märkt och omärkt fält. - Avesta Bågskytteklubb",
+    "start": "2027-06-19",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Avesta Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · Fält",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027086",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Avesta Bågskytteklubb",
+    "lat": 60.216667,
+    "lon": 16.333333,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-7980@bueskydningdanmark.dk",
+    "title": "DIF DM-ugen 2027",
+    "start": "2027-06-21",
+    "end": "2027-06-27",
+    "location": "Aarhus",
+    "description": "Arrangør: Bueskydning Danmark\nSted: Aarhus\nKategorier: Mesterskab",
+    "url": "https://bueskydningdanmark.dk/kalender/dif-dm-ugen-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Bueskydning Danmark",
+    "dk_categories": [
+      "alle-staevner",
+      "mesterskab"
+    ],
+    "lat": 56.149628,
+    "lon": 10.213405,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027065@resultat.bagskytte.se",
+    "title": "Sommarpilen 3 - Trelleborgs Bågskytteklubb",
+    "start": "2027-06-22",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027065",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027014@resultat.bagskytte.se",
+    "title": "DubbelTrubbel - Hässleholms Bågskytteklubb",
+    "start": "2027-07-03",
+    "end": null,
+    "location": "Ridhusvägen 7",
+    "description": "Arrangør: Hässleholms Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50 x2\nSted: Ridhusvägen 7",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027014",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Hässleholms Bågskytteklubb",
+    "lat": 56.14305,
+    "lon": 13.77934,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027027@resultat.bagskytte.se",
+    "title": "Vikingafejden 2027 - Idrottsklubben Österviking",
+    "start": "2027-07-03",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Idrottsklubben Österviking\nType: Tävling\nInfo: Nationell tävling · SBF 900",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027027",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Idrottsklubben Österviking",
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027057@resultat.bagskytte.se",
+    "title": "Trelleborgspilen - Trelleborgs Bågskytteklubb",
+    "start": "2027-07-10",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027057",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027058@resultat.bagskytte.se",
+    "title": "Trelleborgsträffen - Trelleborgs Bågskytteklubb",
+    "start": "2027-07-11",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027058",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027059@resultat.bagskytte.se",
+    "title": "Sommarpilen 4 - Trelleborgs Bågskytteklubb",
+    "start": "2027-07-20",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 70/50",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027059",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027012@resultat.bagskytte.se",
+    "title": "Junior SM Tavla - Bågskytteklubben Dalpilen",
+    "start": "2027-07-22",
+    "end": "2027-07-23",
+    "location": "Paradgatan 6",
+    "description": "Arrangør: Bågskytteklubben Dalpilen\nType: Tävling\nInfo: Svenskt mästerskap · SBF 70/50\nSted: Paradgatan 6",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027012",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Dalpilen",
+    "lat": 60.440047,
+    "lon": 15.48532,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "skive",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027070@resultat.bagskytte.se",
+    "title": "JSM fält - Avesta Bågskytteklubb",
+    "start": "2027-07-24",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Avesta Bågskytteklubb\nType: Tävling\nInfo: Svenskt mästerskap · Fält",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027070",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Avesta Bågskytteklubb",
+    "lat": 60.216667,
+    "lon": 16.333333,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027078@resultat.bagskytte.se",
+    "title": "JSM 3D - Avesta Bågskytteklubb",
+    "start": "2027-07-25",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Avesta Bågskytteklubb\nType: Tävling\nInfo: Svenskt mästerskap · 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027078",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Avesta Bågskytteklubb",
+    "lat": 60.216667,
+    "lon": 16.333333,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027044@resultat.bagskytte.se",
+    "title": "Bjärefältet - Bjäre Bågskyttesällskap",
+    "start": "2027-07-31",
+    "end": null,
+    "location": "Englandsdalsvägen 157",
+    "description": "Arrangør: Bjäre Bågskyttesällskap\nType: Tävling\nInfo: Distriktsmästerskap · Nationell tävling · Fält\nSted: Englandsdalsvägen 157",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027044",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bjäre Bågskyttesällskap",
+    "lat": 56.447501,
+    "lon": 12.766963,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027006@resultat.bagskytte.se",
+    "title": "Fält SM 2027 - Mjölby Bågskyttesällskap",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "location": "Skogssjön",
+    "description": "Arrangør: Mjölby Bågskyttesällskap\nType: Tävling\nInfo: Svenskt mästerskap · Fält\nSted: Skogssjön",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027006",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Mjölby Bågskyttesällskap",
+    "lat": 57.321914,
+    "lon": 13.368187,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027015@resultat.bagskytte.se",
+    "title": "Mjölby Field Open 2027 - Mjölby Bågskyttesällskap",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "location": "Skogssjön",
+    "description": "Arrangør: Mjölby Bågskyttesällskap\nType: Tävling\nInfo: Nationell tävling · Fält\nSted: Skogssjön",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027015",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Mjölby Bågskyttesällskap",
+    "lat": 58.33847,
+    "lon": 15.124784,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027076@resultat.bagskytte.se",
+    "title": "Sundskvällen - Bågskytteklubben Gripen",
+    "start": "2027-08-10",
+    "end": null,
+    "location": "Vaktgatan 7",
+    "description": "Arrangør: Bågskytteklubben Gripen\nType: Tävling\nInfo: SBF 70/50\nSted: Vaktgatan 7",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027076",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Bågskytteklubben Gripen",
+    "lat": 55.592534,
+    "lon": 12.938791,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8158@bueskydningdanmark.dk",
+    "title": "DM i Felt",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "location": "",
+    "description": "Arrangør: Broby Bueskytte Klub\nKategorier: Felt, Udendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/felt-dm-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Broby Bueskytte Klub",
+    "dk_categories": [
+      "alle-staevner",
+      "felt",
+      "udendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.254562,
+    "lon": 10.233176,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt",
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "felt",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027092@resultat.bagskytte.se",
+    "title": "Svenska mästerskapet i 3D 2027 - Skogens IF Korsvägen",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "location": "Herrgårdsvägen 31",
+    "description": "Arrangør: Skogens IF Korsvägen\nType: Tävling\nInfo: Svenskt mästerskap · 3D\nSted: Herrgårdsvägen 31",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027092",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skogens IF Korsvägen",
+    "lat": 57.26719,
+    "lon": 16.4225,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8080@bueskydningdanmark.dk",
+    "title": "Udendørs Ungdoms DM 2027",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "location": "Milnersvej 39, 3400 Hillerød",
+    "description": "Sted: Hillerød Bueskyttelaug Udendørsbane\nAdresse: Milnersvej 39, 3400 Hillerød\nKategorier: Mesterskab, Udendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/udendoers-ungdoms-dm-2026/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "",
+    "dk_categories": [
+      "alle-staevner",
+      "mesterskab",
+      "udendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.921276,
+    "lon": 12.299781,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027097@resultat.bagskytte.se",
+    "title": "DM Tavla Skåne - Hässleholms Bågskytteklubb",
+    "start": "2027-08-21",
+    "end": null,
+    "location": "Ridhusvägen 7",
+    "description": "Arrangør: Hässleholms Bågskytteklubb\nType: Tävling\nInfo: Distriktsmästerskap · SBF 70/50\nSted: Ridhusvägen 7",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027097",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Hässleholms Bågskytteklubb",
+    "lat": 56.142755,
+    "lon": 13.776419,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "skive",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8566@bueskydningdanmark.dk",
+    "title": "Navek European 3D Championships 2027",
+    "start": "2027-08-23",
+    "end": "2027-08-28",
+    "location": "Schilpario",
+    "description": "Arrangør: World Archery Europe\nSted: Schilpario\nKategorier: 3D, International, Mesterskab, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/navek-european-3d-championships-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "World Archery Europe",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "international",
+      "mesterskab",
+      "wa-godkendt"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "europa",
+        "internasjonalt",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "europa",
+      "internasjonalt",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-8050@bueskydningdanmark.dk",
+    "title": "Udendørs Senior DM 2027",
+    "start": "2027-08-28",
+    "end": "2027-08-29",
+    "location": "Vordingborg",
+    "description": "Sted: Vordingborg\nKategorier: Mesterskab, Udendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/udendoers-senior-dm-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "",
+    "dk_categories": [
+      "alle-staevner",
+      "mesterskab",
+      "udendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.010252,
+    "lon": 11.909748,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027021@resultat.bagskytte.se",
+    "title": "Svaneholmsdraget - Skurups Bågskytteklubb",
+    "start": "2027-08-28",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skurups Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 1440",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027021",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skurups Bågskytteklubb",
+    "lat": 55.481509,
+    "lon": 13.554477,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027109@resultat.bagskytte.se",
+    "title": "Timrå 900 (med Norrlandsmästerskapen i tavla) - Timrå Allmänna Idrottsförening",
+    "start": "2027-08-29",
+    "end": null,
+    "location": "Gymnasievägen 10",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Landsdelsmästerskap · Nationell tävling · Nationell tävling - Ungdom · SBF 900\nSted: Gymnasievägen 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027109",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.508076,
+    "lon": 17.347423,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "skive"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "skive",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8496@bueskydningdanmark.dk",
+    "title": "FM 3D Open",
+    "start": "2027-09-05",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Bueklubben.dk – Sydfyn\nKategorier: 3D, Mesterskab, Udendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/fm-3d-open/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Bueklubben.dk – Sydfyn",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "mesterskab",
+      "udendoersstaevne"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d",
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "se-2027042@resultat.bagskytte.se",
+    "title": "Ålajakten 3D - Kristianstads Bågskytteklubb",
+    "start": "2027-09-05",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Kristianstads Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · 3D",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027042",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Kristianstads Bågskytteklubb",
+    "lat": 56.0,
+    "lon": 14.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8569@bueskydningdanmark.dk",
+    "title": "Navek European Field Championships 2027",
+    "start": "2027-09-06",
+    "end": "2027-09-11",
+    "location": "Mokrice Catez",
+    "description": "Arrangør: World Archery Europe\nSted: Mokrice Catez\nKategorier: Felt, International, Mesterskab, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/navek-european-field-championships-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "World Archery Europe",
+    "dk_categories": [
+      "alle-staevner",
+      "felt",
+      "international",
+      "mesterskab",
+      "wa-godkendt"
+    ],
+    "lat": null,
+    "lon": null,
+    "geo_source": null,
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "danmark",
+        "europa",
+        "internasjonalt",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "europa",
+      "felt",
+      "internasjonalt",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027050@resultat.bagskytte.se",
+    "title": "Kvarnstensträffen - Stockamöllans Idrottsförening",
+    "start": "2027-09-11",
+    "end": null,
+    "location": "Billevång",
+    "description": "Arrangør: Stockamöllans Idrottsförening\nType: Tävling\nInfo: Nationell tävling · SBF 900\nSted: Billevång",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027050",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Stockamöllans Idrottsförening",
+    "lat": 55.951444,
+    "lon": 13.342568,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8055@bueskydningdanmark.dk",
+    "title": "3D DM 2027",
+    "start": "2027-09-12",
+    "end": null,
+    "location": "Ringstedvej 79, 4180 Sorø",
+    "description": "Arrangør: TB3D\nSted: TB3D Field & 3D\nAdresse: Ringstedvej 79, 4180 Sorø\nKategorier: 3D, Udendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/3d-dm-2027/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "TB3D",
+    "dk_categories": [
+      "3d",
+      "alle-staevner",
+      "udendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.443687,
+    "lon": 11.591685,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d",
+        "skive"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden",
+      "skive"
+    ]
+  },
+  {
+    "uid": "dk-8437@bueskydningdanmark.dk",
+    "title": "Grundtræner Modul D – DIF Træner 1 (efterår Østdanmark)",
+    "start": "2027-09-26",
+    "end": null,
+    "location": "Brøndby Stadion 20, 2605 Brøndby",
+    "description": "Arrangør: DIF\nSted: Idrættens Hus\nAdresse: Brøndby Stadion 20, 2605 Brøndby\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/grundtraener-modul-d-dif-traener-1-3/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 55.647327,
+    "lon": 12.417826,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027101@resultat.bagskytte.se",
+    "title": "SOBK Hösten 1 - Sundsvall-Ortvikens Bågskytteklubb",
+    "start": "2027-09-29",
+    "end": null,
+    "location": "Enhörningsvägen 33",
+    "description": "Arrangør: Sundsvall-Ortvikens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Enhörningsvägen 33",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027101",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Sundsvall-Ortvikens Bågskytteklubb",
+    "lat": 62.373061,
+    "lon": 17.348344,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027063@resultat.bagskytte.se",
+    "title": "Höstträffen - Linköpings Skytteförening",
+    "start": "2027-10-02",
+    "end": null,
+    "location": "Värö Solgläntan",
+    "description": "Arrangør: Linköpings Skytteförening\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Värö Solgläntan",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027063",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Linköpings Skytteförening",
+    "lat": 58.410188,
+    "lon": 15.545805,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8440@bueskydningdanmark.dk",
+    "title": "Grundtræner Modul D – DIF Træner 1 (efterår Vestdanmark)",
+    "start": "2027-10-03",
+    "end": null,
+    "location": "Vejlby Centervej 53, 8240 Aarhus",
+    "description": "Arrangør: DIF\nSted: Idrætshøjskolen Aarhus\nAdresse: Vejlby Centervej 53, 8240 Aarhus\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/grundtraener-modul-d-dif-traener-1-4/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 56.192595,
+    "lon": 10.206249,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027110@resultat.bagskytte.se",
+    "title": "TAIF Hösten 1 - Timrå Allmänna Idrottsförening",
+    "start": "2027-10-13",
+    "end": null,
+    "location": "Gymnasievägen 10",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · SBF 12/18 30 pil\nSted: Gymnasievägen 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027110",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.508076,
+    "lon": 17.347423,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027040@resultat.bagskytte.se",
+    "title": "C4 Träffen - Kristianstads Bågskytteklubb",
+    "start": "2027-10-16",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Kristianstads Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027040",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Kristianstads Bågskytteklubb",
+    "lat": 56.0,
+    "lon": 14.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027060@resultat.bagskytte.se",
+    "title": "Trelleborg Open - Trelleborgs Bågskytteklubb",
+    "start": "2027-10-23",
+    "end": "2027-10-24",
+    "location": "",
+    "description": "Arrangør: Trelleborgs Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027060",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Trelleborgs Bågskytteklubb",
+    "lat": 55.383333,
+    "lon": 13.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027102@resultat.bagskytte.se",
+    "title": "Sundsvallspilen - Sundsvall-Ortvikens Bågskytteklubb",
+    "start": "2027-10-23",
+    "end": null,
+    "location": "Enhörningsvägen 33",
+    "description": "Arrangør: Sundsvall-Ortvikens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Enhörningsvägen 33",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027102",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Sundsvall-Ortvikens Bågskytteklubb",
+    "lat": 62.373181,
+    "lon": 17.348283,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8447@bueskydningdanmark.dk",
+    "title": "Kandidattræner Modul D – DIF Træner 2 (weekend 1 efterår)",
+    "start": "2027-10-30",
+    "end": "2027-10-31",
+    "location": "Brøndby Stadion 20, 2605 Brøndby",
+    "description": "Arrangør: DIF\nSted: Idrættens Hus\nAdresse: Brøndby Stadion 20, 2605 Brøndby\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/kandidattraener-modul-d-dif-traener-2-weekend-1-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 55.647327,
+    "lon": 12.417826,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-7214@bueskydningdanmark.dk",
+    "title": "Efterårs Stævne",
+    "start": "2027-10-31",
+    "end": null,
+    "location": "Willy Sørensens Plads 5, 7100 Vejle",
+    "description": "Arrangør: Vejle Bueskyttelaug\nSted: Willy Sørensens Plads 5, 7100 Vejle\nKategorier: Indendørsstævne, WA godkendt",
+    "url": "https://bueskydningdanmark.dk/kalender/efteraars-staevne-2/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Vejle Bueskyttelaug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne",
+      "wa-godkendt"
+    ],
+    "lat": 55.706549,
+    "lon": 9.518447,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027022@resultat.bagskytte.se",
+    "title": "Nils Holgersson Träffen - Skurups Bågskytteklubb",
+    "start": "2027-11-06",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skurups Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 25 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027022",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skurups Bågskytteklubb",
+    "lat": 55.481509,
+    "lon": 13.554477,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027103@resultat.bagskytte.se",
+    "title": "SOBK Hösten 2 - Sundsvall-Ortvikens Bågskytteklubb",
+    "start": "2027-11-10",
+    "end": null,
+    "location": "Enhörningsvägen 33",
+    "description": "Arrangør: Sundsvall-Ortvikens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Enhörningsvägen 33",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027103",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Sundsvall-Ortvikens Bågskytteklubb",
+    "lat": 62.373126,
+    "lon": 17.348297,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027011@resultat.bagskytte.se",
+    "title": "Hässleholms-Släppet - Hässleholms Bågskytteklubb",
+    "start": "2027-11-13",
+    "end": null,
+    "location": "Östra Hagagatan 2",
+    "description": "Arrangør: Hässleholms Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil\nSted: Östra Hagagatan 2",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027011",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Hässleholms Bågskytteklubb",
+    "lat": 56.155321,
+    "lon": 13.775998,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027112@resultat.bagskytte.se",
+    "title": "Novemberpilen - Timrå Allmänna Idrottsförening",
+    "start": "2027-11-20",
+    "end": null,
+    "location": "Sportvägen 2",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · SBF 12/18 60 pil\nSted: Sportvägen 2",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027112",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.505467,
+    "lon": 17.347981,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027111@resultat.bagskytte.se",
+    "title": "TAIF Hösten 2 - Timrå Allmänna Idrottsförening",
+    "start": "2027-11-24",
+    "end": null,
+    "location": "Gymnasievägen 10",
+    "description": "Arrangør: Timrå Allmänna Idrottsförening\nType: Tävling\nInfo: Nationell tävling · Nationell tävling - Ungdom · SBF 12/18 30 pil\nSted: Gymnasievägen 10",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027111",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Timrå Allmänna Idrottsförening",
+    "lat": 62.508076,
+    "lon": 17.347423,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-8451@bueskydningdanmark.dk",
+    "title": "Kandidattræner Modul D – DIF Træner 2 (weekend 2 efterår)",
+    "start": "2027-11-27",
+    "end": "2027-11-28",
+    "location": "Brøndby Stadion 20, 2605 Brøndby",
+    "description": "Arrangør: DIF\nSted: Idrættens Hus\nAdresse: Brøndby Stadion 20, 2605 Brøndby\nKategorier: Kursus",
+    "url": "https://bueskydningdanmark.dk/kalender/kandidattraener-modul-d-dif-traener-2-weekend-2-efteraar/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "DIF",
+    "dk_categories": [
+      "alle-staevner",
+      "kursus"
+    ],
+    "lat": 55.647327,
+    "lon": 12.417826,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2027104@resultat.bagskytte.se",
+    "title": "SOBK Hösten 3 - Sundsvall-Ortvikens Bågskytteklubb",
+    "start": "2027-12-01",
+    "end": null,
+    "location": "Enhörningsvägen 33",
+    "description": "Arrangør: Sundsvall-Ortvikens Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 30 pil\nSted: Enhörningsvägen 33",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027104",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Sundsvall-Ortvikens Bågskytteklubb",
+    "lat": 62.373151,
+    "lon": 17.348331,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027023@resultat.bagskytte.se",
+    "title": "Skurup Open - Skurups Bågskytteklubb",
+    "start": "2027-12-04",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Skurups Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling · SBF 12/18 60 pil",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027023",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Skurups Bågskytteklubb",
+    "lat": 55.481509,
+    "lon": 13.554477,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "inne",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2027041@resultat.bagskytte.se",
+    "title": "Christmas Open - Kristianstads Bågskytteklubb",
+    "start": "2027-12-18",
+    "end": null,
+    "location": "",
+    "description": "Arrangør: Kristianstads Bågskytteklubb\nType: Tävling\nInfo: Nationell tävling",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2027041",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Kristianstads Bågskytteklubb",
+    "lat": 56.0,
+    "lon": 14.15,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "dk-6504@bueskydningdanmark.dk",
+    "title": "Frederiksborgpokalen",
+    "start": "2028-02-06",
+    "end": null,
+    "location": "Carlsbergvej 13, 3400 Hillerød",
+    "description": "Arrangør: Hillerød Bueskyttealug\nSted: Hillerød Bueskyttelaug\nAdresse: Carlsbergvej 13, 3400 Hillerød\nKategorier: Indendørsstævne",
+    "url": "https://bueskydningdanmark.dk/kalender/frederiksborgpokalen-3/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Hillerød Bueskyttealug",
+    "dk_categories": [
+      "alle-staevner",
+      "indendoersstaevne"
+    ],
+    "lat": 55.928797,
+    "lon": 12.314458,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "inne"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "danmark",
+      "inne",
+      "norden"
+    ]
+  },
+  {
+    "uid": "dk-7933@bueskydningdanmark.dk",
+    "title": "3D Fæstningsstævne",
+    "start": "2028-06-10",
+    "end": null,
+    "location": "Kastellet Fredericia",
+    "description": "Arrangør: Trelde Næs Bueskydning\nSted: Kastellet Fredericia\nKategorier: 3D",
+    "url": "https://bueskydningdanmark.dk/kalender/3d-faestningsstaevne-5/",
+    "source": "Bueskydning Danmark",
+    "country": "DK",
+    "organizer": "Trelde Næs Bueskydning",
+    "dk_categories": [
+      "3d",
+      "alle-staevner"
+    ],
+    "lat": 55.559419,
+    "lon": 9.766122,
+    "geo_source": "nominatim",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "danmark",
+        "norden"
+      ]
+    },
+    "tags": [
+      "3d",
+      "danmark",
+      "norden"
+    ]
+  },
+  {
+    "uid": "se-2028001@resultat.bagskytte.se",
+    "title": "JSM-Ute - Lindome Bågskytteklubb",
+    "start": "2028-07-13",
+    "end": "2028-07-14",
+    "location": "Norra Hällesåkersvägen 60",
+    "description": "Arrangør: Lindome Bågskytteklubb\nType: Tävling\nInfo: Svenskt mästerskap · SBF 70/50\nSted: Norra Hällesåkersvägen 60",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2028001",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Lindome Bågskytteklubb",
+    "lat": 57.597714,
+    "lon": 12.113083,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2028002@resultat.bagskytte.se",
+    "title": "JSM ute Fält - Lindome Bågskytteklubb",
+    "start": "2028-07-15",
+    "end": null,
+    "location": "Norra Hällesåkersvägen 60",
+    "description": "Arrangør: Lindome Bågskytteklubb\nType: Tävling\nInfo: Svenskt mästerskap · Fält\nSted: Norra Hällesåkersvägen 60",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2028002",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Lindome Bågskytteklubb",
+    "lat": 57.597714,
+    "lon": 12.113169,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "felt"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "felt",
+      "norden",
+      "sverige"
+    ]
+  },
+  {
+    "uid": "se-2028003@resultat.bagskytte.se",
+    "title": "JSM 3D - Lindome Bågskytteklubb",
+    "start": "2028-07-16",
+    "end": null,
+    "location": "Norra Hällesåkersvägen 60",
+    "description": "Arrangør: Lindome Bågskytteklubb\nType: Tävling\nInfo: Svenskt mästerskap · 3D\nSted: Norra Hällesåkersvägen 60",
+    "url": "https://resultat.bagskytte.se/UpcomingEvents/Details/2028003",
+    "source": "Svenska Bågskytteförbundet",
+    "country": "SE",
+    "organizer": "Lindome Bågskytteklubb",
+    "lat": 57.597757,
+    "lon": 12.113063,
+    "geo_source": "bagskytte",
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [
+        "3d"
+      ],
+      "geography": [
+        "norden",
+        "sverige"
+      ]
+    },
+    "tags": [
+      "3d",
+      "norden",
+      "sverige"
+    ]
+  }
+]

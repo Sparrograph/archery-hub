@@ -3543,4 +3543,119 @@ a.score-chip:hover {
   background: var(--bg-input);
   border-color: var(--border);
   color: var(--muted);
+}/* Baltikum-merke og land/språk-knapper */
+.tier-badge.is-baltic {
+  background: rgba(26, 127, 138, 0.14);
+  border-color: rgba(26, 127, 138, 0.42);
+  color: var(--text);
+}
+
+.country-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+  width: 100%;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.country-filter-label,
+.country-filter-hint {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.country-filter-hint {
+  margin-left: auto;
+}
+
+.country-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.country-toggle-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.country-toggle-pill:hover {
+  opacity: 1;
+}
+
+.country-toggle-pill.is-active {
+  border-style: solid;
+  border-color: var(--cobalt-border);
+  background: var(--cobalt-soft);
+  color: var(--text);
+  opacity: 1;
+}
+
+.country-check {
+  font-size: 0.72rem;
+  color: var(--cobalt-bright);
+}
+
+.country-toggle-pill:not(.is-active) .country-check {
+  color: var(--muted);
+}
+
+.country-toggle-count {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.country-reset-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--cobalt-bright);
+  cursor: pointer;
+}
+
+.country-reset-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .country-filter-hint {
+    margin-left: 0;
+    width: 100%;
+  }
+}/* Svenske og danske stevnemerker */
+.events-control-group {
+  flex-wrap: wrap;
+}
+
+.badge-nordic-se {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+}
+
+.badge-nordic-dk {
+  background: rgba(168, 72, 72, 0.14);
+  border: 1px solid rgba(168, 72, 72, 0.42);
+  color: var(--text);
 }

@@ -374,19 +374,145 @@ def process_wa(session: requests.Session, cache: dict[str, dict[str, Any]]) -> N
 
     save_json_store(path, items, wrapper)
     print(f"World Archery: {matched}/{len(items)} geokodet ({missing} uten treff)")
+SE_CLUB_STOPWORDS = (
+    "bågskytteförening",
+    "bågskytteklubb",
+    "bågskyttarna",
+    "bågskyttar",
+    "bågskyttegille",
+    "bågskytte",
+    "idrottsförening",
+    "skytteförening",
+    "sportklubb",
+    "bk",
+    "bf",
+    "bsk",
+    "if",
+    "ik",
+    "sk",
+    "isf",
+    "aik",
+)
 
+
+def _in_country_bbox(lat: float, lon: float, country: str) -> bool:
+    if country == "SE":
+        return 54.8 <= lat <= 69.5 and 10.5 <= lon <= 24.5
+    if country == "DK":
+        return 54.4 <= lat <= 58.0 and 7.8 <= lon <= 15.5
+    return valid_coords(lat, lon)
+
+
+def _clean_se_club_place(organizer: str) -> str:
+    text = organizer.strip()
+    if not text:
+        return ""
+    for word in SE_CLUB_STOPWORDS:
+        text = re.sub(rf"\b{re.escape(word)}\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"[,:;()]+", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def build_nordic_queries(event: dict[str, Any]) -> list[str]:
+    country = str(event.get("country") or "").strip().upper()
+    location = str(event.get("location") or "").strip()
+    organizer = str(event.get("organizer") or "").strip()
+    queries: list[str] = []
+
+    def add(q: str) -> None:
+        q_clean = re.sub(r"\s+", " ", q).strip(" ,")
+        if q_clean and q_clean not in queries:
+            queries.append(q_clean)
+
+    if country == "DK":
+        if location:
+            add(f"{location}, Denmark")
+            # Hvis "Hvidkildevej 64, 2400 København NV" ikke treffer, prøv "2400 København NV, Denmark"
+            parts = [p.strip() for p in location.split(",") if p.strip()]
+            if len(parts) >= 2:
+                add(f"{parts[-1]}, Denmark")
+                city_only = re.sub(r"^\d{4}\s+", "", parts[-1]).strip()
+                if city_only:
+                    add(f"{city_only}, Denmark")
+        if organizer:
+            add(f"{organizer}, Denmark")
+    elif country == "SE":
+        place = _clean_se_club_place(organizer)
+        if location and place:
+            add(f"{location}, {place}, Sweden")
+        if location:
+            add(f"{location}, Sweden")
+        if place:
+            add(f"{place}, Sweden")
+
+    return queries
+
+
+def process_nordic(session: requests.Session, cache: dict[str, dict[str, Any]]) -> None:
+    path = DATA_DIR / "nordic_calendar.json"
+    items, wrapper = load_json_store(path)
+    if not items:
+        print("Fant ingen nordiske stevner i nordic_calendar.json.")
+        return
+
+    direct = 0
+    geocoded = 0
+    missing = 0
+
+    for event in items:
+        country = str(event.get("country") or "").strip().upper()
+        lat = event.get("lat")
+        lon = event.get("lon")
+        if lat is not None and lon is not None:
+            try:
+                if _in_country_bbox(float(lat), float(lon), country):
+                    direct += 1
+                    continue
+            except (TypeError, ValueError):
+                pass
+            event["lat"] = None
+            event["lon"] = None
+            event["geo_source"] = None
+
+        hit: tuple[float, float, str] | None = None
+        for q in build_nordic_queries(event):
+            res = cached_lookup(session, cache, q, prefer_norway=False)
+            if res and _in_country_bbox(res[0], res[1], country):
+                hit = res
+                break
+
+        if hit:
+            event["lat"], event["lon"], event["geo_source"] = hit
+            geocoded += 1
+        else:
+            event["lat"] = None
+            event["lon"] = None
+            event["geo_source"] = None
+            missing += 1
+
+    save_json_store(path, items, wrapper)
+    print(
+        f"Nordiske stevner: {len(items)} "
+        f"({direct} direkte/bevart, {geocoded} via Nominatim, {missing} uten treff)"
+    )
 
 def main() -> None:
     session = build_session()
     cache = load_cache()
     before_cache = len(cache)
 
-    print("=== Geokoding av stevner ===")
-    process_nbf(session, cache)
-    process_wa(session, cache)
-
-    save_cache(cache)
-    print(f"Cache lagret i {CACHE_PATH.name}: {len(cache)} oppslag (+{len(cache) - before_cache} nye)")
+    try:
+        print("=== Geokoding av stevner ===")
+        process_nbf(session, cache)
+        process_wa(session, cache)
+        process_nordic(session, cache)
+    finally:
+        save_cache(cache)
+        print(
+            f"Cache lagret i {CACHE_PATH.name}: {len(cache)} oppslag "
+            f"(+{len(cache) - before_cache} nye)"
+        )
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@
     calendar: "./data/nbf_calendar.json",
     wa: "./data/wa_competitions.json",
     records: "./data/nbf_records.json",
+    nordic: "./data/nordic_calendar.json",
   };
 
   const BOW_CATEGORIES = [
@@ -81,7 +82,7 @@
 
   const state = {
     activeTab: "media",
-    data: { media: [], calendar: [], wa: [], records: [] },
+    data: { media: [], calendar: [], wa: [], records: [], nordic: [] },
     loadErrors: { media: null, calendar: null, wa: null, records: null },
     filters: {
       search: "",
@@ -364,8 +365,17 @@
     const exportable = getFilteredItems().filter((ev) => parseDate(ev.start));
     if (exportable.length === 0) return;
 
-    const icsKey = state.eventSource === "wa" ? "wa" : "calendar";
-    const icsContent = buildIcsCalendar(exportable, icsKey);
+    const icsKey =
+    state.eventSource === "wa"
+      ? "wa"
+      : state.eventSource === "se"
+        ? "sverige"
+        : state.eventSource === "dk"
+          ? "danmark"
+          : state.eventSource === "nordic"
+            ? "norden"
+            : "calendar";
+  link.download = buildIcsFilename(state.eventSource === "all" ? "stevner" : icsKey);
     const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
 
@@ -641,7 +651,7 @@
     }
 
     const rawSrc = (params.get("src") || "").toLowerCase();
-    if (["all", "nbf", "wa"].includes(rawSrc)) {
+    if (["all","se","dk","nordic", "nbf", "wa"].includes(rawSrc)) {
       state.eventSource = rawSrc;
     }
 
@@ -989,7 +999,15 @@ const DISTANCE_RADII = [25, 50, 100, 150, 200, 300, 500];
   }
  // --- Filtrering og sortering ---
   function getEventMapKey(ev) {
-    const kind = ev._kind || (ev.source === "World Archery" ? "wa" : "nbf");
+    const kind =
+    ev._kind ||
+    (ev.source === "World Archery"
+      ? "wa"
+      : ev.country === "SE"
+        ? "se"
+        : ev.country === "DK"
+          ? "dk"
+          : "nbf");
     return `${kind}:${ev.uid || ev.id || ev.ID || `${ev.title}|${ev.start}`}`;
   }
 
@@ -1613,19 +1631,39 @@ if (tab === "media") {
         _kind: "nbf",
         _mapKey: getEventMapKey({ ...ev, _kind: "nbf" }),
       }));
-      const waItems = state.data.wa.map((ev) => ({
+      const nordicRaw = state.data.nordic || [];
+    const seItems = nordicRaw
+      .filter((ev) => String(ev.country || "").toUpperCase() === "SE")
+      .map((ev) => ({
         ...ev,
-        _kind: "wa",
-        _mapKey: getEventMapKey({ ...ev, _kind: "wa" }),
+        _kind: "se",
+        _mapKey: getEventMapKey({ ...ev, _kind: "se" }),
       }));
+    const dkItems = nordicRaw
+      .filter((ev) => String(ev.country || "").toUpperCase() === "DK")
+      .map((ev) => ({
+        ...ev,
+        _kind: "dk",
+        _mapKey: getEventMapKey({ ...ev, _kind: "dk" }),
+      }));
+    const waItems = state.data.wa.map((ev) => ({
+      ...ev,
+      _kind: "wa",
+      _mapKey: getEventMapKey({ ...ev, _kind: "wa" }),
+    }));
 
-      const pool =
-        state.eventSource === "nbf"
-          ? nbfItems
-          : state.eventSource === "wa"
-            ? waItems
-            : [...nbfItems, ...waItems];
-
+    const pool =
+      state.eventSource === "nbf"
+        ? nbfItems
+        : state.eventSource === "se"
+          ? seItems
+          : state.eventSource === "dk"
+            ? dkItems
+            : state.eventSource === "nordic"
+              ? [...seItems, ...dkItems]
+              : state.eventSource === "wa"
+                ? waItems
+                : [...nbfItems, ...seItems, ...dkItems, ...waItems];
       const periodTab = period === "next-90d" ? "wa" : "calendar";
       const items = [];
       for (const item of pool) {
@@ -1735,6 +1773,8 @@ if (tab === "media") {
     const rows = items
       .map((ev) => {
         const isWa = ev._kind === "wa" || ev.source === "World Archery";
+        const isSe = ev._kind === "se" || String(ev.country || "").toUpperCase() === "SE";
+        const isDk = ev._kind === "dk" || String(ev.country || "").toUpperCase() === "DK";
         const start = parseDate(ev.start);
         const end = parseDate(ev.end) || start;
         const isPast = end && end < today;
@@ -1758,17 +1798,27 @@ if (tab === "media") {
           (!isWa && String(ev.description || "").match(/^\s*sted\s*:\s*(.+)$/im)?.[1]?.trim()) ||
           "";
         const subtitleParts = [placeFallback, dateRange].filter(Boolean);
-        const linkText = isWa ? "WA-stevne →" : "Stevneside →";
-        const sourceBadge = isWa
-          ? '<span class="badge badge-status-active">World Archery</span>'
-          : '<span class="badge badge-bow">NBF</span>';
-          const distBadge = Number.isFinite(ev._distanceKm)
-          ? `<span class="badge badge-distance">${escapeHtml(formatKm(ev._distanceKm))}</span>`
-          : "";
+        const linkText = isWa
+        ? "WA-stevne →"
+        : isSe
+          ? "SBF-stevne →"
+          : isDk
+            ? "BDK-stevne →"
+            : "Stevneside →";
+      const sourceBadge = isWa
+        ? '<span class="badge badge-status-active">World Archery</span>'
+        : isSe
+          ? '<span class="badge badge-nordic-se">Sverige · SBF</span>'
+          : isDk
+            ? '<span class="badge badge-nordic-dk">Danmark · BDK</span>'
+            : '<span class="badge badge-bow">NBF</span>';
+      const distBadge = Number.isFinite(Number(ev._distanceKm))
+        ? `<span class="badge badge-distance">${escapeHtml(formatKm(ev._distanceKm))}</span>`
+        : "";
 
         return `
           <article
-            class="event-row ${isWa ? "is-wa" : ""} ${isPast ? "is-past" : ""} ${compact ? "is-compact" : ""} ${isSelected ? "is-selected" : ""}"
+            class="event-row ${isWa ? "is-wa" : ""} ${isSe ? "is-se" : ""} ${isDk ? "is-dk" : ""} ${isPast ? "is-past" : ""} ${compact ? "is-compact" : ""} ${isSelected ? "is-selected" : ""}"
             data-event-key="${escapeHtml(mapKey)}"
           >
             <div class="event-date-box">
@@ -2320,15 +2370,16 @@ function parseNumericScore(val) {
   }
 
   function syncMergedCounts() {
-    const nbfLen = state.data.calendar.length;
-    const waLen = state.data.wa.length;
-    const cleanMediaLen = getCleanMedia().length;
-    const elEv = document.getElementById("count-events");
-    const elFm = document.getElementById("footer-count-media");
-    const elFr = document.getElementById("footer-count-records");
-    const elCal = document.getElementById("count-calendar");
-    const elWa = document.getElementById("count-wa");
-    if (elEv) elEv.textContent = String(nbfLen + waLen);
+  const nbfLen = state.data.calendar.length;
+  const nordicLen = (state.data.nordic || []).length;
+  const waLen = state.data.wa.length;
+  const cleanMediaLen = getCleanMedia().length;
+  const elEv = document.getElementById("count-events");
+  const elFm = document.getElementById("footer-count-media");
+  const elFr = document.getElementById("footer-count-records");
+  const elCal = document.getElementById("count-calendar");
+  const elWa = document.getElementById("count-wa");
+    if (elEv) elEv.textContent = String(nbfLen + nordicLen + waLen);
     if (elFm) elFm.textContent = String(cleanMediaLen);
     if (elFr) elFr.textContent = String(state.data.records.length);
     if (elCal) elCal.textContent = String(nbfLen);
@@ -2439,10 +2490,12 @@ function parseNumericScore(val) {
       <div class="events-shell" data-view="${view}">
         <div class="events-controls-bar">
           <div class="events-control-group" role="group" aria-label="Filtrer stevnekilde">
-            <button type="button" class="map-pill event-source-pill ${state.eventSource === "nbf" ? "active" : ""}" data-event-source="nbf">Norge (NBF)</button>
-            <button type="button" class="map-pill event-source-pill ${state.eventSource === "wa" ? "active" : ""}" data-event-source="wa">Internasjonalt (WA)</button>
-            <button type="button" class="map-pill event-source-pill ${state.eventSource === "all" ? "active" : ""}" data-event-source="all">Alle</button>
-          </div>
+          <button type="button" class="map-pill event-source-pill ${state.eventSource === "nbf" ? "active" : ""}" data-event-source="nbf">Norge (NBF)</button>
+          <button type="button" class="map-pill event-source-pill ${state.eventSource === "se" ? "active" : ""}" data-event-source="se">Sverige</button>
+          <button type="button" class="map-pill event-source-pill ${state.eventSource === "dk" ? "active" : ""}" data-event-source="dk">Danmark</button>
+          <button type="button" class="map-pill event-source-pill ${state.eventSource === "wa" ? "active" : ""}" data-event-source="wa">Internasjonalt (WA)</button>
+          <button type="button" class="map-pill event-source-pill ${state.eventSource === "all" ? "active" : ""}" data-event-source="all">Alle</button>
+        </div>
           <div class="events-view-switch" role="group" aria-label="Velg stevnevisning">
             <button type="button" class="view-btn event-view-pill ${view === "list" ? "active" : ""}" data-event-view="list">Liste</button>
             <button type="button" class="view-btn event-view-pill ${view === "map" ? "active" : ""}" data-event-view="map">Kart</button>
@@ -2515,7 +2568,7 @@ function parseNumericScore(val) {
   }
   function renderEventsTab({ fitMap = false } = {}) {
     const view = state.eventView;
-    const totalEvents = state.data.calendar.length + state.data.wa.length;
+    const totalEvents = state.data.calendar.length + (state.data.nordic || []).length + state.data.wa.length;
     const filtered = getFilteredItems();
     const visible = filtered.slice(0, state.visibleCount);
     const exportableCount = filtered.filter((ev) => parseDate(ev.start)).length;
@@ -2531,15 +2584,17 @@ function parseNumericScore(val) {
     elReset.hidden = !hasCustomFilter;
 
     const nbfHits = filtered.filter((e) => e._kind === "nbf").length;
-    const waHits = filtered.filter((e) => e._kind === "wa").length;
-    const radiusSuffix = state.distance.active
-      ? ` innen ${state.distance.radiusKm} km`
-      : "";
+  const seHits = filtered.filter((e) => e._kind === "se").length;
+  const dkHits = filtered.filter((e) => e._kind === "dk").length;
+  const waHits = filtered.filter((e) => e._kind === "wa").length;
+  const radiusSuffix = state.distance.active
+    ? ` innen ${state.distance.radiusKm} km`
+    : "";
 
-    if (view === "map") {
-    elSummary.textContent = `Viser ${filtered.length} stevner${radiusSuffix} på kartet (${nbfHits} i Norge · ${waHits} internasjonalt)`;
+  if (view === "map") {
+    elSummary.textContent = `Viser ${filtered.length} stevner${radiusSuffix} på kartet (${nbfHits} NO · ${seHits} SE · ${dkHits} DK · ${waHits} WA)`;
   } else {
-    elSummary.textContent = `Viser ${visible.length} av ${filtered.length} stevner${radiusSuffix} (${nbfHits} i Norge · ${waHits} internasjonalt)`;
+    elSummary.textContent = `Viser ${visible.length} av ${filtered.length} stevner${radiusSuffix} (${nbfHits} NO · ${seHits} SE · ${dkHits} DK · ${waHits} WA)`;
   }
 
     const existingShell = elContent.querySelector(".events-shell");

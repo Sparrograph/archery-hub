@@ -1,4 +1,32 @@
 {
+  "intl:5250 odense sv, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "5250 Odense SV, Denmark",
+    "updated_at": "2027-01-02T16:50:43Z"
+  },
+  "intl:6600 vejem, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "6600 Vejem, Denmark",
+    "updated_at": "2027-01-02T16:51:18Z"
+  },
+  "intl:7500 holstebro, denmark": {
+    "lat": 56.361042,
+    "lon": 8.629949,
+    "source": "nominatim",
+    "query": "7500 Holstebro, Denmark",
+    "updated_at": "2027-01-02T16:51:02Z"
+  },
+  "intl:aarhus, denmark": {
+    "lat": 56.149628,
+    "lon": 10.213405,
+    "source": "nominatim",
+    "query": "Aarhus, Denmark",
+    "updated_at": "2027-01-02T16:51:31Z"
+  },
   "intl:ajdovščina, slovenia": {
     "lat": 45.912196,
     "lon": 13.876009,
@@ -6,12 +34,103 @@
     "query": "Ajdovščina, Slovenia",
     "updated_at": "2027-01-02T14:26:05Z"
   },
+  "intl:antalya, denmark": {
+    "lat": 36.874761,
+    "lon": 30.711354,
+    "source": "nominatim",
+    "query": "Antalya, Denmark",
+    "updated_at": "2027-01-02T16:50:57Z"
+  },
+  "intl:avesta, sweden": {
+    "lat": 60.216667,
+    "lon": 16.333333,
+    "source": "nominatim",
+    "query": "Avesta, Sweden",
+    "updated_at": "2027-01-02T16:50:41Z"
+  },
+  "intl:baunevej 11, 8464 galten, denmark": {
+    "lat": 56.153762,
+    "lon": 9.93493,
+    "source": "nominatim",
+    "query": "Baunevej 11, 8464 Galten, Denmark",
+    "updated_at": "2027-01-02T16:50:50Z"
+  },
+  "intl:bjäre bågskyttesällskap, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Bjäre Bågskyttesällskap, Sweden",
+    "updated_at": "2027-01-02T16:51:26Z"
+  },
+  "intl:bollnäs, sweden": {
+    "lat": 61.351301,
+    "lon": 16.397201,
+    "source": "nominatim",
+    "query": "Bollnäs, Sweden",
+    "updated_at": "2027-01-02T16:50:50Z"
+  },
+  "intl:broby bueskytte klub, denmark": {
+    "lat": 55.254562,
+    "lon": 10.233176,
+    "source": "nominatim",
+    "query": "Broby Bueskytte Klub, Denmark",
+    "updated_at": "2027-01-02T16:50:59Z"
+  },
+  "intl:brøndby stadion 20, 2605 brøndby, denmark": {
+    "lat": 55.647327,
+    "lon": 12.417826,
+    "source": "nominatim",
+    "query": "Brøndby Stadion 20, 2605 Brøndby, Denmark",
+    "updated_at": "2027-01-02T16:51:10Z"
+  },
+  "intl:bueklubben.dk – sydfyn, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Bueklubben.dk – Sydfyn, Denmark",
+    "updated_at": "2027-01-02T16:51:07Z"
+  },
+  "intl:bågskytteklubben bågspännarna, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Bågskytteklubben Bågspännarna, Sweden",
+    "updated_at": "2027-01-02T16:51:23Z"
+  },
+  "intl:bågskytteklubben vaggeryd, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Bågskytteklubben Vaggeryd, Sweden",
+    "updated_at": "2027-01-02T16:51:14Z"
+  },
   "intl:carlsbergvej 13, 3400 hillerød, denmark": {
     "lat": 55.928797,
     "lon": 12.314458,
     "source": "nominatim",
     "query": "Carlsbergvej 13, 3400 Hillerød, Denmark",
     "updated_at": "2026-12-31T00:12:12Z"
+  },
+  "intl:englandsdalsvägen 157, bjäre bågskyttesällskap, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Englandsdalsvägen 157, Bjäre Bågskyttesällskap, Sweden",
+    "updated_at": "2027-01-02T16:51:33Z"
+  },
+  "intl:englandsdalsvägen 157, sweden": {
+    "lat": 56.447501,
+    "lon": 12.766963,
+    "source": "nominatim",
+    "query": "Englandsdalsvägen 157, Sweden",
+    "updated_at": "2027-01-02T16:51:34Z"
+  },
+  "intl:esbjerg archery, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Esbjerg Archery, Denmark",
+    "updated_at": "2027-01-02T16:50:56Z"
   },
   "intl:gallarate (va) - palestra comunale": {
     "lat": 45.671335,
@@ -34,6 +153,13 @@
     "query": "Gallarate (VA), Italy",
     "updated_at": "2026-12-31T00:12:14Z"
   },
+  "intl:gestenvej 41a, 6600 vejem, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Gestenvej 41a, 6600 Vejem, Denmark",
+    "updated_at": "2027-01-02T16:51:17Z"
+  },
   "intl:great britain": {
     "lat": 54.315159,
     "lon": -1.918153,
@@ -48,6 +174,20 @@
     "query": "Gurugram, India",
     "updated_at": "2026-12-31T00:12:15Z"
   },
+  "intl:gävle, sweden": {
+    "lat": 60.675013,
+    "lon": 17.146702,
+    "source": "nominatim",
+    "query": "Gävle, Sweden",
+    "updated_at": "2027-01-02T16:51:25Z"
+  },
+  "intl:haderslevvej 462, 6200 aabenraa, denmark": {
+    "lat": 55.10983,
+    "lon": 9.440725,
+    "source": "nominatim",
+    "query": "Haderslevvej 462, 6200 Aabenraa, Denmark",
+    "updated_at": "2027-01-02T16:51:13Z"
+  },
   "intl:hillingdon archery club, uxbridge": {
     "lat": null,
     "lon": null,
@@ -61,6 +201,69 @@
     "source": "miss",
     "query": "Hillingdon Archery Club, Uxbridge, Great Britain",
     "updated_at": "2026-12-31T00:12:20Z"
+  },
+  "intl:hinnum hut, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Hinnum Hut, Denmark",
+    "updated_at": "2027-01-02T16:51:04Z"
+  },
+  "intl:huskvarna, sweden": {
+    "lat": 57.79187,
+    "lon": 14.273926,
+    "source": "nominatim",
+    "query": "Huskvarna, Sweden",
+    "updated_at": "2027-01-02T16:51:15Z"
+  },
+  "intl:hvidkildevej 64, 2400 københavn nv, denmark": {
+    "lat": 55.699834,
+    "lon": 12.515352,
+    "source": "nominatim",
+    "query": "Hvidkildevej 64, 2400 København NV, Denmark",
+    "updated_at": "2027-01-02T16:50:38Z"
+  },
+  "intl:idrottsklubben österviking, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Idrottsklubben Österviking, Sweden",
+    "updated_at": "2027-01-02T16:51:32Z"
+  },
+  "intl:istanbul, denmark": {
+    "lat": 55.683955,
+    "lon": 12.569284,
+    "source": "nominatim",
+    "query": "Istanbul, Denmark",
+    "updated_at": "2027-01-02T16:51:30Z"
+  },
+  "intl:janesvej 2, 8220 brabrand, denmark": {
+    "lat": 56.16677,
+    "lon": 10.137611,
+    "source": "nominatim",
+    "query": "Janesvej 2, 8220 Brabrand, Denmark",
+    "updated_at": "2027-01-02T16:50:45Z"
+  },
+  "intl:kastellet fredericia, denmark": {
+    "lat": 55.559419,
+    "lon": 9.766122,
+    "source": "nominatim",
+    "query": "Kastellet Fredericia, Denmark",
+    "updated_at": "2027-01-02T16:51:28Z"
+  },
+  "intl:kristianstads, sweden": {
+    "lat": 56.0,
+    "lon": 14.15,
+    "source": "nominatim",
+    "query": "Kristianstads, Sweden",
+    "updated_at": "2027-01-02T16:50:54Z"
+  },
+  "intl:landbrugsvej 65, 5260 odense, denmark": {
+    "lat": 55.365613,
+    "lon": 10.395099,
+    "source": "nominatim",
+    "query": "Landbrugsvej 65, 5260 Odense, Denmark",
+    "updated_at": "2027-01-02T16:51:08Z"
   },
   "intl:lausanne, switzerland": {
     "lat": 46.521827,
@@ -83,12 +286,47 @@
     "query": "Los Angeles, CA, United States of America",
     "updated_at": "2026-12-31T00:12:09Z"
   },
+  "intl:lundtoftevej 53, 2800 kongens lyngby, denmark": {
+    "lat": 55.781126,
+    "lon": 12.50853,
+    "source": "nominatim",
+    "query": "Lundtoftevej 53, 2800 Kongens Lyngby, Denmark",
+    "updated_at": "2027-01-02T16:50:47Z"
+  },
   "intl:meolo (ve), italy": {
     "lat": 45.608577,
     "lon": 12.462592,
     "source": "nominatim",
     "query": "Meolo (VE), Italy",
     "updated_at": "2026-12-31T00:12:26Z"
+  },
+  "intl:milnersvej 39, 3400 hillerød, denmark": {
+    "lat": 55.921276,
+    "lon": 12.299781,
+    "source": "nominatim",
+    "query": "Milnersvej 39, 3400 Hillerød, Denmark",
+    "updated_at": "2027-01-02T16:51:38Z"
+  },
+  "intl:mjölby bågskyttesällskap, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Mjölby Bågskyttesällskap, Sweden",
+    "updated_at": "2027-01-02T16:50:55Z"
+  },
+  "intl:mokrice catez, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Mokrice Catez, Denmark",
+    "updated_at": "2027-01-02T16:51:41Z"
+  },
+  "intl:mozartvej 5, 7500 holstebro, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Mozartvej 5, 7500 Holstebro, Denmark",
+    "updated_at": "2027-01-02T16:51:01Z"
   },
   "intl:north carolina, united states of america": {
     "lat": 35.672964,
@@ -97,12 +335,26 @@
     "query": "North Carolina, United States of America",
     "updated_at": "2026-12-31T00:12:07Z"
   },
+  "intl:odense sv, denmark": {
+    "lat": 55.362103,
+    "lon": 10.338619,
+    "source": "nominatim",
+    "query": "Odense SV, Denmark",
+    "updated_at": "2027-01-02T16:50:44Z"
+  },
   "intl:parc des sports de treichville, cote d ivoire": {
     "lat": 5.296954,
     "lon": -4.007103,
     "source": "nominatim",
     "query": "Parc des Sports de Treichville, Cote d Ivoire",
     "updated_at": "2026-12-31T00:12:17Z"
+  },
+  "intl:parkvej 78, 2630 taastrup, denmark": {
+    "lat": 55.651579,
+    "lon": 12.317386,
+    "source": "nominatim",
+    "query": "Parkvej 78, 2630 Taastrup, Denmark",
+    "updated_at": "2027-01-02T16:50:39Z"
   },
   "intl:postojna, slovenia": {
     "lat": 45.787273,
@@ -111,6 +363,41 @@
     "query": "Postojna, Slovenia",
     "updated_at": "2027-01-02T14:26:04Z"
   },
+  "intl:ridhusvägen 7, hässleholms, sweden": {
+    "lat": 56.142755,
+    "lon": 13.776419,
+    "source": "nominatim",
+    "query": "Ridhusvägen 7, Hässleholms, Sweden",
+    "updated_at": "2027-01-02T16:51:39Z"
+  },
+  "intl:ringstedvej 20, 4180 sorø, denmark": {
+    "lat": 55.439424,
+    "lon": 11.563595,
+    "source": "nominatim",
+    "query": "Ringstedvej 20, 4180 Sorø, Denmark",
+    "updated_at": "2027-01-02T16:51:22Z"
+  },
+  "intl:ringstedvej 20, sorø, denmark": {
+    "lat": 55.439424,
+    "lon": 11.563595,
+    "source": "nominatim",
+    "query": "Ringstedvej 20, Sorø, Denmark",
+    "updated_at": "2027-01-02T16:50:52Z"
+  },
+  "intl:ringstedvej 79, 4180 sorø, denmark": {
+    "lat": 55.443687,
+    "lon": 11.591685,
+    "source": "nominatim",
+    "query": "Ringstedvej 79, 4180 Sorø, Denmark",
+    "updated_at": "2027-01-02T16:51:42Z"
+  },
+  "intl:schilpario, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Schilpario, Denmark",
+    "updated_at": "2027-01-02T16:51:40Z"
+  },
   "intl:sion, switzerland": {
     "lat": 46.231175,
     "lon": 7.358879,
@@ -118,12 +405,138 @@
     "query": "Sion, Switzerland",
     "updated_at": "2026-12-31T00:12:10Z"
   },
+  "intl:skogssjön, mjölby bågskyttesällskap, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Skogssjön, Mjölby Bågskyttesällskap, Sweden",
+    "updated_at": "2027-01-02T16:51:36Z"
+  },
+  "intl:skogssjön, sweden": {
+    "lat": 57.321914,
+    "lon": 13.368187,
+    "source": "nominatim",
+    "query": "Skogssjön, Sweden",
+    "updated_at": "2027-01-02T16:51:37Z"
+  },
+  "intl:skurups, sweden": {
+    "lat": 55.481509,
+    "lon": 13.554477,
+    "source": "nominatim",
+    "query": "Skurups, Sweden",
+    "updated_at": "2027-01-02T16:51:05Z"
+  },
+  "intl:skövde, sweden": {
+    "lat": 58.389633,
+    "lon": 13.845634,
+    "source": "nominatim",
+    "query": "Skövde, Sweden",
+    "updated_at": "2027-01-02T16:51:03Z"
+  },
+  "intl:stockholms bågskjutningsklubb, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Stockholms Bågskjutningsklubb, Sweden",
+    "updated_at": "2027-01-02T16:51:21Z"
+  },
+  "intl:sædekildegaårdsvej 4, 5250 odense sv, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Sædekildegaårdsvej 4, 5250 Odense SV, Denmark",
+    "updated_at": "2027-01-02T16:50:42Z"
+  },
+  "intl:södertälje, sweden": {
+    "lat": 59.196429,
+    "lon": 17.627166,
+    "source": "nominatim",
+    "query": "Södertälje, Sweden",
+    "updated_at": "2027-01-02T16:50:36Z"
+  },
+  "intl:sønderhedevej 25, 6710 esbjerg, denmark": {
+    "lat": 55.56344,
+    "lon": 8.346914,
+    "source": "nominatim",
+    "query": "Sønderhedevej 25, 6710 Esbjerg, Denmark",
+    "updated_at": "2027-01-02T16:51:11Z"
+  },
+  "intl:sønderhedevej 6, 7200 grindsted, denmark": {
+    "lat": 55.770848,
+    "lon": 8.904707,
+    "source": "nominatim",
+    "query": "Sønderhedevej 6, 7200 Grindsted, Denmark",
+    "updated_at": "2027-01-02T16:51:27Z"
+  },
   "intl:tasmania, australia": {
     "lat": -42.035067,
     "lon": 146.636689,
     "source": "nominatim",
     "query": "Tasmania, Australia",
     "updated_at": "2026-12-31T00:12:14Z"
+  },
+  "intl:tb3d, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "TB3D, Denmark",
+    "updated_at": "2027-01-02T16:51:16Z"
+  },
+  "intl:tibro bågskyttesällskap, sweden": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Tibro Bågskyttesällskap, Sweden",
+    "updated_at": "2027-01-02T16:50:37Z"
+  },
+  "intl:trelleborgs, sweden": {
+    "lat": 55.383333,
+    "lon": 13.15,
+    "source": "nominatim",
+    "query": "Trelleborgs, Sweden",
+    "updated_at": "2027-01-02T16:50:46Z"
+  },
+  "intl:vangeboled 9, 2840 holte, denmark": {
+    "lat": 55.808484,
+    "lon": 12.511326,
+    "source": "nominatim",
+    "query": "Vangeboled 9, 2840 Holte, Denmark",
+    "updated_at": "2027-01-02T16:51:09Z"
+  },
+  "intl:vejem, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Vejem, Denmark",
+    "updated_at": "2027-01-02T16:51:19Z"
+  },
+  "intl:vejen bueskytteforening, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "Vejen Bueskytteforening, Denmark",
+    "updated_at": "2027-01-02T16:51:21Z"
+  },
+  "intl:vejlby centervej 53, 8240 aarhus, denmark": {
+    "lat": 56.192595,
+    "lon": 10.206249,
+    "source": "nominatim",
+    "query": "Vejlby Centervej 53, 8240 Aarhus, Denmark",
+    "updated_at": "2027-01-02T16:51:06Z"
+  },
+  "intl:verningevej 11, 5672 broby, denmark": {
+    "lat": 55.255116,
+    "lon": 10.238654,
+    "source": "nominatim",
+    "query": "Verningevej 11, 5672 Broby, Denmark",
+    "updated_at": "2027-01-02T16:50:53Z"
+  },
+  "intl:vordingborg, denmark": {
+    "lat": 55.010252,
+    "lon": 11.909748,
+    "source": "nominatim",
+    "query": "Vordingborg, Denmark",
+    "updated_at": "2027-01-02T16:51:29Z"
   },
   "intl:vrhnika, slovenia": {
     "lat": 45.947555,
@@ -146,11 +559,32 @@
     "query": "Willy Sørensens Pl. 5, 7100 Vejle, Denmark",
     "updated_at": "2026-12-31T00:12:23Z"
   },
+  "intl:willy sørensens plads 5, 7100 vejle, denmark": {
+    "lat": 55.706549,
+    "lon": 9.518447,
+    "source": "nominatim",
+    "query": "Willy Sørensens Plads 5, 7100 Vejle, Denmark",
+    "updated_at": "2027-01-02T16:51:43Z"
+  },
+  "intl:world archery europe, denmark": {
+    "lat": null,
+    "lon": null,
+    "source": "miss",
+    "query": "World Archery Europe, Denmark",
+    "updated_at": "2027-01-02T16:50:58Z"
+  },
   "intl:yverdon-les-bains, switzerland": {
     "lat": 46.778571,
     "lon": 6.640916,
     "source": "nominatim",
     "query": "Yverdon-les-Bains, Switzerland",
     "updated_at": "2026-12-31T00:12:11Z"
+  },
+  "intl:östersunds, sweden": {
+    "lat": 63.25,
+    "lon": 14.916667,
+    "source": "nominatim",
+    "query": "Östersunds, Sweden",
+    "updated_at": "2027-01-02T16:50:49Z"
   }
 }
