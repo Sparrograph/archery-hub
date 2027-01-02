@@ -97,7 +97,9 @@
     mediaType: "article", // "article" | "all" (60/40) | "video"
   eventView: window.innerWidth >= 1024 ? "split" : "list", // "list" | "map" | "split"
   selectedEventKey: null,
-  recordsMode: "records", // "records" | "nbf-ranking" | "wa-ranking"
+  recordsMode: "records",
+  recordSort: { key: "date", dir: "desc" }, // "date" | "category" | "round" | "score" | "archer" | "status"
+  //  // "records" | "nbf-ranking" | "wa-ranking"
   distance: {
       active: false,
       lat: null,
@@ -665,7 +667,7 @@
     const elGroups = document.getElementById("filter-groups");
     const elToggle = document.getElementById("toggle-filters");
     if (elGroups && elToggle) {
-      const shouldCollapse = state.activeTab === "media";
+      const shouldCollapse = state.activeTab === "media" || state.activeTab === "records";
       elGroups.classList.toggle("is-collapsed", shouldCollapse);
       elToggle.setAttribute("aria-expanded", String(!shouldCollapse));
     }
@@ -1784,6 +1786,21 @@ const EUROPE_COUNTRY_RE =
     elRecordBanner.hidden = false;
   }
   function renderRecords(items) {
+    const sortTh = (key, label) => {
+      const active = state.recordSort.key === key;
+      const dir = active ? state.recordSort.dir : "";
+      const arrow = active ? (dir === "asc" ? "▲" : "▼") : "⇅";
+      const ariaSort = active ? (dir === "asc" ? "ascending" : "descending") : "none";
+      return `
+        <th aria-sort="${ariaSort}">
+          <button type="button" class="sort-th-btn${active ? " is-active" : ""}" data-record-sort="${key}">
+            <span>${label}</span>
+            <span class="sort-arrow" aria-hidden="true">${arrow}</span>
+          </button>
+        </th>
+      `;
+    };
+
     const rows = items
       .map((rec) => {
         const isHistorical = rec.status === "historical";
@@ -1817,12 +1834,12 @@ const EUROPE_COUNTRY_RE =
         <table class="records-table">
           <thead>
             <tr>
-              <th>Divisjon / Klasse</th>
-              <th>Runde</th>
-              <th>Poeng</th>
-              <th>Skytter &amp; Klubb</th>
-              <th>Dato</th>
-              <th>Status</th>
+              ${sortTh("category", "Divisjon / Klasse")}
+              ${sortTh("round", "Runde")}
+              ${sortTh("score", "Poeng")}
+              ${sortTh("archer", "Skytter &amp; Klubb")}
+              ${sortTh("date", "Dato")}
+              ${sortTh("status", "Status")}
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -1830,7 +1847,49 @@ const EUROPE_COUNTRY_RE =
       </div>
     `;
   }
+function parseNumericScore(val) {
+    const m = String(val ?? "").replace(",", ".").match(/-?\d+(\.\d+)?/);
+    return m ? Number(m[0]) : -Infinity;
+  }
 
+  function compareRecords(a, b) {
+    const { key, dir } = state.recordSort || { key: "date", dir: "desc" };
+    const mul = dir === "asc" ? 1 : -1;
+
+    let cmp = 0;
+    if (key === "date") {
+      const da = parseDate(a.record_date)?.getTime() || 0;
+      const db = parseDate(b.record_date)?.getTime() || 0;
+      cmp = da - db;
+    } else if (key === "score") {
+      cmp = parseNumericScore(a.score) - parseNumericScore(b.score);
+    } else if (key === "category") {
+      const ca = [a.division, a.class_name].filter(Boolean).join(" / ");
+      const cb = [b.division, b.class_name].filter(Boolean).join(" / ");
+      cmp = ca.localeCompare(cb, "nb", { numeric: true, sensitivity: "base" });
+    } else if (key === "round") {
+      cmp = String(a.round || "").localeCompare(String(b.round || ""), "nb", {
+        numeric: true,
+        sensitivity: "base",
+      });
+    } else if (key === "archer") {
+      const aa = [a.archer, a.club].filter(Boolean).join(" ");
+      const ab = [b.archer, b.club].filter(Boolean).join(" ");
+      cmp = aa.localeCompare(ab, "nb", { numeric: true, sensitivity: "base" });
+    } else if (key === "status") {
+      const sa = a.status === "historical" ? 1 : 0;
+      const sb = b.status === "historical" ? 1 : 0;
+      cmp = sa - sb;
+    }
+
+    if (cmp !== 0) return cmp * mul;
+
+    // Sekundærsortering: nyeste dato først, deretter høyeste poengsum
+    const da = parseDate(a.record_date)?.getTime() || 0;
+    const db = parseDate(b.record_date)?.getTime() || 0;
+    if (db !== da) return db - da;
+    return parseNumericScore(b.score) - parseNumericScore(a.score);
+  }
   // --- Statistikk-oversikt ---
   function countCategory(items, field, key) {
     if (key === "__none__") {
@@ -2243,10 +2302,8 @@ const EUROPE_COUNTRY_RE =
     const totalEvents = state.data.calendar.length + state.data.wa.length;
     const filtered = getFilteredItems();
     const visible = filtered.slice(0, state.visibleCount);
-
     const exportableCount = filtered.filter((ev) => parseDate(ev.start)).length;
     updateExportButton(exportableCount);
-
     const hasCustomFilter =
       state.filters.search !== "" ||
       state.filters.bow !== "" ||
@@ -2392,6 +2449,9 @@ function render(options = {}) {
 
     const totalInTab = state.data[tab].length;
     const filtered = getFilteredItems();
+    if (tab === "records") {
+      filtered.sort(compareRecords);
+    }
     const visible = filtered.slice(0, state.visibleCount);
 
     updateExportButton(0);
@@ -2526,7 +2586,7 @@ function render(options = {}) {
     const elFilterGroups = document.getElementById("filter-groups");
     const elToggleFilters = document.getElementById("toggle-filters");
     if (elFilterGroups && elToggleFilters) {
-      const shouldCollapse = resolvedTab === "media";
+      const shouldCollapse = !preset && (nextTab === "media" || nextTab === "records");
       elFilterGroups.classList.toggle("is-collapsed", shouldCollapse);
       elToggleFilters.setAttribute("aria-expanded", String(!shouldCollapse));
     }
@@ -2909,10 +2969,37 @@ if (elNextStrip) {
 
       if (event.target.closest("[data-jump-records]")) {
         state.recordsMode = "records";
+        state.recordSort = { key: "date", dir: "desc" };
         switchToTab("records");
       }
     });
   }
+
+  elContent.addEventListener("click", (event) => {
+    const sortBtn = event.target.closest("[data-record-sort]");
+    if (!sortBtn) return;
+    const key = sortBtn.dataset.recordSort;
+    if (!key) return;
+
+    if (state.recordSort.key === key) {
+      state.recordSort.dir = state.recordSort.dir === "asc" ? "desc" : "asc";
+    } else {
+      const defaultDesc = key === "date" || key === "score";
+      state.recordSort = { key, dir: defaultDesc ? "desc" : "asc" };
+    }
+    state.visibleCount = PAGE_SIZE;
+    render();
+    const rankSortBtn = event.target.closest("[data-ranking-sort]");
+    if (rankSortBtn && window.ArcheryRankings) {
+      window.ArcheryRankings.toggleSort(
+        rankSortBtn.dataset.rankingMode,
+        rankSortBtn.dataset.rankingSort
+      );
+      state.visibleCount = PAGE_SIZE;
+      render();
+      return;
+    }
+  });
   const elPresetApply = document.getElementById("preset-apply");
   if (elPresetApply) {
     elPresetApply.addEventListener("click", applyUserPreset);

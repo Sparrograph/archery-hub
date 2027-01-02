@@ -14,6 +14,8 @@
     nbfRound: "",
     waNoc: "",
     waNorOnly: false,
+    nbfSort: { key: "rank", dir: "asc" },
+    waSort: { key: "rank", dir: "asc" },
   };
 
   function escapeHtml(str) {
@@ -116,7 +118,7 @@
         if (!hay.includes(q)) return false;
       }
       return true;
-    });
+    }).sort(compareNbf);
   }
 
   function getFilteredWa(filters) {
@@ -132,7 +134,7 @@
         if (!hay.includes(q)) return false;
       }
       return true;
-    });
+    }).sort(compareWa);
   }
 
   function renderRankBadge(rank) {
@@ -146,11 +148,126 @@
     if (delta < 0) return `<span class="rank-delta is-down" title="Ned ${Math.abs(delta)} fra #${rankOld}">▼ ${Math.abs(delta)}</span>`;
     return '<span class="rank-delta is-flat" title="Uendret">–</span>';
   }
+  function parseNum(val) {
+    if (val === null || val === undefined || val === "") return NaN;
+    const m = String(val).replace(",", ".").match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : NaN;
+  }
 
+  function compareNullableNumber(a, b, dir) {
+    const aOk = Number.isFinite(a);
+    const bOk = Number.isFinite(b);
+    if (!aOk && !bOk) return 0;
+    if (!aOk) return 1;
+    if (!bOk) return -1;
+    return dir === "asc" ? a - b : b - a;
+  }
+
+  function compareStr(a, b, dir) {
+    const cmp = String(a || "").localeCompare(String(b || ""), "nb", {
+      numeric: true,
+      sensitivity: "base",
+    });
+    return dir === "asc" ? cmp : -cmp;
+  }
+
+  function compareNbf(a, b) {
+    const { key, dir } = store.nbfSort;
+    let cmp = 0;
+
+    if (key === "rank") {
+      cmp = compareNullableNumber(parseNum(a.rank), parseNum(b.rank), dir);
+    } else if (key === "archer") {
+      cmp = compareStr(a.archer, b.archer, dir) || compareStr(a.club, b.club, dir);
+    } else if (key === "class") {
+      cmp =
+        compareStr(a.class_label, b.class_label, dir) ||
+        compareStr(a.round_name, b.round_name, dir);
+    } else if (key === "best") {
+      cmp =
+        compareNullableNumber(parseNum(a.best_score), parseNum(b.best_score), dir) ||
+        compareNullableNumber(parseNum(a.best_avg), parseNum(b.best_avg), dir);
+    } else if (key === "results") {
+      cmp = compareNullableNumber(parseNum(a.results_count), parseNum(b.results_count), dir);
+    }
+
+    if (cmp !== 0) return cmp;
+    return (
+      compareNullableNumber(parseNum(a.rank), parseNum(b.rank), "asc") ||
+      compareStr(a.class_label, b.class_label, "asc") ||
+      compareNullableNumber(parseNum(a.best_score), parseNum(b.best_score), "desc") ||
+      compareStr(a.archer, b.archer, "asc")
+    );
+  }
+
+  function compareWa(a, b) {
+    const { key, dir } = store.waSort;
+    let cmp = 0;
+
+    if (key === "rank") {
+      cmp = compareNullableNumber(parseNum(a.rank), parseNum(b.rank), dir);
+    } else if (key === "delta") {
+      cmp = compareNullableNumber(parseNum(a.delta), parseNum(b.delta), dir);
+    } else if (key === "archer") {
+      cmp = compareStr(a.archer, b.archer, dir);
+    } else if (key === "noc") {
+      cmp = compareStr(a.noc, b.noc, dir);
+    } else if (key === "cat") {
+      cmp = compareStr(a.cat_label, b.cat_label, dir);
+    } else if (key === "points") {
+      cmp = compareNullableNumber(parseNum(a.points), parseNum(b.points), dir);
+    }
+
+    if (cmp !== 0) return cmp;
+    return (
+      compareNullableNumber(parseNum(a.rank), parseNum(b.rank), "asc") ||
+      compareNullableNumber(parseNum(a.points), parseNum(b.points), "desc") ||
+      compareStr(a.archer, b.archer, "asc")
+    );
+  }
+
+  function sortTh(mode, key, label) {
+    const sortState = mode === "nbf-ranking" ? store.nbfSort : store.waSort;
+    const active = sortState.key === key;
+    const dir = active ? sortState.dir : "";
+    const arrow = active ? (dir === "asc" ? "▲" : "▼") : "⇅";
+    const ariaSort = active ? (dir === "asc" ? "ascending" : "descending") : "none";
+    return `
+      <th aria-sort="${ariaSort}">
+        <button
+          type="button"
+          class="sort-th-btn${active ? " is-active" : ""}"
+          data-ranking-mode="${escapeHtml(mode)}"
+          data-ranking-sort="${escapeHtml(key)}"
+        >
+          <span>${label}</span>
+          <span class="sort-arrow" aria-hidden="true">${arrow}</span>
+        </button>
+      </th>
+    `;
+  }
+
+  function toggleSort(mode, key) {
+    if (!key) return;
+    const isNbf = mode === "nbf-ranking";
+    const current = isNbf ? store.nbfSort : store.waSort;
+    const defaultDescKeys = isNbf ? ["best", "results"] : ["delta", "points"];
+
+    const next =
+      current.key === key
+        ? { key, dir: current.dir === "asc" ? "desc" : "asc" }
+        : { key, dir: defaultDescKeys.includes(key) ? "desc" : "asc" };
+
+    if (isNbf) {
+      store.nbfSort = next;
+    } else {
+      store.waSort = next;
+    }
+  }
   function renderModeBar(mode) {
     let rightControls = "";
 
-    if (mode === "Norgesranking (NBF)") {
+    if (mode === "nbf-ranking") {
       const seasonOpts = store.nbf.seasons
         .map(
           (s) =>
@@ -207,8 +324,7 @@
       <div class="events-controls-bar records-controls-bar">
         <div class="events-control-group" role="group" aria-label="Velg visning under Rekorder og Ranking">
           <button type="button" class="map-pill records-mode-pill ${mode === "records" ? "active" : ""}" data-records-mode="records">Norske rekorder</button>
-          <button type="button" class="map-pill records-mode-pill ${mode === "Norgesranking (NBF)" ? "active" : ""}" data-records-mode="Norgesranking (NBF)">Norgesranking (NBF)</button>
-          <button type="button" class="map-pill records-mode-pill ${mode === "wa-ranking" ? "active" : ""}" data-records-mode="wa-ranking">Verdensranking (WA)</button>
+<button type="button" class="map-pill records-mode-pill ${mode === "nbf-ranking" ? "active" : ""}" data-records-mode="nbf-ranking">Norgesranking (NBF)</button>          <button type="button" class="map-pill records-mode-pill ${mode === "wa-ranking" ? "active" : ""}" data-records-mode="wa-ranking">Verdensranking (WA)</button>
         </div>
         ${rightControls}
       </div>
@@ -270,13 +386,13 @@
     return `
       <div class="table-wrap ranking-table-wrap">
         <table class="records-table ranking-table">
-          <thead>
+         <thead>
             <tr>
-              <th>#</th>
-              <th>Skytter &amp; klubb</th>
-              <th>Klasse &amp; runde</th>
-              <th>Beste</th>
-              <th>Topp resultater</th>
+              ${sortTh("nbf-ranking", "rank", "#")}
+              ${sortTh("nbf-ranking", "archer", "Skytter &amp; klubb")}
+              ${sortTh("nbf-ranking", "class", "Klasse &amp; runde")}
+              ${sortTh("nbf-ranking", "best", "Beste")}
+              ${sortTh("nbf-ranking", "results", "Topp resultater")}
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -325,12 +441,12 @@
         <table class="records-table ranking-table">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Endring</th>
-              <th>Skytter</th>
-              <th>Land</th>
-              <th>Klasse</th>
-              <th>Poeng</th>
+              ${sortTh("wa-ranking", "rank", "#")}
+              ${sortTh("wa-ranking", "delta", "Endring")}
+              ${sortTh("wa-ranking", "archer", "Skytter")}
+              ${sortTh("wa-ranking", "noc", "Land")}
+              ${sortTh("wa-ranking", "cat", "Klasse")}
+              ${sortTh("wa-ranking", "points", "Poeng")}
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -348,6 +464,8 @@
     store.waNorOnly = false;
     store.waNoc = "";
     if (store.nbf.seasons.length) store.nbfSeason = store.nbf.seasons[0].value;
+    store.nbfSort = { key: "rank", dir: "asc" };
+    store.waSort = { key: "rank", dir: "asc" };
   }
 
   window.ArcheryRankings = {
@@ -360,5 +478,6 @@
     renderWaTable,
     hasCustomRankingFilter,
     resetRankingFilters,
+    toggleSort,
   };
 })();

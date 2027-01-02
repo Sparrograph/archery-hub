@@ -2776,4 +2776,39 @@ a.score-chip:hover {
   .record-banner-cta {
     margin-left: 0;
   }
+}/* Klikkbare sorteringsoverskrifter i rekordtabellen */
+.records-table th {
+  white-space: nowrap;
+}
+
+.sort-th-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.sort-th-btn:hover,
+.sort-th-btn.is-active {
+  color: var(--cobalt-bright, #4f8cff);
+}
+
+.sort-arrow {
+  font-size: 0.72em;
+  opacity: 0.45;
+}
+
+.sort-th-btn:hover .sort-arrow,
+.sort-th-btn.is-active .sort-arrow {
+  opacity: 1;
 }
