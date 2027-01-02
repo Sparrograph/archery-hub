@@ -1297,6 +1297,68 @@ const MAJOR_MEDIA_SOURCES = new Set([
       if (!matchesSearch(item, search)) return false;
       return true;
     });
+  }const REGION_COUNTRIES = {
+    nordic: [
+      { code: "SE", label: "Sverige", title: "Svensk" },
+      { code: "DK", label: "Danmark", title: "Dansk" },
+      { code: "FI", label: "Finland", title: "Finsk" },
+      { code: "IS", label: "Island", title: "Islandsk" },
+    ],
+    baltic: [
+      { code: "EE", label: "Estland", title: "Estisk" },
+      { code: "LV", label: "Latvia", title: "Latvisk" },
+      { code: "LT", label: "Litauen", title: "Litauisk" },
+    ],
+  };
+
+  const COUNTRY_PREFS_KEY = "bueskytterhub-hidden-countries-v1";
+
+  function loadHiddenCountries() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(COUNTRY_PREFS_KEY) || "[]");
+      return new Set(Array.isArray(raw) ? raw.map((x) => String(x).toUpperCase()) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  const hiddenCountries = loadHiddenCountries();
+
+  function saveHiddenCountries() {
+    try {
+      localStorage.setItem(COUNTRY_PREFS_KEY, JSON.stringify([...hiddenCountries]));
+    } catch {}
+  }
+
+  function urlHasHost(url, domain) {
+    if (!url) return false;
+    try {
+      const h = new URL(url).hostname.toLowerCase();
+      return h === domain || h.endsWith(`.${domain}`);
+    } catch {
+      return false;
+    }
+  }
+
+  function getItemCountryCode(item) {
+    if (!item) return null;
+    const src = String(item.source || "").toLowerCase();
+    const url = String(item.url || "");
+    if (src.includes("svenska bågskytte") || src.includes("bågskytteförbundet") || urlHasHost(url, "bagskytte.se")) return "SE";
+    if (src.includes("bueskydning danmark") || urlHasHost(url, "bueskydningdanmark.dk")) return "DK";
+    if (src.includes("suomen jousiampujain") || src.includes("jousiammunta") || src.includes("sjal.fi") || urlHasHost(url, "sjal.fi")) return "FI";
+    if (src.includes("bogfimisamband") || src.includes("archery.is") || urlHasHost(url, "bogfimi.is") || urlHasHost(url, "archery.is")) return "IS";
+    if (src.includes("eesti vibuliit") || src.includes("eesti maastikuvibu") || urlHasHost(url, "vibuliit.ee") || urlHasHost(url, "faae.ee")) return "EE";
+    if (src.includes("latvijas loka") || urlHasHost(url, "archery.lv")) return "LV";
+    if (src.includes("lietuvos lankinink") || urlHasHost(url, "archery.lt")) return "LT";
+    return null;
+  }
+
+  function isCountryHidden(item) {
+    const tier = getNewsTier(item);
+    if (tier !== "nordic" && tier !== "baltic") return false;
+    const code = getItemCountryCode(item);
+    return Boolean(code && hiddenCountries.has(code));
   }
 
   const MEDIA_TIER_META = {
@@ -1306,7 +1368,11 @@ const MAJOR_MEDIA_SOURCES = new Set([
     },
     nordic: {
       label: "Norden",
-      hint: "Nordiske bueskytterforbund og fagmiljø",
+      hint: "Nordiske bueskytterforbund (velg land/språk under)",
+    },
+    baltic: {
+      label: "Baltikum",
+      hint: "Baltiske bueskytterforbund (velg land/språk under)",
     },
     intl_pro: {
       label: "Internasjonalt fag",
@@ -1333,7 +1399,9 @@ const MAJOR_MEDIA_SOURCES = new Set([
     if (t) return t;
     const src = String(item.source || "").toLowerCase();
     if (src === "nbf" || src.startsWith("nbf ")) return "no_core";
-    if (src.includes("bueskydning danmark")) return "nordic";
+    const code = getItemCountryCode(item);
+    if (code === "SE" || code === "DK" || code === "FI" || code === "IS") return "nordic";
+    if (code === "EE" || code === "LV" || code === "LT") return "baltic";
     if (
       src.includes("bow international") ||
       src.includes("archery 360") ||
@@ -1344,36 +1412,90 @@ const MAJOR_MEDIA_SOURCES = new Set([
     return "media_other";
   }
   function getCleanMedia() {
-    return (state.data.media || []).filter((x) => getNewsTier(x) !== "noise");
-  }
-
+  return (state.data.media || []).filter((x) => getNewsTier(x) !== "noise");
+}
   function renderTierBadge(item) {
     const tier = getNewsTier(item);
     if (tier === "video") return "";
     const src = String(item?.source || "").toLowerCase();
+    const code = getItemCountryCode(item);
     if (tier === "no_core") {
       return src === "nbf" || src.startsWith("nbf ")
         ? `<span class="tier-badge is-nbf">NBF</span>`
         : `<span class="tier-badge is-local">Lokalavis · sport</span>`;
     }
-    if (tier === "nordic") return `<span class="tier-badge is-nordic">Norden</span>`;
+    if (tier === "nordic") {
+      return `<span class="tier-badge is-nordic">Norden${code ? ` · ${code}` : ""}</span>`;
+    }
+    if (tier === "baltic") {
+      return `<span class="tier-badge is-baltic">Baltikum${code ? ` · ${code}` : ""}</span>`;
+    }
     if (tier === "intl_pro") return `<span class="tier-badge is-intl">Fagpresse</span>`;
     if (tier === "media_other") return `<span class="tier-badge is-other">I media</span>`;
     return "";
   }
 
+  function renderCountryBar(activeTier, cleanBase) {
+    const list = REGION_COUNTRIES[activeTier];
+    if (!list) return "";
+
+    const counts = {};
+    cleanBase.forEach((x) => {
+      if (getNewsTier(x) !== activeTier) return;
+      const code = getItemCountryCode(x);
+      if (code) counts[code] = (counts[code] || 0) + 1;
+    });
+
+    const hiddenInRegion = list.filter((c) => hiddenCountries.has(c.code)).length;
+
+    const pills = list
+      .map((c) => {
+        const isOn = !hiddenCountries.has(c.code);
+        return `
+          <button
+            type="button"
+            class="country-toggle-pill${isOn ? " is-active" : ""}"
+            data-country-code="${c.code}"
+            aria-pressed="${isOn ? "true" : "false"}"
+            title="${isOn ? "Klikk for å skjule" : "Klikk for å vise"} ${escapeHtml(c.label)} (${escapeHtml(c.title.toLowerCase())})"
+          >
+            <span class="country-check" aria-hidden="true">${isOn ? "✓" : "+"}</span>
+            <span>${escapeHtml(c.label)}</span>
+            <span class="country-toggle-count">${counts[c.code] || 0}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="country-filter-bar" role="group" aria-label="Velg land å vise">
+        <span class="country-filter-label">Land:</span>
+        <div class="country-filter-pills">
+          ${pills}
+          ${hiddenInRegion > 0
+            ? `<button type="button" class="country-reset-btn" data-country-reset="${activeTier}">Vis alle</button>`
+            : ""}
+        </div>
+        <span class="country-filter-hint">Lagres i nettleseren</span>
+      </div>
+    `;
+  }
+
   function renderMediaTypeBar(baseItems) {
     const cleanBase = baseItems.filter((x) => getNewsTier(x) !== "noise");
+    const visibleBase = cleanBase.filter((x) => !isCountryHidden(x));
+
     const counts = {
       no_core: 0,
       nordic: 0,
+      baltic: 0,
       intl_pro: 0,
       media_other: 0,
       video: 0,
-      all: cleanBase.length,
+      all: visibleBase.length,
     };
 
-    cleanBase.forEach((x) => {
+    visibleBase.forEach((x) => {
       const t = getNewsTier(x);
       if (t in counts) counts[t] += 1;
     });
@@ -1396,19 +1518,24 @@ const MAJOR_MEDIA_SOURCES = new Set([
       `;
     };
 
-    const activeHint = MEDIA_TIER_META[active]?.hint || "";
+    let activeHint = MEDIA_TIER_META[active]?.hint || "";
+    if (active === "all" && hiddenCountries.size > 0) {
+      activeHint += ` · ${hiddenCountries.size} land skjult`;
+    }
 
     return `
       <div class="media-type-bar" role="group" aria-label="Velg nyhetskategori">
         <div class="media-type-pills">
           ${btn("no_core")}
           ${btn("nordic")}
+          ${btn("baltic")}
           ${btn("intl_pro")}
           ${btn("media_other")}
           ${btn("video")}
           ${btn("all")}
         </div>
         ${activeHint ? `<span class="media-ratio-hint">${escapeHtml(activeHint)}</span>` : ""}
+        ${renderCountryBar(active, cleanBase)}
       </div>
     `;
   }
@@ -1464,7 +1591,9 @@ const MAJOR_MEDIA_SOURCES = new Set([
     const tab = state.activeTab;
     const { search, bow, discipline, geo, period, gender, age, club } = state.filters;
 if (tab === "media") {
-      const base = getMediaBaseItems().filter((x) => getNewsTier(x) !== "noise");
+      const base = getMediaBaseItems().filter(
+        (x) => getNewsTier(x) !== "noise" && !isCountryHidden(x)
+      );
       const byDateDesc = (a, b) =>
         String(b?.published || "").localeCompare(String(a?.published || ""));
 
@@ -3065,6 +3194,27 @@ if (elReset) {
     state.mediaType = nextType;
     state.visibleCount = PAGE_SIZE;
     render();
+    const countryBtn = event.target.closest(".country-toggle-pill");
+    if (countryBtn) {
+      const code = countryBtn.dataset.countryCode;
+      if (!code) return;
+      if (hiddenCountries.has(code)) hiddenCountries.delete(code);
+      else hiddenCountries.add(code);
+      saveHiddenCountries();
+      state.visibleCount = PAGE_SIZE;
+      render();
+      return;
+    }
+
+    const resetBtn = event.target.closest(".country-reset-btn");
+    if (resetBtn) {
+      const region = resetBtn.dataset.countryReset;
+      (REGION_COUNTRIES[region] || []).forEach((c) => hiddenCountries.delete(c.code));
+      saveHiddenCountries();
+      state.visibleCount = PAGE_SIZE;
+      render();
+      return;
+    }
   });
 if (elNextStrip) {
     elNextStrip.addEventListener("click", (event) => {
