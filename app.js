@@ -64,6 +64,8 @@
       { value: "historical", label: "Historiske (slåtte)" },
       { value: "last-12m", label: "Satt siste 12 mnd" },
       { value: "all", label: "Alle rekorder" },
+    ],notebook: [
+      { value: "all", label: "Alle notater" },
     ],
   };
 
@@ -74,6 +76,7 @@
     records: "active",
     map: "upcoming",
     events: "upcoming",
+    notebook: "all",
   };
 
   const state = {
@@ -629,7 +632,8 @@
       state.eventSource = "wa";
     } else if (["media", "events", "records"].includes(rawTab)) {
       state.activeTab = rawTab;
-    }
+    } else if (tab === "notebook") 
+  params.set("tab", "notebook");
 
     const rawType = (params.get("type") || "").toLowerCase();
     if (["all", "article", "video"].includes(rawType)) {
@@ -2383,6 +2387,38 @@ function render(options = {}) {
     const tab = state.activeTab;
     populateRecordFilterOptions();
     populateMediaSourceOptions();
+
+ const isNotebook = tab === "notebook";
+ document.body.classList.toggle("is-notebook-tab", isNotebook);
+ if (typeof elFilterGroups !== "undefined" && elFilterGroups) {
+   elFilterGroups.hidden = isNotebook;
+ }
+ const controlsSection =
+   typeof elSearch !== "undefined" && elSearch
+     ? elSearch.closest("section")
+     : null;
+ if (
+   controlsSection &&
+   !controlsSection.contains(elContent) &&
+   !controlsSection.contains(document.querySelector(".tabs"))
+ ) {
+   controlsSection.hidden = isNotebook;
+ }
+
+ if (isNotebook && window.ArcheryNotebook) {
+   if (typeof elNextStrip !== "undefined" && elNextStrip) elNextStrip.hidden = true;
+   if (typeof elRecordBanner !== "undefined" && elRecordBanner) elRecordBanner.hidden = true;
+   if (typeof elLoadMoreWrap !== "undefined" && elLoadMoreWrap) elLoadMoreWrap.hidden = true;
+   if (typeof elReset !== "undefined" && elReset) elReset.hidden = true;
+   if (typeof elSummary !== "undefined" && elSummary) {
+     elSummary.textContent = window.ArcheryNotebook.getSummaryText();
+   }
+   if (typeof updateExportButton === "function") updateExportButton(0);
+   window.ArcheryNotebook.mount(elContent);
+   return;
+ }
+
+ syncRecordFilterVisibility(tab);
     syncRecordFilterVisibility(tab);
     renderRecordBanner();
     renderNextEventsStrip();
@@ -2536,6 +2572,7 @@ function render(options = {}) {
   }
   function syncPeriodSelect() {
     const options = PERIOD_OPTIONS[state.activeTab];
+    if (!options || !options.length) return;
     if (!options) return;
     elPeriod.innerHTML = options
       .map((opt) => `<option value="${opt.value}">${opt.label}</option>`)

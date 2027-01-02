@@ -38,7 +38,7 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1524'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23df3b4b' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='6.8' fill='none' stroke='%23edf2f7' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%234f8cff'/%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="./styles.css?v=13" />
+  <link rel="stylesheet" href="./styles.css?v=14" />
 </head>
 <body>
   <header class="site-header">
@@ -69,6 +69,9 @@
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="records">
      Rekorder &amp; Ranking <span class="tab-count" id="count-records">0</span>
+     <button class="tab" role="tab" aria-selected="false" data-tab="notebook">
+        Min notatblokk <span class="tab-count" id="count-notebook">0</span>
+      </button>
    </button>
     </nav>
     <section id="record-banner" class="record-banner" aria-label="Ny norgesrekord!!" hidden></section>
@@ -375,7 +378,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
 <script src="./map.js" defer></script>
-<script src="./rankings.js?v=13"></script>
-<script src="./app.js?v=13" defer></script>
+<script src="./rankings.js?v=14"></script>
+<script src="./notebook.js?v=14"></script>
+<script src="./app.js?v=14" defer></script>
 </body>
 </html>
