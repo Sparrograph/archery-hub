@@ -1,4 +1,11 @@
 {
+  "intl:ajdovščina, slovenia": {
+    "lat": 45.912196,
+    "lon": 13.876009,
+    "source": "nominatim",
+    "query": "Ajdovščina, Slovenia",
+    "updated_at": "2027-01-02T14:26:05Z"
+  },
   "intl:carlsbergvej 13, 3400 hillerød, denmark": {
     "lat": 55.928797,
     "lon": 12.314458,
@@ -97,6 +104,13 @@
     "query": "Parc des Sports de Treichville, Cote d Ivoire",
     "updated_at": "2026-12-31T00:12:17Z"
   },
+  "intl:postojna, slovenia": {
+    "lat": 45.787273,
+    "lon": 14.159306,
+    "source": "nominatim",
+    "query": "Postojna, Slovenia",
+    "updated_at": "2027-01-02T14:26:04Z"
+  },
   "intl:sion, switzerland": {
     "lat": 46.231175,
     "lon": 7.358879,
@@ -110,6 +124,13 @@
     "source": "nominatim",
     "query": "Tasmania, Australia",
     "updated_at": "2026-12-31T00:12:14Z"
+  },
+  "intl:vrhnika, slovenia": {
+    "lat": 45.947555,
+    "lon": 14.28759,
+    "source": "nominatim",
+    "query": "Vrhnika, Slovenia",
+    "updated_at": "2027-01-02T14:26:03Z"
   },
   "intl:willy sørensens pl. 5, 7100 vejle": {
     "lat": 55.705894,

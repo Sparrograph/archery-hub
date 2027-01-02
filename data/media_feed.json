@@ -542,6 +542,25 @@
     }
   },
   {
+    "id": "CBMifEFVX3lxTE9QVlZ5NzVQeVFwS0RQVDVOYUlDTk9iUlZzbE5pdE9RNy14MVhWWHBlNmJnWS14eXV1NEh6d1hWVG9TcDRBMmNfUU9Sd0tvN3RjNDg1ZlZUNHlOWk00UjRZQXlMajRVMDItTHQ3STVZLUhzV2VRTzlyTFFkcXI",
+    "type": "article",
+    "source": "vigga.no",
+    "title": "Mange står bak villreinprosjektet",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9QVlZ5NzVQeVFwS0RQVDVOYUlDTk9iUlZzbE5pdE9RNy14MVhWWHBlNmJnWS14eXV1NEh6d1hWVG9TcDRBMmNfUU9Sd0tvN3RjNDg1ZlZUNHlOWk00UjRZQXlMajRVMDItTHQ3STVZLUhzV2VRTzlyTFFkcXI?oc=5",
+    "published": "2026-12-17T08:00:00+00:00",
+    "summary": "",
+    "thumbnail": null,
+    "tags": [
+      "norge",
+      "nyheter"
+    ],
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
+      "geography": []
+    }
+  },
+  {
     "id": "yt:3ZpRCI1Bld4",
     "type": "video",
     "source": "Lancaster Archery Supply",
@@ -582,6 +601,25 @@
       "discipline": [
         "skive"
       ],
+      "geography": []
+    }
+  },
+  {
+    "id": "CBMivgFBVV95cUxPajRGT09tWHduYTFaMTR4ZTZQOGxDQk8yRV9fRlFMX2tRcnhNTUhXZ3FIVGlES3VyN19oaHRUZnZIcU1MNjV4QjhDVmNJZlhhZzVMNVNBTWhVeXh2WGUyTGphUWVubDU0UVlaZFZBV0RycTNyVzNiOXhlS05CeC1OdzAtcmN0N2dDSWVKRF8wcWo0OXpENnpLbTM5Q2hFM1FpNWdsTTNFOUpKWkJDNHJRM1kwNmllWnpHOW4tekt3",
+    "type": "article",
+    "source": "Avisa Gaula",
+    "title": "Skaun, Børsa | Luke 16: Ann Helen (49) lar seg aldri stoppe og drømmer om VM: – Det hjelper på psyken",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPajRGT09tWHduYTFaMTR4ZTZQOGxDQk8yRV9fRlFMX2tRcnhNTUhXZ3FIVGlES3VyN19oaHRUZnZIcU1MNjV4QjhDVmNJZlhhZzVMNVNBTWhVeXh2WGUyTGphUWVubDU0UVlaZFZBV0RycTNyVzNiOXhlS05CeC1OdzAtcmN0N2dDSWVKRF8wcWo0OXpENnpLbTM5Q2hFM1FpNWdsTTNFOUpKWkJDNHJRM1kwNmllWnpHOW4tekt3?oc=5",
+    "published": "2026-12-16T08:00:00+00:00",
+    "summary": "",
+    "thumbnail": null,
+    "tags": [
+      "norge",
+      "nyheter"
+    ],
+    "taxonomy": {
+      "bow_class": [],
+      "discipline": [],
       "geography": []
     }
   },
@@ -2690,7 +2728,7 @@
       "skive"
     ],
     "first_seen_at": "2027-01-02T06:10:06Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -2714,7 +2752,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2736,7 +2774,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2758,7 +2796,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2780,7 +2818,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2802,7 +2840,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2828,7 +2866,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -2855,7 +2893,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2877,7 +2915,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2902,7 +2940,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -2929,7 +2967,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2952,7 +2990,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2976,7 +3014,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -2998,7 +3036,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3022,7 +3060,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3046,7 +3084,7 @@
       "tradisjonell"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "recurve",
@@ -3073,7 +3111,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3096,7 +3134,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3121,7 +3159,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3143,7 +3181,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3166,7 +3204,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3191,7 +3229,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3215,7 +3253,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -3245,7 +3283,7 @@
       "tradisjonell"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "tradisjonell"
@@ -3276,7 +3314,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3298,7 +3336,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3324,7 +3362,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -3353,7 +3391,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3377,7 +3415,7 @@
       "tradisjonell"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "tradisjonell"
@@ -3406,7 +3444,7 @@
       "tradisjonell"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "tradisjonell"
@@ -3435,7 +3473,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3457,7 +3495,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3481,7 +3519,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3505,7 +3543,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3531,7 +3569,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3555,7 +3593,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3579,7 +3617,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -3608,7 +3646,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -3636,7 +3674,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -3661,7 +3699,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3685,7 +3723,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3709,7 +3747,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3731,7 +3769,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3755,7 +3793,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -3782,7 +3820,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3808,7 +3846,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -3837,7 +3875,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3859,7 +3897,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3881,7 +3919,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3903,7 +3941,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3926,7 +3964,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3952,7 +3990,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -3977,7 +4015,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4002,7 +4040,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4026,7 +4064,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4050,7 +4088,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "recurve"
@@ -4077,7 +4115,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4100,7 +4138,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4125,7 +4163,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4148,7 +4186,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4172,7 +4210,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4194,7 +4232,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4218,7 +4256,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4242,7 +4280,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -4269,7 +4307,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4292,7 +4330,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4317,7 +4355,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4342,7 +4380,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4368,7 +4406,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -4395,7 +4433,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4417,7 +4455,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4441,7 +4479,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -4468,7 +4506,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4490,7 +4528,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4516,7 +4554,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -4544,7 +4582,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4567,7 +4605,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4592,7 +4630,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4617,7 +4655,7 @@
       "trøndelag"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4643,7 +4681,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4669,7 +4707,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4695,7 +4733,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4719,7 +4757,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4741,7 +4779,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4763,7 +4801,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4785,7 +4823,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4807,7 +4845,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4832,7 +4870,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "compound"
@@ -4860,7 +4898,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4884,7 +4922,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4907,7 +4945,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4931,7 +4969,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4954,7 +4992,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -4978,7 +5016,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5000,7 +5038,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5022,7 +5060,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5047,7 +5085,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "barebow",
@@ -5078,7 +5116,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "recurve"
@@ -5108,7 +5146,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5137,7 +5175,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5166,7 +5204,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5197,7 +5235,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5228,7 +5266,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5256,7 +5294,7 @@
       "trøndelag"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5285,7 +5323,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5312,7 +5350,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5337,7 +5375,7 @@
       "trøndelag"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5365,7 +5403,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "compound"
@@ -5394,7 +5432,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5418,7 +5456,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5443,7 +5481,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5469,7 +5507,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5494,7 +5532,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5516,7 +5554,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5538,7 +5576,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5560,7 +5598,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5582,7 +5620,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5604,7 +5642,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5630,7 +5668,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5661,7 +5699,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "compound"
@@ -5691,7 +5729,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5718,7 +5756,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5742,7 +5780,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5765,7 +5803,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5790,7 +5828,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5814,7 +5852,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5843,7 +5881,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5868,7 +5906,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5892,7 +5930,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5915,7 +5953,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5942,7 +5980,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -5969,7 +6007,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -5991,7 +6029,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6014,7 +6052,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6038,7 +6076,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6060,7 +6098,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6082,7 +6120,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6105,7 +6143,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6131,7 +6169,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6157,7 +6195,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -6182,7 +6220,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6207,7 +6245,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6233,7 +6271,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -6259,7 +6297,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6281,7 +6319,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6304,7 +6342,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6329,7 +6367,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6353,7 +6391,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6375,7 +6413,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6397,7 +6435,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6421,7 +6459,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6443,7 +6481,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6466,7 +6504,7 @@
       "recurve"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "recurve"
@@ -6490,7 +6528,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6514,7 +6552,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6536,7 +6574,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6558,7 +6596,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6581,7 +6619,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6605,7 +6643,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6629,7 +6667,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -6656,7 +6694,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6680,7 +6718,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -6706,7 +6744,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6728,7 +6766,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6750,7 +6788,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6774,7 +6812,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6797,7 +6835,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6822,7 +6860,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6844,7 +6882,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6867,7 +6905,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6894,7 +6932,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -6921,7 +6959,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -6945,7 +6983,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6967,7 +7005,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -6990,7 +7028,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7015,7 +7053,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7039,7 +7077,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7061,7 +7099,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7085,7 +7123,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7112,7 +7150,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7136,7 +7174,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7162,7 +7200,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7185,7 +7223,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7210,7 +7248,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7237,7 +7275,7 @@
       "recurve"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "compound",
@@ -7265,7 +7303,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7288,7 +7326,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7314,7 +7352,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7338,7 +7376,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7360,7 +7398,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7384,7 +7422,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "recurve"
@@ -7411,7 +7449,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7434,7 +7472,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7459,7 +7497,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7486,7 +7524,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7513,7 +7551,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7535,7 +7573,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7557,7 +7595,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7579,7 +7617,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7606,7 +7644,7 @@
       "recurve"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "barebow",
@@ -7638,7 +7676,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7664,7 +7702,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7687,7 +7725,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7713,7 +7751,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7738,7 +7776,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7761,7 +7799,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7785,7 +7823,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7809,7 +7847,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7838,7 +7876,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -7866,7 +7904,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7888,7 +7926,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7910,7 +7948,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7932,7 +7970,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7954,7 +7992,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7976,7 +8014,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -7999,7 +8037,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8025,7 +8063,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8051,7 +8089,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8074,7 +8112,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8100,7 +8138,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8128,7 +8166,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8155,7 +8193,7 @@
       "tradisjonell"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "tradisjonell"
@@ -8179,7 +8217,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8203,7 +8241,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8226,7 +8264,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8250,7 +8288,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8273,7 +8311,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8301,7 +8339,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8328,7 +8366,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8351,7 +8389,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8376,7 +8414,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8401,7 +8439,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8426,7 +8464,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8449,7 +8487,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8473,7 +8511,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8495,7 +8533,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8517,7 +8555,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8539,7 +8577,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8564,7 +8602,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "barebow"
@@ -8589,7 +8627,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8616,7 +8654,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8644,7 +8682,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8673,7 +8711,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8700,7 +8738,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8724,7 +8762,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8747,7 +8785,7 @@
       "vestlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8773,7 +8811,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -8801,7 +8839,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8828,7 +8866,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8853,7 +8891,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8879,7 +8917,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8905,7 +8943,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -8931,7 +8969,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "recurve"
@@ -8959,7 +8997,7 @@
       "tradisjonell"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "tradisjonell"
@@ -8988,7 +9026,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "recurve"
@@ -9019,7 +9057,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "compound"
@@ -9049,7 +9087,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "compound"
@@ -9076,7 +9114,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9102,7 +9140,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9130,7 +9168,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -9158,7 +9196,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9180,7 +9218,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9202,7 +9240,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9228,7 +9266,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [
         "compound"
@@ -9259,7 +9297,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -9287,7 +9325,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9309,7 +9347,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9333,7 +9371,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9358,7 +9396,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9380,7 +9418,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9407,7 +9445,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -9434,7 +9472,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9458,7 +9496,7 @@
       "østlandet"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -9485,7 +9523,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9507,7 +9545,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
@@ -9532,7 +9570,7 @@
       "skive"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [
@@ -9583,7 +9621,7 @@
       "nyheter"
     ],
     "first_seen_at": "2026-12-31T10:55:25Z",
-    "last_seen_at": "2027-01-02T06:10:06Z",
+    "last_seen_at": "2027-01-02T14:23:23Z",
     "taxonomy": {
       "bow_class": [],
       "discipline": [],
